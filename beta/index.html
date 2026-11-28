@@ -633,6 +633,7 @@ body.dashed main{padding-bottom:150px}
 .rchip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-t);font-weight:700}
 .rchip.on::before{content:"✓ "}
 .rmin{flex-direction:row!important;align-items:center;gap:10px!important;font-weight:400!important}
+#remBgG .rmin{min-height:40px;cursor:pointer}
 .rmin select{width:auto!important}
 .rmin input[type=number]{width:5.5em!important}.rmin input[type=time]{width:auto!important}.rmin input[type=checkbox]{width:auto!important;margin:0}
 .offnew{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}.offnew input{width:5em}.offnew select{width:auto}
@@ -2047,6 +2048,9 @@ html.kb .schc{padding-bottom:8px}
     <div class="rgrp" id="remMorG"><b data-i18n="morTitle"></b><span class="hint" data-i18n="morHint"></span>
       <label class="rmin"><input type="checkbox" id="remMorOn"> <span data-i18n="morAt"></span><input type="time" id="remMor" step="300"></label>
     </div>
+    <div class="rgrp" id="remBgG"><b data-i18n="bgTitle"></b><span class="hint" data-i18n="bgHint"></span>
+      <label class="rmin"><input type="checkbox" id="remBgOn"> <span data-i18n="bgOn"></span></label>
+    </div>
     <div class="rgrp" id="remHowG"><b data-i18n="remHowLbl"></b>
       <div class="rchips" id="remHowC"><button class="rchip" data-how="push" data-i18n="remHowPush"></button><button class="rchip" data-how="cal" data-i18n="remHowCal"></button></div>
       <p class="hint" id="remIosNote" hidden data-i18n="pushIos"></p>
@@ -2306,6 +2310,8 @@ const I18N = {
     calNote: "היומן נכנס כיומן נפרד בשם MoodlePro, וכדי להסיר אותו פשוט מוחקים אותו מהיומן. גוגל מרענן יומנים כאלה כמה פעמים ביום, לא מיד. הקישור פרטי: מי שיש לו את הקישור רואה את המטלות שלך.",
     calFile: "או: הורדת קובץ חד-פעמי (לא מתעדכן)", calStop: "🗑 הפסקת היומן המתעדכן", calStopped: "היומן הופסק. האירועים יירדו מהיומן ברענון הבא שלו, ואפשר גם למחוק אותו משם.",
     calFail: "לא הצלחתי להגיע לשרת, אז ירד קובץ חד-פעמי במקום.", calCopied: "הקישור הועתק", calLive: "היומן שלך מתעדכן לבד", calManage: "ניהול היומן",
+    bgTitle: "🔄 בדיקה ברקע", bgHint: "גם כשהאפליקציה סגורה: התראה כשמרצה מעלה משימה חדשה או מזיז תאריך הגשה, והתזכורות מתעדכנות. באייפון זה קורה כשמגיעה תזכורת; באנדרואיד ובמחשב גם כל כמה שעות, באפליקציה המותקנת.", bgOn: "לבדוק במודל ברקע",
+    bgNew: c => "משימה חדשה במודל · להגשה עד " + c, bgNewN: n => n + " משימות חדשות במודל – כדאי להציץ", bgMoved: c => "תאריך ההגשה השתנה · עכשיו עד " + c, bgMovedN: n => "תאריך ההגשה השתנה ב-" + n + " משימות",
     morTitle: "☀️ סיכום בוקר", morHint: "התראה אחת בבוקר עם מה שיש היום: הגשות, מבחנים ושיעורים. רק בימים שיש בהם משהו.", morAt: "באיזו שעה", morOff: "בלי",
     morHead: d => "☀️ בוקר טוב · " + d, morExam: c => "📝 מבחן היום: " + c,
     morDue: (n, h, x) => n === 1 ? "⏰ הגשה עד " + h + ": " + x : "⏰ " + n + " הגשות היום, הראשונה עד " + h,
@@ -2560,6 +2566,8 @@ const I18N = {
     calNote: "It is added as a separate calendar called MoodlePro; to remove it, just delete it from your calendar app. Google refreshes such calendars a few times a day, not instantly. The link is private: whoever has it sees your assignments.",
     calFile: "Or: download a one-time file (doesn’t update)", calStop: "🗑 Stop the updating calendar", calStopped: "Stopped. The events leave your calendar at its next refresh, and you can also delete it there.",
     calFail: "Couldn’t reach the server, so a one-time file was downloaded instead.", calCopied: "Link copied", calLive: "Your calendar updates itself", calManage: "Manage the calendar",
+    bgTitle: "🔄 Background check", bgHint: "Even with the app closed: a notification when a lecturer posts a new task or moves a deadline, and your reminders update. On iPhone this happens when a reminder arrives; on Android and computers also every few hours, in the installed app.", bgOn: "Check Moodle in the background",
+    bgNew: c => "New task on Moodle · due " + c, bgNewN: n => n + " new tasks on Moodle – worth a look", bgMoved: c => "Deadline changed · now due " + c, bgMovedN: n => "Deadline changed for " + n + " tasks",
     morTitle: "☀️ Morning summary", morHint: "One notification in the morning with what’s on today: deadlines, exams and classes. Only on days that have something.", morAt: "At", morOff: "Off",
     morHead: d => "☀️ Good morning · " + d, morExam: c => "📝 Exam today: " + c,
     morDue: (n, h, x) => n === 1 ? "⏰ Due by " + h + ": " + x : "⏰ " + n + " deadlines today, the first by " + h,
@@ -2814,6 +2822,8 @@ const I18N = {
     calNote: "Il s’ajoute comme agenda séparé nommé MoodlePro ; pour le retirer, supprimez-le de votre agenda. Google actualise ces agendas quelques fois par jour, pas instantanément. Le lien est privé : qui l’a voit vos devoirs.",
     calFile: "Ou : télécharger un fichier unique (sans mise à jour)", calStop: "🗑 Arrêter le calendrier automatique", calStopped: "Arrêté. Les événements disparaissent à la prochaine actualisation, et vous pouvez aussi le supprimer de votre agenda.",
     calFail: "Serveur injoignable : un fichier unique a été téléchargé à la place.", calCopied: "Lien copié", calLive: "Votre calendrier se met à jour seul", calManage: "Gérer le calendrier",
+    bgTitle: "🔄 Vérification en arrière-plan", bgHint: "Même application fermée : une notification quand un enseignant publie un nouveau devoir ou déplace une échéance, et vos rappels se mettent à jour. Sur iPhone, cela se fait à l’arrivée d’un rappel ; sur Android et ordinateur, aussi toutes les quelques heures, dans l’application installée.", bgOn: "Vérifier Moodle en arrière-plan",
+    bgNew: c => "Nouveau devoir sur Moodle · à rendre le " + c, bgNewN: n => n + " nouveaux devoirs sur Moodle – à regarder", bgMoved: c => "Échéance modifiée · maintenant le " + c, bgMovedN: n => "Échéance modifiée pour " + n + " devoirs",
     morTitle: "☀️ Résumé du matin", morHint: "Une notification le matin avec le programme du jour : échéances, examens et cours. Seulement les jours où il y a quelque chose.", morAt: "À", morOff: "Désactivé",
     morHead: d => "☀️ Bonjour · " + d, morExam: c => "📝 Examen aujourd’hui : " + c,
     morDue: (n, h, x) => n === 1 ? "⏰ À rendre avant " + h + " : " + x : "⏰ " + n + " échéances aujourd’hui, la première avant " + h,
@@ -4527,7 +4537,7 @@ async function syncNow(manual) {
 /* ---------- feedback + anonymous usage count ----------
    Sent to the app owner's Google Form (answers land in his Google Sheet). Nothing from Moodle goes there: no name, token, courses or grades.
    The usage count is one row per device per day with a random device id, the app version, language and device type. Users can turn it off. */
-const APP_VERSION = "1.9.4-beta.14";
+const APP_VERSION = "1.9.4-beta.15";
 /* ---------- the community: social.js, loaded only when it is on (or to show the invitation) ---------- */
 const socOn = () => P.soc_on === true;
 const S = (fn, ...a) => { try { return window.SOC && socOn() && SOC[fn] ? SOC[fn](...a) || "" : ""; } catch (e) { console.error(e); return ""; } };
@@ -5979,6 +5989,7 @@ function openRem(ask) {
   // the morning summary: suggested at 08:00 the first time reminders are set up; any time can be picked
   const morOn = P.rem && P.rem.mor !== undefined && (P.rem.on || P.rem.mor) ? !!c.mor : true;
   $("#remMorOn").checked = morOn; $("#remMor").value = c.mor || "08:00"; $("#remMor").disabled = !morOn;
+  $("#remBgOn").checked = c.bg !== false;
   $("#remHowG").hidden = !pushAvail(); remModeUI(remHow());
   $("#remLater").hidden = !ask; $("#sheet").hidden = true; $("#remSheet").hidden = false;
 }
@@ -7407,25 +7418,46 @@ const pushPost = (path, body) => { const ac = new AbortController(), tm = setTim
 const SWDB = "mtsw" + (CHANNEL === "beta" ? "-beta" : "");
 function swPut(v) {
   try { const r = indexedDB.open(SWDB, 1); r.onupgradeneeded = () => r.result.createObjectStore("kv");
-    r.onsuccess = () => { const db = r.result; try { const tx = db.transaction("kv", "readwrite"); if (v) tx.objectStore("kv").put(v, "chk"); else tx.objectStore("kv").delete("chk"); tx.oncomplete = tx.onerror = () => db.close(); } catch (e) { db.close(); } }; } catch (e) {}
+    r.onsuccess = () => { const db = r.result; try { const tx = db.transaction("kv", "readwrite"); if (v) tx.objectStore("kv").put(v, "chk"); else { tx.objectStore("kv").delete("chk"); tx.objectStore("kv").delete("bg"); } tx.oncomplete = tx.onerror = () => db.close(); } catch (e) { db.close(); } }; } catch (e) {}
 }
-function swSave() {
-  const now = nowS(), k = {};
+/* the background check (sw.js bgCheck): when a reminder arrives, and every few hours where the phone allows it (an installed app on
+   Android or a computer), the service worker asks the student's own Moodle for the coming deadlines. A new task or a moved date →
+   a notification, and the server's reminders are fixed. For that it keeps the known tasks, the last reminders sent, and the texts. */
+function swSave(items) {
+  const now = nowS(), k = {}, all = [], ign = [], cn = {}, c = remCfg();
   if (V.data) for (const x of V.data.tasks) {
+    (counted(x) ? all : ign).push(x.key); if (x.cmid) (counted(x) ? all : ign).push("cm:" + x.cmid);
+    if (x.cid && x.course) cn[x.cid] = shortName(x.course);
     if (!counted(x) || isDone(x) || !x.due || x.due < now || !/^(assign|quiz|event)$/.test(x.type)) continue;
-    const id = Number(x.key.split(":")[1]); if (id) k[x.key] = { ty: x.type, id, due: x.due };
+    const id = Number(x.key.split(":")[1]); if (id) k[x.key] = Object.assign({ ty: x.type, id, due: x.due }, x.extended ? { x: 1 } : {});      // an extension: Moodle's calendar shows the course's date, not this one
   }
-  swPut(M.token && M.url ? { u: M.url, t: M.token, p: pushUrl(), l: LANG, k } : null);
+  const prev = swSave.last || {};
+  const it = items || prev.it || null;
+  const v = M.token && M.url ? { u: M.url, t: M.token, p: pushUrl(), l: LANG, k, v: 2, at: Date.now(),
+    all, ign, off: P.off.slice(), cn, it, bg: pushOn() && usePush() && c.bg !== false, loc: t("locale"),
+    offs: c.task.filter(o => OFF_S[o]).map(o => ({ k: o, s: OFF_S[o], x: offTxt(o) })),
+    tx: { due: t("pushDue", "{o}", "{c}"), nw: t("bgNew", "{c}"), nn: t("bgNewN", "{n}"), mv: t("bgMoved", "{c}"), mvn: t("bgMovedN", "{n}") } } : null;
+  swSave.last = v || {}; swPut(v);
+}
+/* every few hours, by the phone's own choice: only an installed app on Android or a computer, with reminders on (not on iPhone) */
+async function bgReg() {
+  try {
+    if (!("serviceWorker" in navigator)) return;
+    const reg = await navigator.serviceWorker.ready; if (!reg.periodicSync) return;
+    if (!pushOn() || !usePush() || remCfg().bg === false) { await reg.periodicSync.unregister("mt-check"); return; }
+    const st = await navigator.permissions.query({ name: "periodic-background-sync" });
+    if (st.state === "granted") await reg.periodicSync.register("mt-check", { minInterval: 6 * 3600e3 });
+  } catch (e) {}
 }
 /* send the current list to the server when it changed (and twice a day anyway, so the server knows this device is alive) */
 function pushSync(force) {                 // one at a time: a call made while another runs waits for it, then checks again
   PS.p = (PS.p || Promise.resolve()).then(async () => {
     if (!pushOn()) return;
     const items = pushItems(), sig = strHash(JSON.stringify(items)), last = LS.get("pushSig", null);
-    if (!force && last && last.s === sig && Date.now() - last.at < 12 * 3600e3) return;
+    if (!force && last && last.s === sig && Date.now() - last.at < 12 * 3600e3) { swSave(items); bgReg(); return; }     // the server has these: the known tasks still go to the background check
     try {
       const sub = await pushSub(), j = await pushPost("/sync", { sub: sub.toJSON(), items, lang: LANG });
-      LS.set("pushSig", { s: sig, at: Date.now(), n: j.count }); PS.err = null; swSave();
+      LS.set("pushSig", { s: sig, at: Date.now(), n: j.count }); PS.err = null; swSave(items); bgReg();
     } catch (e) { PS.err = String(e && e.message || e); }
     renderRemCard();
   });
@@ -7471,7 +7503,7 @@ function remModeUI(how) {
   $("#remGo").textContent = t(push && cal ? "remGoBoth" : push ? "remGoPush" : "remGo");
   $("#remHowTxt").textContent = push && cal ? t("remHowPushTxt") + " " + t("remHowBothTxt") : t(push ? "remHowPushTxt" : "remHow");
   $("#remIntro").textContent = t(push ? "remIntroPush" : "remIntro");
-  $("#remMorG").hidden = !(push && pushAvail());
+  $("#remMorG").hidden = $("#remBgG").hidden = !(push && pushAvail());
   $("#remStop").hidden = $("#remTest").hidden = !(push && pushOn());
   const calUsed = !!(LS.get("remDone", { tasks: [] }).tasks || []).length || !!LS.get("remDone", {}).cls;
   $("#remCalDel").hidden = $("#remCalDelHint").hidden = !calUsed;
@@ -7789,7 +7821,8 @@ $("#remGo").onclick = () => {
   const pick = g => $$("#rem_" + g + " .rchip.on[data-k]").map(b => b.dataset.k), cls = ($("#remCls .rchip.on") || {}).dataset;
   const on = k => !!$("#remHowC [data-how=" + k + "].on");
   const how = !pushAvail() ? "cal" : on("push") && on("cal") ? "both" : on("cal") ? "cal" : "push";
-  remSave({ task: pick("task"), exam: pick("exam"), cls: cls ? cls.cls : "zoom", clsMin: Math.min(180, Math.max(1, Math.round(Number($("#remMin").value)) || 10)), on: true, asked: true, how, mor: how === "cal" || !$("#remMorOn").checked || !morOk($("#remMor").value) ? "" : $("#remMor").value });
+  remSave({ task: pick("task"), exam: pick("exam"), cls: cls ? cls.cls : "zoom", clsMin: Math.min(180, Math.max(1, Math.round(Number($("#remMin").value)) || 10)), on: true, asked: true, how, mor: how === "cal" || !$("#remMorOn").checked || !morOk($("#remMor").value) ? "" : $("#remMor").value, bg: $("#remBgOn").checked });
+  bgReg();
   $("#remSheet").hidden = true;
   if (how !== "cal") { LS.set("pushSig", null); pushEnable(); }       // asks for permission right inside the tap
   if (how !== "push") openCal();
