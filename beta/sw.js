@@ -2,7 +2,7 @@
 // הבקשות ל-Moodle לא עוברות כאן ולא נשמרות במטמון.
 // the beta (…/beta/) and the regular app share one site: each keeps and cleans only its own cache
 const CH = /\/beta\/$/.test(self.registration.scope) ? "beta-" : "";
-const CACHE = "moodle-tasks-" + CH + "v117";
+const CACHE = "moodle-tasks-" + CH + "v118";
 const SHELL = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "icon-any-192.png", "icon-any-512.png", "apple-touch-icon.png", "favicon-64.png", "badge-96.png", "logo.svg"];
 self.addEventListener("install", e => {
   // "reload": straight from the site, not from the browser's own 10-minute cache (else a new version could install an old page)
@@ -84,6 +84,13 @@ async function dropRest(tag, s) {                    // the server forgets this 
 const BG_GAP = { push: 3 * 3600e3, periodic: 3600e3 };
 const bgShort = n => String(n || "").replace(/^\s*\d{4,7}(\.\d+)*\s*-\s*/, "");
 const bgName = n => { const v = String(n || "").replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim(); return v.replace(/[\s\-–—:|·,]+$/u, "") || v; };
+function bgNight(at, k) {                           // as the app's nightSafe: a days-before reminder never rings between 22:00 and 08:00, but at 20:00
+  if (!/d$/.test(k)) return at;
+  const d = new Date(at), h = d.getHours();
+  if (h >= 8 && h < 22) return at;
+  if (h < 8) d.setDate(d.getDate() - 1);
+  d.setHours(20, 0, 0, 0); return d.getTime();
+}
 const bgClock = (ts, loc) => { const d = new Date(ts * 1000); try { return d.toLocaleString(loc || "he-IL", { weekday: "short", day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" }); } catch (e) { return d.toLocaleString(); } };
 async function bgCheck(why) {
   try {
@@ -128,7 +135,7 @@ async function bgCheck(why) {
       const pre = chg.map(x => "t:" + x.key + ":");
       let items = s.it.filter(i => i.at > now && !pre.some(p => String(i.tag || "").startsWith(p)));
       for (const x of chg) for (const o of s.offs || []) {
-        const at = (x.due - o.s) * 1000;
+        const at = bgNight((x.due - o.s) * 1000, o.k);
         if (at > now) items.push({ at, title: "⏰ " + x.course + ": " + x.name, body: s.tx.due.replace("{o}", o.x).replace("{c}", bgClock(x.due, s.loc)), tag: "t:" + x.key + ":" + o.k });
       }
       items = items.sort((a, b) => a.at - b.at).slice(0, 500);
@@ -172,8 +179,11 @@ self.addEventListener("push", e => {
 });
 self.addEventListener("notificationclick", e => {
   e.notification.close();
+  // a reminder about a task opens that task's page (proposal), not just the app
+  const tg = (e.notification.data && e.notification.data.tag) || "", m = /^t:(.+):[^:]+$/.exec(tg) || /^(?:new|mv):((?:assign|quiz|event):\d+)$/.exec(tg), key = m ? m[1] : "";
   e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(cs => {
     const c = cs.find(w => w.url.startsWith(self.registration.scope));
-    return c ? c.focus() : self.clients.openWindow(self.registration.scope);
+    if (c) { if (key) c.postMessage({ type: "openTask", key }); return c.focus(); }
+    return self.clients.openWindow(self.registration.scope + (key ? "#tk=" + encodeURIComponent(key) : ""));
   }));
 });

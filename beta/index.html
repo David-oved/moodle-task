@@ -1224,6 +1224,8 @@ body[data-density=compact] .task .ck{inset-block-start:6px;width:24px;height:24p
 .st.draft{background:var(--updbg);color:var(--warn)}
 .st.none{background:var(--newbg);color:var(--new)}
 .st.late{background:var(--updbg);color:var(--err)}
+/* proposal (DESIGN 6, 4.5:1): the small status chips' text, a little toward the text colour – same hue, readable in every theme (was ~3:1) */
+.st.draft{color:color-mix(in srgb,var(--warn) 62%,var(--text))}.st.none{color:color-mix(in srgb,var(--new) 62%,var(--text))}.st.late{color:color-mix(in srgb,var(--err) 62%,var(--text))}
 .st.na,.st.unknown{background:var(--track);color:var(--muted)}
 .st.grade{background:var(--accent-soft);color:var(--accent-t)}
 .empty{padding:34px 10px;text-align:center;color:var(--muted)}
@@ -1233,6 +1235,12 @@ body[data-density=compact] .task .ck{inset-block-start:6px;width:24px;height:24p
 /* ---------- settings sheet ---------- */
 .sheet{position:fixed;inset:0;background:#0007;z-index:30;display:flex;align-items:flex-end;justify-content:center}
 .sheet .box:focus{outline:none}
+#ptr{position:fixed;top:60px;left:50%;z-index:9;width:40px;height:40px;border-radius:50%;background:var(--card);color:var(--muted);box-shadow:0 2px 10px #0003;display:flex;align-items:center;justify-content:center;transform:translate(-50%,-50px);opacity:0;pointer-events:none;transition:opacity .15s}
+#ptr.show{opacity:1}#ptr.go{color:var(--accent)}#ptr .i{width:20px;height:20px}
+#ptr:not(.show){transition:opacity .15s,transform .2s}
+#ptr.spin .i{animation:s .8s linear infinite}
+@media (prefers-reduced-motion:reduce){#ptr.spin .i{animation:none}}
+body.calm #ptr.spin .i{animation:none}
 button,a,label,summary,select,[role=button],[data-tk],[data-key]{touch-action:manipulation}   /* two quick taps on a button = two taps, not a zoom (iPhone) */
 .sheet .box{background:var(--card);width:100%;max-width:720px;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px max(20px,env(safe-area-inset-bottom))}
 @media (min-width:760px){ .sheet{align-items:center} .sheet .box{border-radius:18px;max-width:560px} }
@@ -4537,7 +4545,7 @@ async function syncNow(manual) {
 /* ---------- feedback + anonymous usage count ----------
    Sent to the app owner's Google Form (answers land in his Google Sheet). Nothing from Moodle goes there: no name, token, courses or grades.
    The usage count is one row per device per day with a random device id, the app version, language and device type. Users can turn it off. */
-const APP_VERSION = "1.9.4-beta.15";
+const APP_VERSION = "1.9.4-beta.16";
 /* ---------- the community: social.js, loaded only when it is on (or to show the invitation) ---------- */
 const socOn = () => P.soc_on === true;
 const S = (fn, ...a) => { try { return window.SOC && socOn() && SOC[fn] ? SOC[fn](...a) || "" : ""; } catch (e) { console.error(e); return ""; } };
@@ -6756,6 +6764,13 @@ document.addEventListener("mouseover", e => {
     if (cut) { const txt = el.innerText.trim(); if (txt) el.title = txt.slice(0, 300); return; }
   }
 }, { passive: true });
+/* computer: "/" or Ctrl/⌘+K = search (the overview's search box), as on most sites (proposal) */
+document.addEventListener("keydown", e => {
+  const a = document.activeElement, typing = a && (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable);
+  if (!(e.key === "/" && !typing && !e.ctrlKey && !e.metaKey && !e.altKey || (e.key === "k" || e.key === "K") && (e.ctrlKey || e.metaKey)) || !M.token || $$(".sheet:not([hidden])").length || !$("#tour").hidden) return;
+  e.preventDefault(); if (V.view !== "dash") { setView("dash"); render(); window.scrollTo(0, 0); }
+  const q = $("#dQ"); if (q && q.offsetParent) { q.focus(); q.select(); }
+});
 /* Enter, like in any form: in a search box it opens the first result (or just closes the phone keyboard); in a one-line field of a form it saves */
 const ENTER_SAVE = { fTitle: "#fSave", fPlace: "#fSave", fWho: "#fSave", xqName: "#xqSave", xqNote: "#xqSave" };
 document.addEventListener("keydown", e => {
@@ -6767,6 +6782,25 @@ document.addEventListener("keydown", e => {
   const btn = ENTER_SAVE[a.id] ? $(ENTER_SAVE[a.id]) : a.id === "socWaIn" ? a.closest(".sheet") && a.closest(".sheet").querySelector("[data-socwasave]") : null;
   if (btn && !btn.disabled && btn.offsetParent) { e.preventDefault(); btn.click(); }
 });
+/* phones: pull down at the top of a page and let go = refresh, as in most apps (proposal). The page itself doesn't move (David: no rubber band) – only a small round button comes down */
+(() => {
+  const el = document.createElement("div"); el.id = "ptr"; el.setAttribute("aria-hidden", "true"); el.innerHTML = ic("refresh-cw"); document.body.appendChild(el);
+  let y0 = 0, x0 = 0, on = false, d = 0; const LINE = 70;
+  const can = e => matchMedia("(pointer: coarse)").matches && M.token && !$$(".sheet:not([hidden])").length && $("#tour").hidden && !document.body.classList.contains("dashed") && !DX.id && window.scrollY <= 0 && !(e.target.closest && e.target.closest("#tabbar, input, textarea, select, .chips, [draggable=true]"));
+  addEventListener("touchstart", e => { on = e.touches.length === 1 && can(e); if (on) { y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; d = 0; const hd = $(".top"); el.style.top = Math.round(hd ? hd.getBoundingClientRect().bottom : 60) + "px"; } }, { passive: true });
+  addEventListener("touchmove", e => {
+    if (!on) return; const dy = e.touches[0].clientY - y0, dx = e.touches[0].clientX - x0;
+    if (window.scrollY > 0 || Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 10) { on = false; el.className = ""; el.style.transform = ""; return; }
+    d = Math.max(0, Math.min(120, dy * 0.6)); el.className = d > 6 ? "show" + (d >= LINE ? " go" : "") : "";
+    el.style.transform = "translate(-50%," + Math.round(d * 0.5 - 30) + "px) rotate(" + Math.round(d * 3) + "deg)";
+  }, { passive: true });
+  addEventListener("touchend", () => {
+    if (!on) return; on = false;
+    if (d >= LINE) { el.className = "show go spin"; el.style.transform = "translate(-50%,12px)"; useHit("pullRefresh"); refresh(true);
+      const w = setInterval(() => { if (!V.loading) { clearInterval(w); el.className = ""; el.style.transform = ""; } }, 200); }
+    else { el.className = ""; el.style.transform = ""; }
+  }, { passive: true });
+})();
 /* computer: the mouse wheel over an open window (its dimmed part, or a part that has nothing more to scroll) no longer scrolls the page behind it */
 addEventListener("wheel", e => {
   const sh = e.target.closest && e.target.closest(".sheet"); if (!sh || sh.hidden || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
@@ -7346,13 +7380,22 @@ const OFF_S = new Proxy({}, { get: (o, k) => offOk(k) ? offSec(k) : 0 });
 const PS = { p: null, err: null, timer: 0 };
 const clockTxt = ts => { const d = new Date(ts * 1000); try { return d.toLocaleString(t("locale"), { weekday: "short", day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" }); } catch (e) { return d.toLocaleString(); } };
 /* every notification this device should get, by the chosen offsets: one per offset per item */
+/* a reminder "a day (or days) before" a 23:59 deadline used to ring at 23:59 the night before. Days-before reminders that fall between 22:00 and 08:00
+   ring at 20:00 instead (the same evening, or the evening before when it was after midnight). Hours-before reminders stay exact (proposal) */
+function nightSafe(at, k) {
+  if (!/d$/.test(k)) return at;
+  const d = new Date(at * 1000), h = d.getHours();
+  if (h >= 8 && h < 22) return at;
+  if (h < 8) d.setDate(d.getDate() - 1);
+  d.setHours(20, 0, 0, 0); return d.getTime() / 1000;
+}
 function pushItems() {
   const c = remCfg(), now = nowS(), d = V.data, out = [];
   const add = (at, title, body, tag) => { if (at > now) out.push({ at: at * 1000, title, body, tag }); };
   if (d) for (const x of d.tasks) {
     if (!counted(x) || isDone(x) || !x.due || x.due < now) continue;
     if (x.type === "zoom") { if (c.cls !== "none") add(x.due - c.clsMin * 60, "📹 " + shortName(x.course) + ": " + x.name, t("pushClass", c.clsMin), "z:" + x.key); continue; }
-    for (const k of c.task) add(x.due - OFF_S[k], "⏰ " + shortName(x.course) + ": " + x.name, t("pushDue", offTxt(k), clockTxt(x.due)), "t:" + x.key + ":" + k);
+    for (const k of c.task) add(nightSafe(x.due - OFF_S[k], k), "⏰ " + shortName(x.course) + ": " + x.name, t("pushDue", offTxt(k), clockTxt(x.due)), "t:" + x.key + ":" + k);
   }
   for (const x of examList()) for (const k of c.exam) {
     const at = x.allDay ? dayStart(x.ts) - OFF_S[k] + 9 * 3600 : x.ts - OFF_S[k];      // an all-day exam: at 09:00 that many days before
@@ -7670,9 +7713,16 @@ function showMain() {
   else if (!navigator.webdriver) setTimeout(() => { if ($("#tour").hidden && !whatsNew()) setTimeout(maybeSocIntro, 2500); }, 900);
   else if (LS.get("seenVer", null) === null) LS.set("seenVer", APP_VERSION);
 }
+/* a reminder was tapped: its task's page, once the data is there (proposal) */
+function openTaskSoon(key, tries) {
+  if (typeof key !== "string" || key.length > 120) return;
+  if (V.data && V.data.tasks.some(x => x.key === key)) { $$(".sheet:not([hidden])").forEach(sh => sh.hidden = true); if (V.view !== "dash" && V.view !== "tasks") { setView("dash"); render(); } openTask(key); useHit("notifOpen"); return; }
+  if ((tries || 0) < 40) setTimeout(() => openTaskSoon(key, (tries || 0) + 1), 500);
+}
 function importFromHash() {
   const h = location.hash.slice(1); if (!h) return false;
   const q = new URLSearchParams(h), tk = q.get("t");
+  if (q.get("tk") && !tk) { history.replaceState(null, "", location.pathname + location.search); openTaskSoon(q.get("tk")); return false; }
   history.replaceState(null, "", location.pathname + location.search);   // the token does not stay in the address bar or history
   if (q.get("tt") || q.get("cc")) importShared(q);
   { const ad = q.get("admin"); if (ad && /^[\w-]{10,100}$/.test(ad)) setTimeout(() => socOn() ? socEnsure(() => SOC.adminClaim(ad)) : toast(t("adJoinFirst"), 6000), 1500); }   // a one-time code that makes this community account an admin
@@ -8167,6 +8217,9 @@ window.addEventListener("resize", () => { const b = $("#dash"); if (b) for (cons
 $("#tabbar").addEventListener("click", e => { if (e.target.closest("#bNavSet")) return; const b = e.target.closest("[data-v]"); if (b) { setView(b.dataset.v); if (b.dataset.v === "dash") V.focus = null; render(); window.scrollTo(0, 0); } });
 /* back after a while away (1 hour by default): start again from the overview, like opening the app fresh, and quietly look for a new version */
 let awayAt = 0;
+/* went to Moodle from a task's page (usually to submit): coming back finds that same page, with its status fresh (proposal) */
+const MOODLE_TRIP = { key: "", at: 0 };
+document.addEventListener("click", e => { const a = e.target.closest && e.target.closest("#tkSheet a[href^='http']"); if (a && TK.key) { MOODLE_TRIP.key = TK.key; MOODLE_TRIP.at = Date.now(); } }, true);
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) { awayAt = Date.now(); return; }
   const mins = AWAY_OPTS.includes(P.away) ? P.away : 5;
@@ -8175,7 +8228,8 @@ document.addEventListener("visibilitychange", () => {
   // a window with something typed in it (a message, feedback, a note) stays as it is – and then the app doesn't reload into a new version either
   const typed = sh => [...sh.querySelectorAll("textarea, input[type=text], input[type=search], input[type=url], input:not([type])")].some(i => i.value.trim() && i.value !== i.defaultValue) || !!sh.querySelector("input:focus,textarea:focus");
   let kept = 0;
-  $$(".sheet:not([hidden])").forEach(sh => { if (typed(sh)) kept++; else sh.hidden = true; });
+  const fromMoodle = MOODLE_TRIP.key && Date.now() - MOODLE_TRIP.at < 3 * 3600e3 && !$("#tkSheet").hidden && TK.key === MOODLE_TRIP.key; MOODLE_TRIP.key = "";
+  $$(".sheet:not([hidden])").forEach(sh => { if (typed(sh) || fromMoodle && sh.id === "tkSheet") kept++; else sh.hidden = true; });
   if (!$("#tour").hidden) closeTour();
   if (DX.id) dExpClose();
   V.focus = null; V.hl = null; if (!kept) { setView("dash"); render(); window.scrollTo(0, 0); updQuiet(); } else updWaiting();
@@ -8199,7 +8253,7 @@ window.addEventListener("online", () => { if (M.token) refresh(); });
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
   const hadSw = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register("sw.js").catch(() => {});
-  navigator.serviceWorker.addEventListener("message", e => { if (e.data && e.data.type === "updated") showUpd(); });
+  navigator.serviceWorker.addEventListener("message", e => { if (e.data && e.data.type === "updated") showUpd(); if (e.data && e.data.type === "openTask") openTaskSoon(e.data.key); });
   navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadSw) showUpd(); });
 }
 function showUpd(line) {
