@@ -396,7 +396,7 @@ html[dir=rtl] .aiM.ai{align-self:flex-end;flex-direction:row-reverse}
 .aiSt2.timeline li:not(:last-child)::before{content:"";position:absolute;inset-inline-start:12px;top:26px;bottom:-12px;width:2px;background:color-mix(in srgb,var(--bc) 35%,transparent)}
 .aiSt2.cards li{padding:10px;border-radius:13px;background:var(--card);border:1px solid var(--line)}
 .aiFaR{display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}.aiFaR:last-child{border-bottom:0}
-.aiFaR .aiIc{color:var(--bc)}.aiFaR span{flex:1;color:var(--muted)}.aiFaR b{font-weight:750;text-align:end;overflow-wrap:anywhere}
+.aiFaR .aiIc{color:var(--bc)}.aiFaR span{flex:1 1 auto;min-width:min(6em,42%);color:var(--muted);overflow-wrap:break-word}.aiFaR b{font-weight:750;text-align:end;overflow-wrap:anywhere}
 .aiFaR small{flex-basis:100%;order:5;font-size:13px;line-height:1.45;color:var(--text);opacity:.85;overflow-wrap:anywhere}.aiFaR.hd{flex-wrap:wrap;row-gap:3px;align-items:baseline}.aiFaR.hd span{color:var(--text);font-weight:750}
 .aiFa.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.aiFa.grid>.aiBkT{grid-column:1/-1;margin-bottom:0}
 .aiFa.grid .aiFaR{flex-direction:column;align-items:flex-start;gap:3px;padding:9px;border:1px solid var(--line);border-radius:12px;background:var(--card)}.aiFa.grid .aiFaR b{text-align:start}
@@ -437,10 +437,10 @@ html[dir=rtl] .aiM.ai{align-self:flex-end;flex-direction:row-reverse}
 .aiTbP{display:none;font-size:14px;line-height:1.55;white-space:pre-line}.aiTbP.on{display:block;animation:aiKRise .3s ease both}
 .aiTmr{white-space:nowrap;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
 .aiTblW{overflow-x:auto;margin:0 -4px;padding:0 4px}.aiTbl table{border-collapse:collapse;width:100%;font-size:13.5px}
-.aiTbl th,.aiTbl td{padding:8px 9px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}.aiTbl thead th{color:var(--bc);font-weight:800;font-size:12.5px}.aiTbl tbody th{font-weight:700;color:var(--muted)}
+.aiTbl th,.aiTbl td{padding:8px 9px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:break-word;word-break:normal;min-width:5.2em}      /* (not "anywhere": that lets the auto table layout squeeze a column to a single letter, one letter per line) */.aiTbl thead th{color:var(--bc);font-weight:800;font-size:12.5px}.aiTbl tbody th{font-weight:700;color:var(--muted)}
 .aiTbl.striped tbody tr:nth-child(odd){background:color-mix(in srgb,var(--bc) 7%,transparent)}
 @container aip (max-width:560px){          /* a table of three or more columns on a phone: every row becomes a small card (key cell as the title, the other cells as "column: value"), never words cut in the middle */
-  .aiTbl.stk thead{display:none}.aiTbl.stk table,.aiTbl.stk tbody{display:block}
+  .aiTbl.stk thead{display:none}.aiTbl.stk table,.aiTbl.stk tbody{display:block}.aiTbl.stk th,.aiTbl.stk td{min-width:0}
   .aiTbl.stk tr{display:block;padding:10px 12px;margin-bottom:8px;border:1px solid var(--line);border-radius:12px;background:var(--card)}.aiTbl.stk tr:last-child{margin-bottom:0}
   .aiTbl.stk th{display:block;border:0;padding:0 0 4px;color:var(--text);font-size:14.5px;font-weight:800}
   .aiTbl.stk td{display:grid;grid-template-columns:minmax(64px,34%) minmax(0,1fr);gap:8px;border:0;padding:3px 0;font-size:13.5px}
@@ -1100,17 +1100,23 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
 .aiCite{display:inline;padding:0 7px;margin:0 1px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:99px;background:var(--accent-soft);color:var(--accent-t,var(--accent));font:inherit;font-size:.92em;font-weight:700;cursor:pointer;white-space:nowrap}
 .aiCite:hover,.aiCite:focus-visible{background:var(--accent);color:var(--on-accent,#fff);outline:0}
 /* a computer: the document sits beside the chat (the chat stays usable), with room for the pages */
-.aiP.aiDesk.aiVwOn{grid-template-columns:var(--aiRail,296px) minmax(0,1fr) minmax(440px,46%)}
-.aiP.aiDesk .aiVw{position:relative;inset:auto;grid-column:3;grid-row:1/-1;z-index:1;min-height:0;border-inline-start:1px solid var(--line);animation:aiVinD .22s ease-out}
+.aiP.aiDesk.aiVwOn{grid-template-columns:0 minmax(0,1fr) minmax(420px,48%)}
+.aiP.aiDesk.aiVwOn>.aiRail{visibility:hidden;overflow:hidden;border:0}
+.aiP.aiDesk.aiVwOn .aiMs{container:aip / inline-size}        /* the cards in the narrower chat column lay themselves out by the column, not by the whole panel (a table once broke into one letter per line here) */
+.aiP.aiVwOn .aiVw{position:relative;inset:auto;grid-column:3;grid-row:1/-1;z-index:1;min-height:0;border-inline-start:1px solid var(--line);animation:aiVinD .22s ease-out}
 @keyframes aiVinD{from{opacity:0;transform:translateX(18px)}}
 .aiP.aiDesk.aiVwOn>.aiFt{grid-column:2 / 4;grid-row:3}
 .aiP.aiDesk.aiVwOn .aiVw{grid-row:1 / 3}
-.aiP.aiDesk .aiVa{display:none}
-.aiP.aiDesk.aiVwOn .aiIn textarea{min-height:56px;font-size:17px}
-.aiDc{display:flex;align-items:center;gap:6px;margin:0 auto 8px;max-width:760px;padding:4px 6px 4px 12px;border-radius:99px;background:var(--accent-soft);color:var(--accent-t,var(--accent));font-size:13px;font-weight:700}
-.aiDc[hidden]{display:none}.aiDc span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.aiDc button{flex:none;width:24px;height:24px;padding:0;border:0;border-radius:50%;background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer}.aiDc button:hover{background:color-mix(in srgb,var(--accent) 18%,transparent)}
-.aiDc svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.aiP.aiVwOn .aiVa,.aiP.aiVwOn .aiVf{display:none}                     /* beside the chat there is ONE question box (the chat's), and the quick questions sit in the bar above it */
+.aiP.aiVwOn .aiNt{display:none}.aiP.aiVwOn .aiVn{bottom:14px}
+.aiP.aiDesk.aiVwOn .aiIn textarea{min-height:50px;font-size:17px}
+.aiDc{display:flex;align-items:center;gap:10px;margin:0 auto 8px;max-width:1100px}
+.aiDc[hidden]{display:none}
+.aiDcI{flex:0 1 auto;min-width:0;max-width:44%;display:flex;align-items:center;gap:6px;padding:4px 6px 4px 12px;border-radius:99px;background:var(--accent-soft);color:var(--accent-t,var(--accent));font-size:13px;font-weight:700}
+.aiDc .aiVc{flex:1 1 0;min-width:0}
+.aiDc span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.aiDcI button{flex:none;width:24px;height:24px;padding:0;border:0;border-radius:50%;background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer}.aiDcI button:hover{background:color-mix(in srgb,var(--accent) 18%,transparent)}
+.aiDcI svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 .aiP.aiDesk .aiVh{padding-top:12px}.aiP.aiDesk .aiVb{padding:18px}.aiP.aiDesk .aiVp{max-width:1000px;cursor:zoom-in}
 .aiP.aiDesk .aiVx{font-size:calc(15.5px*var(--vz,1));max-width:820px}
 /* menu, dialog */
@@ -2585,7 +2591,7 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
     const dc = panel.querySelector(".aiDc"), inp = panel.querySelector(".aiIn textarea"); if (!dc || !inp) return;
     if (!name) { dc.hidden = true; dc.innerHTML = ""; inp.placeholder = tx("ph"); return; }
     if (dc.hidden || !dc.firstChild) {
-      dc.hidden = false; dc.innerHTML = '<span></span><button type="button"></button>';
+      dc.hidden = false; dc.innerHTML = '<div class="aiDcI"><span></span><button type="button"></button></div>';
       const b = dc.querySelector("button"); b.innerHTML = I_X; b.setAttribute("aria-label", tx("close")); b.title = tx("close"); b.onclick = () => closePreview(true);
     }
     dc.querySelector("span").textContent = tx("pvCtx", name, page);
@@ -2599,7 +2605,7 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
     const ref = o.ref, name = o.name || "file", lab = ftype(name)[0];
     if (vw && vw._ref === ref && vwSt) { if (o.page) vwSt.goto(o.page); return; }          // already open (a "page 5" link): only go there
     closePreview(false);
-    const desk = panel.classList.contains("aiDesk");                                         // a computer: the window sits beside the chat
+    const desk = panel.classList.contains("aiDesk") && panel.clientWidth >= 1000;           // a computer (or a tablet on its side): the window sits beside the chat; a narrower screen gets the full window
     const mine = vw = document.createElement("div"); vw._from = o.from || null; vw._ref = ref; vw._name = name;
     vw.className = "aiVw"; vw.setAttribute("role", "dialog"); vw.setAttribute("aria-label", name); if (!desk) vw.setAttribute("aria-modal", "true");
     vw.innerHTML = '<div class="aiVh"><button type="button" class="aiHb" data-v="x"></button><div class="aiVt"><b dir="auto"></b><small></small></div>' +
@@ -2711,6 +2717,7 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
       // the page indicator (go to a page by typing it), the questions bar and find-in-document
       pin.value = "1"; pout.textContent = "/ " + els.length; if (els.length > 1) pill.hidden = false;
       renderChips(); foot.hidden = false;
+      if (desk) { const dc = panel.querySelector(".aiDc"); if (dc) dc.appendChild(chips); }       // the quick questions move to the bar above the chat's own question box
       requestAnimationFrame(() => { if (vw === mine) vw.style.setProperty("--vfh", foot.offsetHeight + "px"); });       // the page indicator floats just above the questions bar
       sbtn.hidden = false;
       let sT = 0, sSeq = 0;
