@@ -410,6 +410,8 @@ html[dir=rtl] .aiM.ai{align-self:flex-end;flex-direction:row-reverse}
 .aiPz{display:flex;flex-wrap:wrap;gap:8px}.aiPz>.aiBkT{flex-basis:100%;margin-bottom:0}
 .aiPzI{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.aiPzI span{font-size:13.5px;min-width:0;overflow-wrap:anywhere}.aiPzI b{font-weight:850;color:var(--bc);font-size:15px;min-width:0;overflow-wrap:anywhere}
 .aiPz.tags .aiPzI{max-width:100%;box-sizing:border-box;padding:6px 13px;border-radius:16px;background:color-mix(in srgb,var(--bc) 14%,var(--card));border:1px solid color-mix(in srgb,var(--bc) 30%,var(--line))}
+.aiPz.rows>.aiBkT{flex:none;margin-bottom:4px}      /* (in a column the 100% basis of the title meant the whole height of a stretched card: the title sank below the rows) */
+.aiPzI b,.aiFaR b,.aiHlI b{unicode-bidi:plaintext}                  /* "4.0 m/s" reads in its own direction, not as "m/s 4.0" in a Hebrew line */
 .aiPz.rows{flex-direction:column;gap:0}.aiPz.rows .aiPzI{justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--line)}.aiPz.rows .aiPzI:last-child{border-bottom:0}
 .aiPz.big .aiPzI{flex:1;min-width:110px;flex-direction:column;align-items:flex-start;gap:2px;padding:10px;border-radius:13px;background:var(--card);border:1px solid var(--line)}.aiPz.big .aiPzI b{font-size:24px}
 .aiCo2,.aiBn{display:flex;gap:10px;align-items:flex-start;line-height:1.45;font-size:14px}.aiCo2>.aiIc,.aiBn>.aiIc{color:var(--bc);margin-top:1px}.aiCo2 b{display:block;margin-bottom:1px}
@@ -1403,7 +1405,28 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
   const I_SHARE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>';
   const I_SELECT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M8 12h8"/></svg>';
 
-  const esc2 = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  /*DELATEX-START*/
+  const SUP_CH = { "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹", "+": "⁺", "-": "⁻", "−": "⁻", "n": "ⁿ", "i": "ⁱ", "(": "⁽", ")": "⁾" };
+  const SUB_CH = { "0": "₀", "1": "₁", "2": "₂", "3": "₃", "4": "₄", "5": "₅", "6": "₆", "7": "₇", "8": "₈", "9": "₉", "+": "₊", "-": "₋", "−": "₋", "(": "₍", ")": "₎", a: "ₐ", e: "ₑ", h: "ₕ", i: "ᵢ", j: "ⱼ", k: "ₖ", l: "ₗ", m: "ₘ", n: "ₙ", o: "ₒ", p: "ₚ", r: "ᵣ", s: "ₛ", t: "ₜ", u: "ᵤ", v: "ᵥ", x: "ₓ" };
+  const TEX_SYM = { alpha: "α", beta: "β", gamma: "γ", delta: "δ", Delta: "Δ", epsilon: "ε", varepsilon: "ε", theta: "θ", Theta: "Θ", lambda: "λ", Lambda: "Λ", mu: "μ", pi: "π", Pi: "Π", rho: "ρ", sigma: "σ", Sigma: "Σ", tau: "τ", phi: "φ", varphi: "φ", Phi: "Φ", omega: "ω", Omega: "Ω", eta: "η", nu: "ν", chi: "χ", psi: "ψ", zeta: "ζ", kappa: "κ", xi: "ξ",
+    cdot: "·", times: "×", pm: "±", mp: "∓", le: "≤", leq: "≤", ge: "≥", geq: "≥", ne: "≠", neq: "≠", approx: "≈", infty: "∞", to: "→", rightarrow: "→", Rightarrow: "⇒", leftarrow: "←", partial: "∂", nabla: "∇", sum: "Σ", int: "∫", deg: "°", circ: "°", ldots: "…", dots: "…", div: "÷", propto: "∝", quad: " ", qquad: " " };
+  // the model is told not to write LaTeX, but when it does ($x = \frac{1}{2}at^2$, v_{0y}, m/s^2) the student would see raw code: it becomes plain text with unicode signs
+  function deLatex(s) {
+    s = String(s);
+    if (!(/\\[a-zA-Z]/.test(s) || /\$\$/.test(s) || /\$[^$]*[\\^_{}=][^$]*\$/.test(s))) return s;
+    let t = s.replace(/\$+/g, "");
+    for (let i = 0; i < 3; i++) t = t.replace(/\\[dt]?frac\s*\{((?:[^{}]|\{[^{}]*\})*)\}\s*\{((?:[^{}]|\{[^{}]*\})*)\}/g, (m, a, b) => (a.trim() === "1" && b.trim() === "2") ? "½" : "(" + a.trim() + ")/(" + b.trim() + ")");
+    t = t.replace(/\\sqrt\s*\{((?:[^{}]|\{[^{}]*\})*)\}/g, "√($1)").replace(/\\sqrt\s*([A-Za-z0-9])/g, "√$1")
+      .replace(/\\(?:text|textbf|mathrm|mathbf|mathit|operatorname|mbox)\s*\{([^{}]*)\}/g, "$1")
+      .replace(/\\(?:left|right|big|Big|bigg|displaystyle)(?![a-zA-Z])\s*/g, "")
+      .replace(/\\([a-zA-Z]+)/g, (m, n) => TEX_SYM[n] !== undefined ? TEX_SYM[n] : n)
+      .replace(/\\[,;:! ]/g, " ");
+    t = t.replace(/\^\{([^{}]*)\}|\^([0-9+\-−A-Za-z])/g, (m, a, b) => { const x = a != null ? a : b; return [...x].every(c => SUP_CH[c]) ? [...x].map(c => SUP_CH[c]).join("") : "^" + x; });
+    t = t.replace(/_\{([^{}]*)\}|_([0-9A-Za-z])/g, (m, a, b) => { const x = a != null ? a : b; return [...x].every(c => SUB_CH[c]) ? [...x].map(c => SUB_CH[c]).join("") : "_" + x; });
+    return t.replace(/[{}]/g, "").replace(/ {2,}/g, " ");
+  }
+  /*DELATEX-END*/
+  const esc2 = s => deLatex(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   /* a small, safe markdown: everything is escaped first, then **bold**, `code`, lists, headings, http(s) links */
   function inline(s) {
