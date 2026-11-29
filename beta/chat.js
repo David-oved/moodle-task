@@ -39,7 +39,7 @@
       devT: "למפתחים: מפתח AI אישי", devNote: "אופציה למפתחים: הבוט יענה בעזרת מפתח ה-API שלך (Google, OpenAI, Grok או Groq) במקום המודל הציבורי. הקריאות מחויבות בחשבון שלך אצל הספק. המפתח נשמר מוצפן אצלנו ולא מוצג שוב.", devNone: "אין מפתח אישי: הבוט משתמש במודל הציבורי.", devSaved: m => "מפתח שמור: " + m, devPh: "הדבק מפתח API", devSave: "שמור מפתח", devList: "טען מודלים", devTest: "בדוק", devOn: "השתמש במפתח האישי שלי", devDel: "מחק את המפתח", devDelQ: "למחוק את המפתח האישי? הבוט יחזור למודל הציבורי.", devOk: ms => "עובד · " + ms + " שניות", devFail: "נכשל", useTitle: "שימוש במפתח", useCalls: "קריאות", useFails: "נכשלו", useEmpty: "עדיין אין שימוש בשבוע האחרון", useNote: "רק על המפתח האישי שלך, 7 הימים האחרונים. אצל הספק תראה את החיוב המלא.", useBtn: "השימוש במפתח שלי",
       winMin: "הקטן לחלון קטן (אפשר להמשיך להשתמש באפליקציה)", winMax: "הגדל למסך מלא", wipeBtn: "מחק את כל המידע שלי", wipeQ1: "למחוק את כל מה שיש עליך אצלנו? השיחות, הזיכרון והחשבון שלך יימחקו, ואי אפשר לשחזר.", wipeQ2: "בטוח? אחרי המחיקה זה כאילו מעולם לא פתחת את הצ'אט.", wipeOk: "המשך", wipeOk2: "מחק הכול", wiped: "כל המידע שלך נמחק", memDelAll: "מחק את כל הזיכרון", memDelAllQ: "למחוק את כל מה שאני זוכר עליך? אי אפשר לשחזר.", memLeft: "עזבת", memDelOne: "מחק", memCount: n => n === 1 ? "דבר אחד" : n + " דברים",
       pv: "תצוגה מקדימה", pvLoad: "פותח את המסמך", pvPages: n => (n === 1 ? "עמוד אחד" : n + " עמודים"), pvPage: "עמוד", pvSlide: "שקף", pvAsk: "שאל את אורי על המסמך", pvAskMsg: n => "מה כתוב ב\"" + n + "\"? סכם לי אותו בקצרה.",
-      pvNo: "אי אפשר להציג את הקובץ הזה כאן. אפשר להוריד אותו.", pvBad: "העמוד לא נטען. הקש לנסות שוב.", pvFind: "חיפוש במסמך", pvFindPh: "חפש במסמך…", pvNone: "לא נמצא", pvZin: "הגדל", pvZout: "הקטן", pvGo: "מעבר לעמוד", pvPh: "שאל על המסמך…",
+      pvNo: "אי אפשר להציג את הקובץ הזה כאן. אפשר להוריד אותו.", pvBad: "העמוד לא נטען. הקש לנסות שוב.", pvCtx: (n, p) => "שואל על: " + n + " · עמוד " + p, pvPhDoc: n => "שאל על \"" + n + "\"…", pvFind: "חיפוש במסמך", pvFindPh: "חפש במסמך…", pvNone: "לא נמצא", pvZin: "הגדל", pvZout: "הקטן", pvGo: "מעבר לעמוד", pvPh: "שאל על המסמך…",
       pvC: (n, p, many) => [{ l: "סכם", t: "סכם לי את \"" + n + "\" בקצרה." }].concat(many ? [{ l: "הסבר עמוד " + p, t: "הסבר לי מה כתוב בעמוד " + p + " ב\"" + n + "\"." }] : [], [{ l: "נקודות מפתח", t: "מה הנקודות החשובות ב\"" + n + "\"?" }, { l: "שאלות לתרגול", t: "תן לי כמה שאלות לתרגול על \"" + n + "\" כדי לבדוק שהבנתי." }]),
       fileHint: "הקש להורדה",dlDone: "הורד", dlProg: (p, a, b) => p + "% · " + a + " מתוך " + b,
     },
@@ -69,7 +69,7 @@
       devT: "For developers: personal AI key", devNote: "Developer option: the bot answers with your own API key (Google, OpenAI, Grok or Groq) instead of the public model. Calls are billed to your account with the provider. The key is stored encrypted and never shown again.", devNone: "No personal key: the bot uses the public model.", devSaved: m => "Saved key: " + m, devPh: "Paste an API key", devSave: "Save key", devList: "Load models", devTest: "Test", devOn: "Use my personal key", devDel: "Delete the key", devDelQ: "Delete the personal key? The bot returns to the public model.", devOk: ms => "Works · " + ms + " s", devFail: "Failed", useTitle: "Key usage", useCalls: "calls", useFails: "failed", useEmpty: "No usage in the last week", useNote: "Only your personal key, last 7 days. The full bill is with the provider.", useBtn: "My key usage",
       winMin: "Shrink to a small window (keep using the app)", winMax: "Make full screen", wipeBtn: "Delete all my data", wipeQ1: "Delete everything we hold about you? Your chats, memory and account will be erased and this can’t be undone.", wipeQ2: "Are you sure? Afterwards it is as if you never opened the chat.", wipeOk: "Continue", wipeOk2: "Delete everything", wiped: "All your data was deleted", memDelAll: "Delete all memory", memDelAllQ: "Delete everything I remember about you? This can’t be undone.", memLeft: "Left", memDelOne: "Delete", memCount: n => n === 1 ? "1 item" : n + " items",
       pv: "Preview", pvLoad: "Opening the document", pvPages: n => (n === 1 ? "1 page" : n + " pages"), pvPage: "Page", pvSlide: "Slide", pvAsk: "Ask Uri about this document", pvAskMsg: n => "What does \"" + n + "\" say? Please summarize it briefly.",
-      pvNo: "This file cannot be shown here. You can download it.", pvBad: "The page did not load. Tap to try again.", pvFind: "Find in document", pvFindPh: "Find in the document…", pvNone: "Nothing found", pvZin: "Zoom in", pvZout: "Zoom out", pvGo: "Go to page", pvPh: "Ask about the document…",
+      pvNo: "This file cannot be shown here. You can download it.", pvBad: "The page did not load. Tap to try again.", pvCtx: (n, p) => "Asking about: " + n + " · page " + p, pvPhDoc: n => "Ask about \"" + n + "\"…", pvFind: "Find in document", pvFindPh: "Find in the document…", pvNone: "Nothing found", pvZin: "Zoom in", pvZout: "Zoom out", pvGo: "Go to page", pvPh: "Ask about the document…",
       pvC: (n, p, many) => [{ l: "Summarize", t: "Summarize \"" + n + "\" briefly." }].concat(many ? [{ l: "Explain page " + p, t: "Explain what page " + p + " of \"" + n + "\" says." }] : [], [{ l: "Key points", t: "What are the key points of \"" + n + "\"?" }, { l: "Practice questions", t: "Give me a few practice questions on \"" + n + "\" to check that I understood." }]),
       fileHint: "Tap to download",dlDone: "Downloaded", dlProg: (p, a, b) => p + "% · " + a + " of " + b,
     },
@@ -99,7 +99,7 @@
       devT: "Pour les développeurs : clé IA perso", devNote: "Option développeur : le bot répond avec ta propre clé API (Google, OpenAI, Grok ou Groq) au lieu du modèle public. Les appels sont facturés chez le fournisseur. La clé est chiffrée et jamais ré-affichée.", devNone: "Pas de clé perso : le bot utilise le modèle public.", devSaved: m => "Clé enregistrée : " + m, devPh: "Colle une clé API", devSave: "Enregistrer", devList: "Charger les modèles", devTest: "Tester", devOn: "Utiliser ma clé perso", devDel: "Supprimer la clé", devDelQ: "Supprimer la clé perso ? Le bot revient au modèle public.", devOk: ms => "OK · " + ms + " s", devFail: "Échec", useTitle: "Usage clé", useCalls: "appels", useFails: "échecs", useEmpty: "Aucun usage cette semaine", useNote: "Uniquement ta clé perso, 7 derniers jours.", useBtn: "Usage de ma clé",
       winMin: "Réduire en petite fenêtre (continuer à utiliser l’appli)", winMax: "Plein écran", wipeBtn: "Supprimer toutes mes données", wipeQ1: "Supprimer tout ce que nous avons sur toi ? Tes conversations, ta mémoire et ton compte seront effacés, de façon irréversible.", wipeQ2: "Sûr ? Ensuite, c’est comme si tu n’avais jamais ouvert le chat.", wipeOk: "Continuer", wipeOk2: "Tout supprimer", wiped: "Toutes tes données ont été supprimées", memDelAll: "Supprimer toute la mémoire", memDelAllQ: "Supprimer tout ce dont je me souviens ? Cette action est irréversible.", memLeft: "Quitté", memDelOne: "Supprimer", memCount: n => n === 1 ? "1 élément" : n + " éléments",
       pv: "Aperçu", pvLoad: "Ouverture du document", pvPages: n => (n === 1 ? "1 page" : n + " pages"), pvPage: "Page", pvSlide: "Diapo", pvAsk: "Demander à Uri à propos du document", pvAskMsg: n => "Que dit « " + n + " » ? Résume-le brièvement.",
-      pvNo: "Ce fichier ne peut pas être affiché ici. Vous pouvez le télécharger.", pvBad: "La page ne s'est pas chargée. Touchez pour réessayer.", pvFind: "Rechercher dans le document", pvFindPh: "Rechercher dans le document…", pvNone: "Aucun résultat", pvZin: "Agrandir", pvZout: "Réduire", pvGo: "Aller à la page", pvPh: "Poser une question sur le document…",
+      pvNo: "Ce fichier ne peut pas être affiché ici. Vous pouvez le télécharger.", pvBad: "La page ne s'est pas chargée. Touchez pour réessayer.", pvCtx: (n, p) => "Question sur : " + n + " · page " + p, pvPhDoc: n => "Poser une question sur « " + n + " »…", pvFind: "Rechercher dans le document", pvFindPh: "Rechercher dans le document…", pvNone: "Aucun résultat", pvZin: "Agrandir", pvZout: "Réduire", pvGo: "Aller à la page", pvPh: "Poser une question sur le document…",
       pvC: (n, p, many) => [{ l: "Résumer", t: "Résume « " + n + " » brièvement." }].concat(many ? [{ l: "Expliquer la page " + p, t: "Explique ce que dit la page " + p + " de « " + n + " »." }] : [], [{ l: "Points clés", t: "Quels sont les points clés de « " + n + " » ?" }, { l: "Questions d'entraînement", t: "Donne-moi quelques questions d'entraînement sur « " + n + " » pour vérifier que j'ai compris." }]),
       fileHint: "Touchez pour télécharger",dlDone: "Téléchargé", dlProg: (p, a, b) => p + " % · " + a + " sur " + b,
     },
@@ -1103,6 +1103,14 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
 .aiP.aiDesk.aiVwOn{grid-template-columns:var(--aiRail,296px) minmax(0,1fr) minmax(440px,46%)}
 .aiP.aiDesk .aiVw{position:relative;inset:auto;grid-column:3;grid-row:1/-1;z-index:1;min-height:0;border-inline-start:1px solid var(--line);animation:aiVinD .22s ease-out}
 @keyframes aiVinD{from{opacity:0;transform:translateX(18px)}}
+.aiP.aiDesk.aiVwOn>.aiFt{grid-column:2 / 4;grid-row:3}
+.aiP.aiDesk.aiVwOn .aiVw{grid-row:1 / 3}
+.aiP.aiDesk .aiVa{display:none}
+.aiP.aiDesk.aiVwOn .aiIn textarea{min-height:56px;font-size:17px}
+.aiDc{display:flex;align-items:center;gap:6px;margin:0 auto 8px;max-width:760px;padding:4px 6px 4px 12px;border-radius:99px;background:var(--accent-soft);color:var(--accent-t,var(--accent));font-size:13px;font-weight:700}
+.aiDc[hidden]{display:none}.aiDc span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.aiDc button{flex:none;width:24px;height:24px;padding:0;border:0;border-radius:50%;background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer}.aiDc button:hover{background:color-mix(in srgb,var(--accent) 18%,transparent)}
+.aiDc svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 .aiP.aiDesk .aiVh{padding-top:12px}.aiP.aiDesk .aiVb{padding:18px}.aiP.aiDesk .aiVp{max-width:1000px;cursor:zoom-in}
 .aiP.aiDesk .aiVx{font-size:calc(15.5px*var(--vz,1));max-width:820px}
 /* menu, dialog */
@@ -2569,8 +2577,19 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
     try { vwIO && vwIO.disconnect(); } catch (e) {}
     vwUrls.forEach(u => { try { URL.revokeObjectURL(u); } catch (e) {} }); vwUrls = []; vwIO = null; vwSt = null;
     const from = vw._from; vw.remove(); vw = null;
-    if (panel) panel.classList.remove("aiVwOn");
+    if (panel) { panel.classList.remove("aiVwOn"); docCtx(null); }
     if (restore && from && from.isConnected) { try { from.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  // a computer: while a document is open there is ONE question box (the chat's, wide, under both) and what is typed in it is about the document; this line says so
+  function docCtx(name, page) {
+    const dc = panel.querySelector(".aiDc"), inp = panel.querySelector(".aiIn textarea"); if (!dc || !inp) return;
+    if (!name) { dc.hidden = true; dc.innerHTML = ""; inp.placeholder = tx("ph"); return; }
+    if (dc.hidden || !dc.firstChild) {
+      dc.hidden = false; dc.innerHTML = '<span></span><button type="button"></button>';
+      const b = dc.querySelector("button"); b.innerHTML = I_X; b.setAttribute("aria-label", tx("close")); b.title = tx("close"); b.onclick = () => closePreview(true);
+    }
+    dc.querySelector("span").textContent = tx("pvCtx", name, page);
+    inp.placeholder = tx("pvPhDoc", name);
   }
   const openPreview = pv => {
     const fb = pv.parentElement && pv.parentElement.querySelector(".aiFile"); if (!fb) return;
@@ -2581,7 +2600,7 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
     if (vw && vw._ref === ref && vwSt) { if (o.page) vwSt.goto(o.page); return; }          // already open (a "page 5" link): only go there
     closePreview(false);
     const desk = panel.classList.contains("aiDesk");                                         // a computer: the window sits beside the chat
-    const mine = vw = document.createElement("div"); vw._from = o.from || null; vw._ref = ref;
+    const mine = vw = document.createElement("div"); vw._from = o.from || null; vw._ref = ref; vw._name = name;
     vw.className = "aiVw"; vw.setAttribute("role", "dialog"); vw.setAttribute("aria-label", name); if (!desk) vw.setAttribute("aria-modal", "true");
     vw.innerHTML = '<div class="aiVh"><button type="button" class="aiHb" data-v="x"></button><div class="aiVt"><b dir="auto"></b><small></small></div>' +
       '<button type="button" class="aiHb aiVz" data-v="zo"></button><button type="button" class="aiHb aiVz" data-v="zi"></button><button type="button" class="aiHb" data-v="s" hidden></button><button type="button" class="aiHb" data-v="dl"></button></div>' +
@@ -2602,7 +2621,7 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
     const fb = o.fb || (() => { const t = document.createElement("div"); t.innerHTML = fileCard(ref, name, o.size || ""); return t.querySelector(".aiFile"); })();
     db.onclick = () => downloadFile(fb);
     vw.addEventListener("keydown", e => { if (e.key === "Escape") { e.stopPropagation(); closePreview(true); } });
-    panel.appendChild(vw); if (desk) panel.classList.add("aiVwOn"); try { body.focus({ preventScroll: true }); } catch (e) {}
+    panel.appendChild(vw); if (desk) { panel.classList.add("aiVwOn"); docCtx(name, 1); } try { body.focus({ preventScroll: true }); } catch (e) {}
     const msg = (text, withDl) => {
       body.innerHTML = '<div class="aiVmsg"><span></span>' + (withDl ? '<button type="button" class="aiPgo"></button>' : "") + "</div>";
       body.querySelector("span").textContent = text;
@@ -2628,18 +2647,19 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
       const ask = text => {
         text = String(text || "").trim(); if (!text) return;
         if (!desk) closePreview(false);                                                       // on a phone the answer is in the chat behind the window; on a computer it appears beside it
-        send(text, { f: ref, n: name, p: cur }); if (desk) { ain.value = ""; }
+        send(text, { f: ref, n: name, p: calcCur() }); if (desk) { ain.value = ""; }
       };
       chips.addEventListener("click", e => { const b = e.target.closest("button"); if (b) ask(b.dataset.t); });
       asend.onclick = () => ask(ain.value); ain.onkeydown = e => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); ask(ain.value); } };
-      const setCur = n => { if (n === cur) return; cur = n; pin.value = String(n); renderChips(); };
+      const setCur = n => { if (n === cur) return; cur = n; pin.value = String(n); renderChips(); if (desk && vw === mine) docCtx(name, n); };
       let tick = 0;
+      const calcCur = () => {                                                                   // the page in view, measured now (not from the last frame)
+        const top = body.getBoundingClientRect().top + body.clientHeight * 0.35; let n = 1;
+        for (let i = 0; i < els.length; i++) { if (els[i].getBoundingClientRect().top <= top) n = i + 1; else break; }
+        return n;
+      };
       body.addEventListener("scroll", () => {
-        if (tick) return; tick = requestAnimationFrame(() => {
-          tick = 0; const top = body.getBoundingClientRect().top + body.clientHeight * 0.35; let n = 1;
-          for (let i = 0; i < els.length; i++) { if (els[i].getBoundingClientRect().top <= top) n = i + 1; else break; }
-          setCur(n);
-        });
+        if (tick) return; tick = requestAnimationFrame(() => { tick = 0; setCur(calcCur()); });
       }, { passive: true });
       const setZoom = z => {
         zoom = Math.max(1, Math.min(3, Math.round(z * 100) / 100)); body.style.setProperty("--vz", zoom); body.classList.toggle("zoomed", zoom > 1);
@@ -2730,7 +2750,7 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
         else if (e.key === "-") { e.preventDefault(); setZoom(zoom - 0.25); }
         else if (e.key === "0") { e.preventDefault(); setZoom(1); }
       });
-      vwSt = { goto: n => goto(n, true) };
+      vwSt = { goto: n => goto(n, true), cur: () => calcCur() };
       if (o.page) setTimeout(() => { if (vw === mine) goto(o.page); }, 60);
     } catch (e) {
       if (vw !== mine) return;
@@ -2744,6 +2764,7 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
     if (!text || busy || demoOn) return;
     if (!ctx && pendingCtx && text.startsWith(pendingCtx.prefix)) ctx = pendingCtx.ctx;
     pendingCtx = null;
+    if (!ctx && vw && vwSt && panel.classList.contains("aiVwOn")) ctx = { f: vw._ref, n: vw._name, p: vwSt.cur() };         // a document is open beside the chat: the question is about it
     gen++;                                    // a pending history/load result must not overwrite the chat now
     histMode = false; memMode = false; setMode();
     lastPending = text;
@@ -3058,7 +3079,7 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
       '<div class="aiTt"><div class="aiAv">' + FACE + '<span class="aiTag">AI</span></div><div class="aiTl"><b></b><small></small></div></div>' +
       '<button type="button" class="aiHb" data-a="hist"></button><button type="button" class="aiHb" data-a="mem"></button><button type="button" class="aiHb" data-a="new"></button><button type="button" class="aiHb" data-a="demo"></button><button type="button" class="aiHb" data-a="win" hidden></button><button type="button" class="aiHb" data-a="use" hidden></button><button type="button" class="aiHb aiHmore" data-a="more" aria-haspopup="true" aria-expanded="false"></button><div class="aiHm" hidden role="menu"></div></div>' +
       '<div class="aiMs" role="log" aria-live="polite"></div>' +
-      '<div class="aiFt"><div class="aiSt" hidden></div><div class="aiIn"><textarea rows="1" maxlength="2000" enterkeyhint="send"></textarea>' +
+      '<div class="aiFt"><div class="aiSt" hidden></div><div class="aiDc" hidden></div><div class="aiIn"><textarea rows="1" maxlength="2000" enterkeyhint="send"></textarea>' +
       '<button type="button" class="aiSd"></button></div><div class="aiNt"></div></div>' +
       '<div class="aiDlg" hidden role="alertdialog" aria-modal="true"><div class="aiDlgBox"><p></p><div class="aiDlgBtns"><button type="button" data-no></button><button type="button" class="danger" data-ok></button></div></div></div>' +
       '<div class="aiRz" aria-hidden="true"></div><div class="aiSplash" hidden aria-hidden="true"><div class="aiGrow">' + FACE + '</div><div class="aiSpl"><div class="aiGlow"></div><div class="aiAmb" aria-hidden="true"></div><div class="aiFaceBig">' + FACE + FACE_DEAD + '</div><div class="aiSplTx"></div></div></div>';
