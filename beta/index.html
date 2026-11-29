@@ -1096,6 +1096,43 @@ input[type=date],input[type=time]{font:inherit;font-size:16px;padding:8px 10px;b
 .task .ck{position:absolute;inset-block-start:10px;inset-inline-start:10px;width:28px;height:28px;padding:0;border-radius:50%;border:2px solid var(--muted);background:none;color:transparent;display:grid;place-items:center;cursor:pointer}
 .task .ck .i{width:16px;height:16px}
 body.calm *,body.calm *::before,body.calm *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+/* ---------- motion (Meir, 29.11: "alive and modern", like the popular apps). The rules: only transform and opacity, short (UI under 300ms,
+   a reward up to ~0.6s), the more often a thing happens the less it moves, and calm mode / reduced motion turn all of it off (body.calm above) ---------- */
+:root{--e-out:cubic-bezier(.23,1,.32,1);--e-drawer:cubic-bezier(.32,.72,0,1);--e-pop:cubic-bezier(.34,1.56,.64,1);--e-soft:cubic-bezier(.34,1.3,.64,1)}
+@supports (animation-timing-function:linear(0,1)){ :root{--e-pop:linear(0, 0.053, 0.185, 0.359, 0.547, 0.725, 0.879, 1, 1.085, 1.137, 1.16, 1.161, 1.145, 1.119, 1.089, 1.059, 1.032, 1.009, 0.992, 0.981, 0.975, 0.973, 0.975, 0.978, 0.983, 0.988, 0.993, 0.997, 1, 1.002, 1.004, 1.004, 1.003, 1.002, 1);--e-soft:linear(0, 0.027, 0.096, 0.191, 0.3, 0.413, 0.523, 0.625, 0.716, 0.796, 0.862, 0.917, 0.959, 0.992, 1.015, 1.031, 1.04, 1.045, 1.046, 1.044, 1.041, 1.036, 1.031, 1.026, 1.021, 1.017, 1.012, 1.009, 1.006, 1.003, 1.002, 1)} }
+@media (prefers-reduced-motion:no-preference){
+  /* a press answers the finger at once (iOS): the button gives a little */
+  body:not(.dashed) :is(.btn,.primary,.rchip,button.tile,.chip,.fdl,.xbtn,.task .ck,#seg button){transition:transform .16s var(--e-out)}
+  body:not(.dashed) :is(.btn,.primary,.rchip,button.tile,.chip,.fdl,.xbtn,.task .ck,#seg button):active{transform:scale(.95)}
+  .task{transition:transform .2s var(--e-out)}
+  body:not(.dashed) .task:active:not(:has(button:active,a:active,.crsl:active)){transform:scale(.985)}
+  /* tab bar: the chosen tab's pill springs open, the icon with it (Material 3 / Instagram); a badge pops in */
+  .tabbar .ti{transition:background .2s,transform .16s var(--e-out)}
+  .tabbar button:active .ti{transform:scale(.9)}
+  .tabbar button.on .ti{animation:tabPill .5s var(--e-pop)}
+  @keyframes tabPill{from{transform:scale(.7);background:transparent}}
+  .tabbar .badge:not([hidden]),#fN:not([hidden]){animation:bdgPop .5s var(--e-pop)}
+  @keyframes bdgPop{from{transform:scale(.2);opacity:0}}
+  /* the page of a tab comes in (only when the tab changes, never on a refresh) */
+  /* messages at the bottom spring up, and leave quickly */
+  #toast.tin{animation:toastIn .45s var(--e-soft)}
+  #toast.tout{animation:toastOut .16s var(--e-out) forwards}
+  @keyframes toastIn{from{opacity:0;transform:translateY(16px) scale(.94)}}
+  @keyframes toastOut{to{opacity:0;transform:translateY(6px) scale(.97)}}
+  /* ✓: the circle pops, the tick draws itself (Things / Todoist) */
+  .task .ck.pop{animation:ckPop .5s var(--e-pop)}
+  .task .ck.pop .i{stroke-dasharray:24;animation:ckDraw .32s .06s var(--e-out) both}
+  @keyframes ckPop{0%{transform:scale(.6)}}
+  @keyframes ckDraw{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+  /* numbers that changed give a small bump while they count */
+  .mvbump{display:inline-block;animation:mvBump .5s var(--e-pop)}
+  @keyframes mvBump{30%{transform:scale(1.18)}}
+}
+/* the little bursts and the confetti live above everything, and never catch a tap */
+.mvfx{position:fixed;pointer-events:none;z-index:60;width:7px;height:7px;border-radius:50%;margin:-3.5px 0 0 -3.5px}
+.mvfx.ring{width:30px;height:30px;margin:-15px 0 0 -15px;background:none;border:2px solid var(--c,var(--ok))}
+.mvfx.cf{width:8px;height:12px;border-radius:2px;margin:0}
+
 
 .task .tc .crsl{display:inline;border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent);text-underline-offset:3px;cursor:pointer}
 .crsw{position:relative;border-bottom:1px solid var(--line)}
@@ -1502,7 +1539,7 @@ body[data-density=clean] .task .due b{color:var(--text);font-weight:600}
 /* windows slide up from below (iOS sheet); on a computer they appear in the middle */
 @media (prefers-reduced-motion:no-preference){
   .sheet:not([hidden]),.tour:not([hidden]){animation:shFade .45s ease}
-  .sheet:not([hidden]) > .box{animation:shUp .36s cubic-bezier(.2,.9,.25,1)}
+  .sheet:not([hidden]) > .box{animation:shUp .42s var(--e-drawer)}      /* the iOS sheet curve */
   .tour:not([hidden]) .tbox{animation:shPop .3s cubic-bezier(.2,.9,.25,1)}
   body.intro #dash > *,body.intro #list > *,body.intro #ttv > *{animation:tin .75s cubic-bezier(.2,.8,.2,1) both}
   body.intro #dash > :nth-child(2),body.intro #list > :nth-child(2){animation-delay:.04s}
@@ -2209,12 +2246,22 @@ const LS = {
   del(k) { if (LS.frozen) return; try { localStorage.removeItem(PFX + k); } catch (e) {} },
 };
 /* scrolling that glides – unless "calm" is on or the phone asks for less motion (CSS can't stop a scroll asked for in code) */
+const motionOk = () => { try { return !P.calm && !matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } };
 function smoothB() { try { return P.calm || matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"; } catch (e) { return "auto"; } }
-function toast(m, ms) { const t = $("#toast"); t.textContent = m; t.style.display = "block"; clearTimeout(toast.t); toast.t = setTimeout(() => t.style.display = "none", ms || 3500); }
+function toast(m, ms) {
+  const t = $("#toast"), was = t.style.display === "block"; t.textContent = m; t.style.display = "block"; clearTimeout(toast.t); clearTimeout(toast.h);
+  if (!was) { t.classList.remove("tin", "tout"); void t.offsetWidth; t.classList.add("tin"); }
+  toast.t = setTimeout(toastHide, ms || 3500);
+}
+function toastHide() {       // a short fade out (nothing to wait for when motion is off)
+  const t = $("#toast"); clearTimeout(toast.t); clearTimeout(toast.h); if (t.style.display !== "block") return;
+  if (!motionOk()) { t.style.display = "none"; return; }
+  t.classList.remove("tin"); t.classList.add("tout"); toast.h = setTimeout(() => { t.style.display = "none"; t.classList.remove("tout"); }, 170);
+}
 /* a message with a "Undo" button */
 function toastUndo(m, undo) {
   toast(m, 6500); const b = document.createElement("button"); b.textContent = t("undo");
-  b.onclick = () => { $("#toast").style.display = "none"; undo(); }; $("#toast").append(b);
+  b.onclick = () => { toastHide(); undo(); }; $("#toast").append(b);
 }
 
 /* ---------- languages ---------- */
@@ -3654,7 +3701,7 @@ function weekStartDate(now) { const d = new Date(now * 1000); d.setHours(0, 0, 0
 function ring(done, total) {
   const r = 22, c = 2 * Math.PI * r, p = total ? done / total : 0;
   return '<svg width="58" height="58" viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="' + r + '" fill="none" stroke="var(--track)" stroke-width="7"/>' +
-    '<circle cx="29" cy="29" r="' + r + '" fill="none" stroke="var(--ok)" stroke-width="7" stroke-linecap="round" stroke-dasharray="' + (c * p).toFixed(1) + " " + c.toFixed(1) + '" transform="rotate(-90 29 29)"/>' +
+    '<circle class="mvr" cx="29" cy="29" r="' + r + '" fill="none" stroke="var(--ok)" stroke-width="7" stroke-linecap="round" stroke-dasharray="' + (c * p).toFixed(1) + " " + c.toFixed(1) + '" transform="rotate(-90 29 29)"/>' +
     '<text x="29" y="33.5" text-anchor="middle" font-size="13" font-weight="800" fill="var(--text)">' + (total ? Math.round(p * 100) + "%" : "—") + "</text></svg>";
 }
 function renderDash(d, now) {
@@ -4545,7 +4592,7 @@ async function syncNow(manual) {
 /* ---------- feedback + anonymous usage count ----------
    Sent to the app owner's Google Form (answers land in his Google Sheet). Nothing from Moodle goes there: no name, token, courses or grades.
    The usage count is one row per device per day with a random device id, the app version, language and device type. Users can turn it off. */
-const APP_VERSION = "1.9.4-beta.16";
+const APP_VERSION = "1.9.4-beta.17";
 /* ---------- the community: social.js, loaded only when it is on (or to show the invitation) ---------- */
 const socOn = () => P.soc_on === true;
 const S = (fn, ...a) => { try { return window.SOC && socOn() && SOC[fn] ? SOC[fn](...a) || "" : ""; } catch (e) { console.error(e); return ""; } };
@@ -5207,7 +5254,8 @@ function courseCurrent(c, now) {
   if (c.seen && c.seen > now - 60 * DAY) return true;                                       // …or it was opened in Moodle lately (a new course without tasks yet)
   return ((V.data && V.data.tasks) || []).some(x => x.cid === c.id && x.due && x.due > now - 120 * DAY);
 }
-function render() {
+function render() { renderNow(); motionAfter(); }
+function renderNow() {
   withMine(); applyDensity(); applyDash(); renderSug();   // density first: the "clean" display hides some cards, and the layout must not keep room for them
   const d = V.data;
   $("#bRefresh").classList.toggle("spin", V.loading);
@@ -6405,7 +6453,7 @@ const wCell = () => { const st = getComputedStyle($("#dash")); return { c: parse
 const wRows = (h, rowPx, head) => { const k = wCell(); return Math.max(1, Math.floor((h * k.c + (h - 1) * k.g - 24 - (head == null ? 26 : head)) / rowPx)); };
 function wRing(p, label, size) {
   const r = 40, c = 2 * Math.PI * r;
-  return '<svg class="wring" viewBox="0 0 100 100" style="width:' + size + ';height:' + size + '"><circle cx="50" cy="50" r="' + r + '" fill="none" stroke="var(--track)" stroke-width="11"/><circle cx="50" cy="50" r="' + r + '" fill="none" stroke="var(--accent)" stroke-width="11" stroke-linecap="round" stroke-dasharray="' + (c * p / 100).toFixed(1) + " " + c.toFixed(1) + '" transform="rotate(-90 50 50)"/>' +
+  return '<svg class="wring" viewBox="0 0 100 100" style="width:' + size + ';height:' + size + '"><circle cx="50" cy="50" r="' + r + '" fill="none" stroke="var(--track)" stroke-width="11"/><circle class="mvr" cx="50" cy="50" r="' + r + '" fill="none" stroke="var(--accent)" stroke-width="11" stroke-linecap="round" stroke-dasharray="' + (c * p / 100).toFixed(1) + " " + c.toFixed(1) + '" transform="rotate(-90 50 50)"/>' +
     '<text x="50" y="58" text-anchor="middle" font-size="27" font-weight="800" fill="var(--text)">' + wEsc(label) + "</text></svg>";
 }
 function wToday(now) {
@@ -8075,7 +8123,7 @@ $("#list").addEventListener("click", e => {
   if (e.target.closest("[data-rules]")) { renderSheet(); setPage("filter"); $("#sheet").hidden = false; return; }
   { const me = e.target.closest("[data-mine]"); if (me) { openMine(me.dataset.mine); return; } }
   const dn = e.target.closest("[data-done]");
-  if (dn) return toggleDone(dn.dataset.done, dn.classList.contains("ck") ? "doneQuick" : "doneBtn");
+  if (dn) return toggleDone(dn.dataset.done, dn.classList.contains("ck") ? "doneQuick" : "doneBtn", dn.classList.contains("ck") ? dn : null);
   const g = e.target.closest("[data-g]");
   if (e.target.closest("[data-showdone]")) { P.filter = "done"; useHit("showDone"); savePrefs(); render(); window.scrollTo(0, 0); return; }
   if (g) { const k = g.dataset.g, def = k.startsWith("u:") ? G_OPEN[k.slice(2)] : true; V.openG[k] = !(V.openG[k] === undefined ? def : V.openG[k]); render(); return; }
@@ -8085,9 +8133,93 @@ $("#list").addEventListener("click", e => {
 });
 document.addEventListener("keydown", e => { const c = e.target.closest && e.target.closest('span.crsl[data-crs]'); if (c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openCourse(Number(c.dataset.crs)); } });
 $("#list").addEventListener("keydown", e => { const n = e.target.closest && e.target.closest(".tname[data-tk]"); if (n && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openTask(n.dataset.tk); } });
-function toggleDone(k, hit) {
-  const was = P.manual.includes(k); P.manual = was ? P.manual.filter(y => y !== k) : [...P.manual, k]; savePrefs(); render(); useHit(hit);
-  if (!was) { toastUndo(t("doneToast"), () => { P.manual = P.manual.filter(y => y !== k); savePrefs(); render(); }); if (socOn()) socEnsure(() => SOC.askTime(k, "done")); }
+function toggleDone(k, hit, from) {
+  const was = P.manual.includes(k), left = todayLeft();
+  P.manual = was ? P.manual.filter(y => y !== k) : [...P.manual, k]; savePrefs(); useHit(hit);
+  if (!was && from && motionOk()) {          // the ✓ pops and bursts in the course colour, then the list closes the gap
+    from.classList.add("on", "pop"); burst(from); try { navigator.vibrate && navigator.vibrate(12); } catch (e) {}
+    setTimeout(() => { flipList(render); if (left > 0 && todayLeft() === 0) confetti(); }, 280);
+  } else render();
+  if (!was) { toastUndo(t("doneToast"), () => { P.manual = P.manual.filter(y => y !== k); savePrefs(); if (motionOk()) flipList(render); else render(); }); if (socOn()) socEnsure(() => SOC.askTime(k, "done")); }
+}
+/* ---------- motion helpers (see the CSS "motion" block). Nothing here runs in calm mode or with reduced motion ---------- */
+const MV = { n: new Map(), r: new Map() };
+function todayLeft() { const d = V.data; if (!d) return 0; const now = nowS(); return d.tasks.filter(x => counted(x) && !isDone(x) && x.due && x.due >= now && groupOf(x, now) === "today").length; }
+function pageIn() {          // no forced layout: the browser starts it with the next frame
+  if (!motionOk()) return; const m = $("main"); m.classList.add("vin"); clearTimeout(pageIn.t); pageIn.t = setTimeout(() => m.classList.remove("vin"), 320);
+  try { m.animate([{ opacity: .35, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: "cubic-bezier(.23,1,.32,1)" }); } catch (e) {}
+}
+/* after each render: a count that changed counts to its new value, a progress ring fills from where it was */
+function motionAfter() {
+  const on = motionOk();
+  for (const el of $$("#stats .tile[data-fg] .n")) {
+    const k = el.parentNode.dataset.fg, v = Number(el.textContent), was = MV.n.get(k); MV.n.set(k, v);
+    if (on && was !== undefined && was !== v && el.offsetParent) countTo(el, was, v, "");
+  }
+  $$("circle.mvr").forEach((c, i) => {
+    const key = i + ":" + c.r.baseVal.value, v = parseFloat(c.getAttribute("stroke-dasharray")) || 0, was = MV.r.get(key); MV.r.set(key, v);
+    if (!on || was === undefined || Math.abs(was - v) < .5 || !c.closest("svg").getBoundingClientRect().width) return;
+    const tot = (c.getAttribute("stroke-dasharray") || "").split(" ")[1];
+    try { c.animate([{ strokeDasharray: was + " " + tot }, { strokeDasharray: v + " " + tot }], { duration: 700, easing: "cubic-bezier(.23,1,.32,1)" }); } catch (e) {}
+    const tx = c.parentNode.querySelector("text"), m = tx && /^(\d+)%$/.exec(tx.textContent);
+    if (m && MV.r.has("t" + key)) countTo(tx, MV.r.get("t" + key), Number(m[1]), "%");
+    if (m) MV.r.set("t" + key, Number(m[1]));
+  });
+}
+function countTo(el, a, b, suf) {
+  const t0 = performance.now(), dur = Math.min(700, 250 + 60 * Math.abs(b - a)), ease = p => 1 - Math.pow(1 - p, 3);
+  if (el.tagName !== "text") { el.classList.remove("mvbump"); void el.offsetWidth; el.classList.add("mvbump"); }
+  const step = now => { const p = Math.min(1, (now - t0) / dur); el.textContent = Math.round(a + (b - a) * ease(p)) + suf; if (p < 1 && el.isConnected) requestAnimationFrame(step); };
+  el.textContent = a + suf; requestAnimationFrame(step);
+}
+/* the ✓ burst: a ring and eight dots in the task's course colour */
+function burst(el) {
+  const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+  const c = getComputedStyle(el.closest(".task") || el).getPropertyValue("--c").trim() || "var(--ok)";
+  const dot = cls => { const d = document.createElement("i"); d.className = "mvfx " + cls; d.style.left = x + "px"; d.style.top = y + "px"; d.style.setProperty("--c", c); if (cls === "") d.style.background = c; document.body.append(d); return d; };
+  const ring = dot("ring"); ring.animate([{ transform: "scale(.4)", opacity: 1 }, { transform: "scale(1.7)", opacity: 0 }], { duration: 480, easing: "cubic-bezier(.23,1,.32,1)" }).onfinish = () => ring.remove();
+  for (let i = 0; i < 8; i++) {
+    const a = i * Math.PI / 4 + Math.PI / 8, d = dot(""), dist = 22 + (i % 2) * 6;
+    d.animate([{ transform: "translate(0,0) scale(1)", opacity: 1 }, { transform: "translate(" + Math.cos(a) * dist + "px," + Math.sin(a) * dist + "px) scale(.2)", opacity: 0 }],
+      { duration: 520, easing: "cubic-bezier(.23,1,.32,1)" }).onfinish = () => d.remove();
+  }
+}
+/* the list after a change: cards that stay slide to their new place, a card that left fades out where it was, a new one fades in (FLIP) */
+function flipList(update) {
+  const root = $("main"), vh = innerHeight, seen = {}, SEL = ".task[data-key],#list .grp[data-g]", keyOf = el => { const k = el.dataset.key || "g:" + el.dataset.g; seen[k] = (seen[k] || 0) + 1; return k + "#" + seen[k]; };
+  const before = new Map();
+  for (const el of root.querySelectorAll(SEL)) { const r = el.getBoundingClientRect(); if (r.height && r.bottom > -40 && r.top < vh + 40) before.set(keyOf(el), { r, el }); }
+  update();
+  for (const k in seen) delete seen[k];
+  const after = new Set();
+  for (const el of root.querySelectorAll(SEL)) {
+    const k = keyOf(el); after.add(k); const b = before.get(k), r = el.getBoundingClientRect();
+    if (!r.height || r.bottom < -40 || r.top > vh + 40) continue;
+    if (b) { const dx = b.r.left - r.left, dy = b.r.top - r.top; if (Math.abs(dx) + Math.abs(dy) > 1) el.animate([{ transform: "translate(" + dx + "px," + dy + "px)" }, { transform: "none" }], { duration: 380, easing: "cubic-bezier(.23,1,.32,1)" }); }
+    else el.animate([{ opacity: 0, transform: "scale(.97)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: "cubic-bezier(.23,1,.32,1)" });
+  }
+  for (const [k, b] of before) {
+    if (after.has(k)) continue;
+    const g = b.el.cloneNode(true), host = $("#list").getBoundingClientRect().height ? $("#list") : document.body, hr = host === document.body ? { left: 0, top: 0 } : host.getBoundingClientRect();
+    g.setAttribute("aria-hidden", "true"); g.removeAttribute("data-key"); g.removeAttribute("data-g"); g.classList.add("mvghost");
+    Object.assign(g.style, { position: host === document.body ? "fixed" : "absolute", left: (b.r.left - hr.left) + "px", top: (b.r.top - hr.top) + "px", width: b.r.width + "px", height: b.r.height + "px", margin: 0, pointerEvents: "none", zIndex: 5, boxSizing: "border-box" });
+    if (host !== document.body && getComputedStyle(host).position === "static") host.style.position = "relative";
+    host.append(g);
+    g.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateX(" + (document.dir === "rtl" ? -24 : 24) + "px) scale(.96)" }], { duration: 300, easing: "cubic-bezier(.23,1,.32,1)" }).onfinish = () => g.remove();
+  }
+}
+/* all of today's tasks are done: a short confetti fall (Todoist, Duolingo) – rare, so it may celebrate */
+function confetti() {
+  if (!motionOk()) return;
+  const cs = getComputedStyle(document.body), col = ["--accent", "--ok", "--warn", "--err"].map(v => cs.getPropertyValue(v).trim()).filter(Boolean).concat(["#ffcc00", "#af52de"]);
+  const W = innerWidth, n = W < 600 ? 28 : 44;
+  for (let i = 0; i < n; i++) {
+    const d = document.createElement("i"); d.className = "mvfx cf"; d.style.background = col[i % col.length];
+    const x0 = W * (.2 + .6 * Math.random()), dx = (Math.random() - .5) * W * .6, h = innerHeight * (.55 + .35 * Math.random()), rot = (Math.random() - .5) * 900;
+    d.style.left = x0 + "px"; d.style.top = "-14px"; document.body.append(d);
+    d.animate([{ transform: "translate(0,0) rotate(0)", opacity: 1 }, { transform: "translate(" + dx * .6 + "px," + h * .55 + "px) rotate(" + rot / 2 + "deg)", opacity: 1, offset: .5 },
+      { transform: "translate(" + dx + "px," + h + "px) rotate(" + rot + "deg)", opacity: 0 }], { duration: 1100 + Math.random() * 600, delay: Math.random() * 180, easing: "cubic-bezier(.2,.6,.4,1)" }).onfinish = () => d.remove();
+  }
 }
 $("#dash").addEventListener("click", e => {
   const day = e.target.closest("[data-day]"); if (day) return openDay(day.dataset.day);
@@ -8214,7 +8346,7 @@ $("#bFocusClear").onclick = () => {
 };
 $("#bNavSet").onclick = () => $("#bSet").click();
 window.addEventListener("resize", () => { const b = $("#dash"); if (b) for (const el of b.children) masonOne(el); });
-$("#tabbar").addEventListener("click", e => { if (e.target.closest("#bNavSet")) return; const b = e.target.closest("[data-v]"); if (b) { setView(b.dataset.v); if (b.dataset.v === "dash") V.focus = null; render(); window.scrollTo(0, 0); } });
+$("#tabbar").addEventListener("click", e => { if (e.target.closest("#bNavSet")) return; const b = e.target.closest("[data-v]"); if (b) { const was = V.view; setView(b.dataset.v); if (b.dataset.v === "dash") V.focus = null; render(); window.scrollTo(0, 0); if (V.view !== was) pageIn(); } });
 /* back after a while away (1 hour by default): start again from the overview, like opening the app fresh, and quietly look for a new version */
 let awayAt = 0;
 /* went to Moodle from a task's page (usually to submit): coming back finds that same page, with its status fresh (proposal) */
