@@ -2957,7 +2957,7 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
     input.addEventListener("focus", fitSoon); input.addEventListener("blur", fitSoon);
     input.setAttribute("autocomplete", "off"); input.setAttribute("autocapitalize", "sentences");
     // dragging on the header or the input bar must not pan the page behind; the message list and the text box keep their own scrolling
-    panel.addEventListener("touchmove", e => { if (!e.target.closest(".aiMs,.aiHs,textarea,pre")) e.preventDefault(); }, { passive: false });
+    panel.addEventListener("touchmove", e => { if (!e.target.closest(".aiMs,.aiHs,.aiVb,textarea,pre")) e.preventDefault(); }, { passive: false });
     input.onkeydown = e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing && matchMedia("(hover:hover)").matches) { e.preventDefault(); if (!busy) send(input.value); } };
     ms.addEventListener("submit", e => {
       const f = e.target.closest && e.target.closest(".aiPt"); if (!f) return;
