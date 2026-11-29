@@ -2866,8 +2866,8 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
     });
     panel.addEventListener("keydown", e => {
       if (e.key === "Escape") { e.stopPropagation(); close(); }
-      else if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && String(e.key).toLowerCase() === "k") { e.preventDefault(); startNew(); markRail(); input.focus(); }
-      else if (e.key === "/" && !e.ctrlKey && !e.metaKey && !/^(TEXTAREA|INPUT)$/.test((document.activeElement || {}).tagName || "")) { e.preventDefault(); input.focus(); }
+      else if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && String(e.key).toLowerCase() === "k") { e.preventDefault(); e.stopPropagation(); startNew(); markRail(); input.focus(); }
+      else if (e.key === "/" && !e.ctrlKey && !e.metaKey && !/^(TEXTAREA|INPUT)$/.test((document.activeElement || {}).tagName || "")) { e.preventDefault(); e.stopPropagation(); input.focus(); }
     });
     if (window.visualViewport) { visualViewport.addEventListener("resize", scheduleFit); visualViewport.addEventListener("scroll", scheduleFit); }
     addEventListener("resize", scheduleFit); addEventListener("orientationchange", fitSoon);
