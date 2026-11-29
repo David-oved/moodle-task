@@ -248,7 +248,7 @@ html[dir=rtl] .aiM.ai{align-self:flex-end;flex-direction:row-reverse}
 .aiGg .bg{stroke:color-mix(in srgb,var(--gc) 18%,transparent)}.aiGg .fg{stroke:var(--gc)}
 .aiGg b{position:absolute;top:calc(8px + 34px);left:50%;transform:translate(-50%,-50%);font-size:15px;font-weight:850;color:var(--gc)}
 .aiGg small{font-size:11.5px;color:var(--muted);text-align:center;line-height:1.25;overflow-wrap:anywhere}
-.aiCh{display:flex;flex-wrap:wrap;gap:7px}.aiCh span{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:99px;font-size:13.5px;font-weight:600;background:color-mix(in srgb,var(--dc) 12%,var(--card));border:1px solid color-mix(in srgb,var(--dc) 35%,var(--line))}
+.aiCh{display:flex;flex-wrap:wrap;gap:7px}.aiCh span{display:inline-flex;align-items:center;gap:7px;max-width:100%;box-sizing:border-box;padding:6px 12px;border-radius:16px;font-size:13.5px;font-weight:600;background:color-mix(in srgb,var(--dc) 12%,var(--card));border:1px solid color-mix(in srgb,var(--dc) 35%,var(--line))}
 .aiCh i{width:9px;height:9px;border-radius:50%;background:var(--dc)}
 .aiLs>div{display:flex;justify-content:space-between;gap:10px;padding:8px 2px;border-bottom:1px solid var(--line);font-size:14px}.aiLs>div:last-child{border-bottom:0}.aiLs b{color:var(--accent-t,var(--accent))}
 .aiCo{display:flex;gap:10px;align-items:flex-start;padding:11px 13px;border-radius:14px;font-size:14px;line-height:1.45;background:color-mix(in srgb,var(--cc) 11%,var(--card));border:1px solid color-mix(in srgb,var(--cc) 40%,var(--line))}
@@ -310,7 +310,7 @@ html[dir=rtl] .aiM.ai{align-self:flex-end;flex-direction:row-reverse}
 .aiHoRow.today{background:color-mix(in srgb,var(--bc) 11%,transparent);border-top-color:transparent}.aiHoRow.today+.aiHoRow{border-top-color:transparent}
 .aiHoRow .d b{display:block;font-size:14.5px;font-weight:850;white-space:nowrap}.aiHoRow .d em{display:block;font-style:normal;font-size:10.5px;font-weight:800;color:var(--bc)}
 .aiHoChips{display:flex;flex-wrap:wrap;gap:6px}
-.aiHoChip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;font-size:13px;line-height:1.35;background:color-mix(in srgb,var(--hc,var(--bc)) 14%,var(--card));border:1px solid color-mix(in srgb,var(--hc,var(--bc)) 34%,var(--line))}
+.aiHoChip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:16px;font-size:13px;line-height:1.35;background:color-mix(in srgb,var(--hc,var(--bc)) 14%,var(--card));border:1px solid color-mix(in srgb,var(--hc,var(--bc)) 34%,var(--line))}
 .aiHoChip em{font-style:normal;font-weight:800;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;white-space:nowrap}.aiHoChip.tx em{direction:rtl;font-weight:650}
 .aiHoChip small{font-size:11.5px;font-weight:700;opacity:.85}.aiHoChip i{width:7px;height:7px;border-radius:50%;background:var(--hc,var(--bc));flex:none}
 .aiHoRow.off .aiHoChip{opacity:.5}
@@ -379,7 +379,7 @@ html[dir=rtl] .aiM.ai{align-self:flex-end;flex-direction:row-reverse}
 }
 .aiUi :is(.aiAgR,.aiAgSc,.aiHoRow,.aiFaR,.aiPzI,.aiSt2 li,.aiLi li,.aiTmI,.aiRtI,.aiCmpCard,.aiTbl tbody tr,.aiHlI,.aiTg span,.aiHeroS>div,.aiCo2,.aiSm,.aiQt){cursor:pointer;-webkit-tap-highlight-color:transparent}
 @media (hover:hover){.aiUi :is(.aiAgR,.aiHoRow,.aiFaR,.aiPzI,.aiSt2 li,.aiLi li,.aiTmI,.aiRtI,.aiTbl tbody tr,.aiHlI):hover{background-color:color-mix(in srgb,var(--accent) 8%,transparent)}.aiUi :is(.aiAgSc,.aiCmpCard):hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}}
-.aiHc{display:flex;flex-wrap:wrap;gap:7px}.aiHc span{padding:5px 11px;border-radius:99px;background:color-mix(in srgb,var(--bc) 14%,var(--card));font-size:13px}
+.aiHc{display:flex;flex-wrap:wrap;gap:7px}.aiHc span{padding:5px 11px;border-radius:16px;background:color-mix(in srgb,var(--bc) 14%,var(--card));font-size:13px}
 .aiSt2 ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px;position:relative}
 .aiSt2 li{display:flex;gap:11px;align-items:flex-start;position:relative}
 .aiStN{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff;background:var(--bc);position:relative;z-index:1}
@@ -392,15 +392,15 @@ html[dir=rtl] .aiM.ai{align-self:flex-end;flex-direction:row-reverse}
 .aiFa.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.aiFa.grid>.aiBkT{grid-column:1/-1;margin-bottom:0}
 .aiFa.grid .aiFaR{flex-direction:column;align-items:flex-start;gap:3px;padding:9px;border:1px solid var(--line);border-radius:12px;background:var(--card)}.aiFa.grid .aiFaR b{text-align:start}
 .aiFa.chips{display:flex;flex-wrap:wrap;gap:7px}.aiFa.chips>.aiBkT{flex-basis:100%;margin-bottom:0}
-.aiFa.chips .aiFaR{border:0;padding:5px 11px;border-radius:99px;background:color-mix(in srgb,var(--bc) 14%,var(--card));font-size:13px}
+.aiFa.chips .aiFaR{border:0;padding:5px 11px;border-radius:16px;background:color-mix(in srgb,var(--bc) 14%,var(--card));font-size:13px}
 .aiHl{display:flex;flex-wrap:wrap;gap:10px}.aiHl>.aiBkT{flex-basis:100%;margin-bottom:0}
 .aiHlI{flex:1;min-width:84px;text-align:center}.aiHlI b{display:block;font-size:32px;line-height:1.05;font-weight:900;color:var(--bc);letter-spacing:-.02em}
 .aiHlI span{display:block;font-weight:700;font-size:13px;margin-top:2px}
 .aiHl.pill .aiHlI{flex:0 1 auto;max-width:100%;box-sizing:border-box;display:inline-flex;align-items:baseline;flex-wrap:wrap;gap:2px 7px;padding:6px 14px;border-radius:18px;background:color-mix(in srgb,var(--bc) 15%,var(--card))}.aiHl.pill .aiHlI b{font-size:18px}
 .aiHl.row .aiHlI{text-align:start}
 .aiPz{display:flex;flex-wrap:wrap;gap:8px}.aiPz>.aiBkT{flex-basis:100%;margin-bottom:0}
-.aiPzI{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.aiPzI span{font-size:13.5px}.aiPzI b{font-weight:850;color:var(--bc);font-size:15px}
-.aiPz.tags .aiPzI{padding:6px 13px;border-radius:99px;background:color-mix(in srgb,var(--bc) 14%,var(--card));border:1px solid color-mix(in srgb,var(--bc) 30%,var(--line))}
+.aiPzI{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.aiPzI span{font-size:13.5px;min-width:0;overflow-wrap:anywhere}.aiPzI b{font-weight:850;color:var(--bc);font-size:15px;min-width:0;overflow-wrap:anywhere}
+.aiPz.tags .aiPzI{max-width:100%;box-sizing:border-box;padding:6px 13px;border-radius:16px;background:color-mix(in srgb,var(--bc) 14%,var(--card));border:1px solid color-mix(in srgb,var(--bc) 30%,var(--line))}
 .aiPz.rows{flex-direction:column;gap:0}.aiPz.rows .aiPzI{justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--line)}.aiPz.rows .aiPzI:last-child{border-bottom:0}
 .aiPz.big .aiPzI{flex:1;min-width:110px;flex-direction:column;align-items:flex-start;gap:2px;padding:10px;border-radius:13px;background:var(--card);border:1px solid var(--line)}.aiPz.big .aiPzI b{font-size:24px}
 .aiCo2,.aiBn{display:flex;gap:10px;align-items:flex-start;line-height:1.45;font-size:14px}.aiCo2>.aiIc,.aiBn>.aiIc{color:var(--bc);margin-top:1px}.aiCo2 b{display:block;margin-bottom:1px}
@@ -445,7 +445,7 @@ html[dir=rtl] .aiM.ai{align-self:flex-end;flex-direction:row-reverse}
 .aiLkI{display:flex;align-items:center;gap:11px;width:100%;padding:10px 11px;margin-bottom:6px;border-radius:13px;border:1px solid color-mix(in srgb,var(--bc) 30%,var(--line));background:var(--card);color:var(--text);font:inherit;text-align:start;cursor:pointer;transition:transform .15s,border-color .2s}
 .aiLkI:last-child{margin-bottom:0}.aiLkI:active{transform:scale(.98)}.aiLkI>.aiIc{color:var(--bc)}.aiLkI .go{margin-inline-start:auto;color:var(--muted);transform:scaleX(-1)}
 .aiLkI span{min-width:0;flex:1}.aiLkI b{display:block;font-size:14.5px;font-weight:700}
-.aiLk.chips{display:flex;flex-wrap:wrap;gap:7px}.aiLk.chips>.aiBkT{flex-basis:100%;margin-bottom:0}.aiLk.chips .aiLkI{width:auto;margin:0;padding:6px 13px;border-radius:99px}.aiLk.chips small,.aiLk.chips .go{display:none}
+.aiLk.chips{display:flex;flex-wrap:wrap;gap:7px}.aiLk.chips>.aiBkT{flex-basis:100%;margin-bottom:0}.aiLk.chips .aiLkI{width:auto;margin:0;padding:6px 13px;border-radius:16px}.aiLk.chips small,.aiLk.chips .go{display:none}
 .aiLk.buttons .aiLkI{background:var(--bc);color:#fff;border-color:var(--bc);justify-content:center}.aiLk.buttons .aiLkI .aiIc{color:#fff}.aiLk.buttons .go,.aiLk.buttons small{display:none}
 .aiLk.buttons .aiLkI span{flex:none}
 .aiTmI{display:flex;gap:11px;position:relative;padding-bottom:12px}.aiTmI:last-child{padding-bottom:0}
@@ -463,7 +463,7 @@ html[dir=rtl] .aiM.ai{align-self:flex-end;flex-direction:row-reverse}
 .aiSm.plain{background:none;border:0;padding:2px}.aiSm.glass{background:linear-gradient(135deg,color-mix(in srgb,var(--bc) 22%,transparent),color-mix(in srgb,var(--bc) 6%,transparent));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .aiHg{display:flex;gap:10px;align-items:center;background:none;border:0;padding:2px 2px 0}.aiHg>.aiIc{color:var(--bc);width:22px;height:22px}.aiHg b{font-size:17px;font-weight:850}
 .aiHg.accent{border-inline-start:4px solid var(--bc);padding-inline-start:10px;border-radius:2px}.aiHg.centered{justify-content:center;text-align:center}
-.aiTg{display:flex;flex-wrap:wrap;gap:7px}.aiTg>.aiBkT{flex-basis:100%;margin-bottom:0}.aiTg span{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:99px;background:color-mix(in srgb,var(--bc) 15%,var(--card));font-size:13px;font-weight:650}
+.aiTg{display:flex;flex-wrap:wrap;gap:7px}.aiTg>.aiBkT{flex-basis:100%;margin-bottom:0}.aiTg span{display:inline-flex;align-items:center;gap:6px;max-width:100%;box-sizing:border-box;padding:4px 12px;border-radius:16px;background:color-mix(in srgb,var(--bc) 15%,var(--card));font-size:13px;font-weight:650}
 .aiTg .aiIc{width:15px;height:15px;color:var(--bc)}
 /* nothing inside an answer may ever be wider than the bubble: it wraps, scrolls inside itself, or is shortened */
 .aiM .aiB{min-width:0}
@@ -562,7 +562,7 @@ html[dir=rtl] .aiM.ai{align-self:flex-end;flex-direction:row-reverse}
 .aiRtI>i{flex:none;min-width:46px;height:38px;padding:0 10px;box-sizing:border-box;border-radius:13px;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:18px;letter-spacing:-.01em;color:#fff;direction:ltr;background:linear-gradient(145deg,var(--rc),color-mix(in srgb,var(--rc) 58%,#000));box-shadow:0 5px 14px -5px var(--rc)}
 .aiRtI>i.dot{min-width:14px;width:14px;height:14px;padding:0;border-radius:50%}
 .aiRtI>div{min-width:0;flex:1}.aiRtI b{display:block;font-size:14.5px;line-height:1.25}
-.aiRt.pills .aiRtI{display:inline-flex;margin:0 6px 6px 0;padding:5px 12px 5px 6px;border:1px solid color-mix(in srgb,var(--rc) 40%,var(--line));border-radius:99px;background:color-mix(in srgb,var(--rc) 12%,var(--card))}.aiRt.pills .aiRtI+.aiRtI{border-top:1px solid color-mix(in srgb,var(--rc) 40%,var(--line))}
+.aiRt.pills .aiRtI{display:inline-flex;margin:0 6px 6px 0;padding:5px 12px 5px 6px;border:1px solid color-mix(in srgb,var(--rc) 40%,var(--line));border-radius:16px;background:color-mix(in srgb,var(--rc) 12%,var(--card))}.aiRt.pills .aiRtI+.aiRtI{border-top:1px solid color-mix(in srgb,var(--rc) 40%,var(--line))}
 .aiRt.pills .aiRtI>i{min-width:30px;height:28px;border-radius:99px;font-size:14px}.aiRt.pills .aiRtI small{display:none}
 /* ---- desktop (a mouse and a wide screen): answers with cards use the whole column, side by side; hover feedback; the walk-through stays inside the column */
 @media (hover:hover){
