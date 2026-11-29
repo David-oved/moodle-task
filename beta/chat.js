@@ -39,7 +39,8 @@
       devT: "למפתחים: מפתח AI אישי", devNote: "אופציה למפתחים: הבוט יענה בעזרת מפתח ה-API שלך (Google, OpenAI, Grok או Groq) במקום המודל הציבורי. הקריאות מחויבות בחשבון שלך אצל הספק. המפתח נשמר מוצפן אצלנו ולא מוצג שוב.", devNone: "אין מפתח אישי: הבוט משתמש במודל הציבורי.", devSaved: m => "מפתח שמור: " + m, devPh: "הדבק מפתח API", devSave: "שמור מפתח", devList: "טען מודלים", devTest: "בדוק", devOn: "השתמש במפתח האישי שלי", devDel: "מחק את המפתח", devDelQ: "למחוק את המפתח האישי? הבוט יחזור למודל הציבורי.", devOk: ms => "עובד · " + ms + " שניות", devFail: "נכשל", useTitle: "שימוש במפתח", useCalls: "קריאות", useFails: "נכשלו", useEmpty: "עדיין אין שימוש בשבוע האחרון", useNote: "רק על המפתח האישי שלך, 7 הימים האחרונים. אצל הספק תראה את החיוב המלא.", useBtn: "השימוש במפתח שלי",
       winMin: "הקטן לחלון קטן (אפשר להמשיך להשתמש באפליקציה)", winMax: "הגדל למסך מלא", wipeBtn: "מחק את כל המידע שלי", wipeQ1: "למחוק את כל מה שיש עליך אצלנו? השיחות, הזיכרון והחשבון שלך יימחקו, ואי אפשר לשחזר.", wipeQ2: "בטוח? אחרי המחיקה זה כאילו מעולם לא פתחת את הצ'אט.", wipeOk: "המשך", wipeOk2: "מחק הכול", wiped: "כל המידע שלך נמחק", memDelAll: "מחק את כל הזיכרון", memDelAllQ: "למחוק את כל מה שאני זוכר עליך? אי אפשר לשחזר.", memLeft: "עזבת", memDelOne: "מחק", memCount: n => n === 1 ? "דבר אחד" : n + " דברים",
       pv: "תצוגה מקדימה", pvLoad: "פותח את המסמך", pvPages: n => (n === 1 ? "עמוד אחד" : n + " עמודים"), pvPage: "עמוד", pvSlide: "שקף", pvAsk: "שאל את אורי על המסמך", pvAskMsg: n => "מה כתוב ב\"" + n + "\"? סכם לי אותו בקצרה.",
-      pvNo: "אי אפשר להציג את הקובץ הזה כאן. אפשר להוריד אותו.", pvBad: "העמוד לא נטען. הקש לנסות שוב.",
+      pvNo: "אי אפשר להציג את הקובץ הזה כאן. אפשר להוריד אותו.", pvBad: "העמוד לא נטען. הקש לנסות שוב.", pvFind: "חיפוש במסמך", pvFindPh: "חפש במסמך…", pvNone: "לא נמצא", pvZin: "הגדל", pvZout: "הקטן", pvGo: "מעבר לעמוד", pvPh: "שאל על המסמך…",
+      pvC: (n, p, many) => [{ l: "סכם", t: "סכם לי את \"" + n + "\" בקצרה." }].concat(many ? [{ l: "הסבר עמוד " + p, t: "הסבר לי מה כתוב בעמוד " + p + " ב\"" + n + "\"." }] : [], [{ l: "נקודות מפתח", t: "מה הנקודות החשובות ב\"" + n + "\"?" }, { l: "שאלות לתרגול", t: "תן לי כמה שאלות לתרגול על \"" + n + "\" כדי לבדוק שהבנתי." }]),
       fileHint: "הקש להורדה",dlDone: "הורד", dlProg: (p, a, b) => p + "% · " + a + " מתוך " + b,
     },
     en: {
@@ -68,7 +69,8 @@
       devT: "For developers: personal AI key", devNote: "Developer option: the bot answers with your own API key (Google, OpenAI, Grok or Groq) instead of the public model. Calls are billed to your account with the provider. The key is stored encrypted and never shown again.", devNone: "No personal key: the bot uses the public model.", devSaved: m => "Saved key: " + m, devPh: "Paste an API key", devSave: "Save key", devList: "Load models", devTest: "Test", devOn: "Use my personal key", devDel: "Delete the key", devDelQ: "Delete the personal key? The bot returns to the public model.", devOk: ms => "Works · " + ms + " s", devFail: "Failed", useTitle: "Key usage", useCalls: "calls", useFails: "failed", useEmpty: "No usage in the last week", useNote: "Only your personal key, last 7 days. The full bill is with the provider.", useBtn: "My key usage",
       winMin: "Shrink to a small window (keep using the app)", winMax: "Make full screen", wipeBtn: "Delete all my data", wipeQ1: "Delete everything we hold about you? Your chats, memory and account will be erased and this can’t be undone.", wipeQ2: "Are you sure? Afterwards it is as if you never opened the chat.", wipeOk: "Continue", wipeOk2: "Delete everything", wiped: "All your data was deleted", memDelAll: "Delete all memory", memDelAllQ: "Delete everything I remember about you? This can’t be undone.", memLeft: "Left", memDelOne: "Delete", memCount: n => n === 1 ? "1 item" : n + " items",
       pv: "Preview", pvLoad: "Opening the document", pvPages: n => (n === 1 ? "1 page" : n + " pages"), pvPage: "Page", pvSlide: "Slide", pvAsk: "Ask Uri about this document", pvAskMsg: n => "What does \"" + n + "\" say? Please summarize it briefly.",
-      pvNo: "This file cannot be shown here. You can download it.", pvBad: "The page did not load. Tap to try again.",
+      pvNo: "This file cannot be shown here. You can download it.", pvBad: "The page did not load. Tap to try again.", pvFind: "Find in document", pvFindPh: "Find in the document…", pvNone: "Nothing found", pvZin: "Zoom in", pvZout: "Zoom out", pvGo: "Go to page", pvPh: "Ask about the document…",
+      pvC: (n, p, many) => [{ l: "Summarize", t: "Summarize \"" + n + "\" briefly." }].concat(many ? [{ l: "Explain page " + p, t: "Explain what page " + p + " of \"" + n + "\" says." }] : [], [{ l: "Key points", t: "What are the key points of \"" + n + "\"?" }, { l: "Practice questions", t: "Give me a few practice questions on \"" + n + "\" to check that I understood." }]),
       fileHint: "Tap to download",dlDone: "Downloaded", dlProg: (p, a, b) => p + "% · " + a + " of " + b,
     },
     fr: {
@@ -97,7 +99,8 @@
       devT: "Pour les développeurs : clé IA perso", devNote: "Option développeur : le bot répond avec ta propre clé API (Google, OpenAI, Grok ou Groq) au lieu du modèle public. Les appels sont facturés chez le fournisseur. La clé est chiffrée et jamais ré-affichée.", devNone: "Pas de clé perso : le bot utilise le modèle public.", devSaved: m => "Clé enregistrée : " + m, devPh: "Colle une clé API", devSave: "Enregistrer", devList: "Charger les modèles", devTest: "Tester", devOn: "Utiliser ma clé perso", devDel: "Supprimer la clé", devDelQ: "Supprimer la clé perso ? Le bot revient au modèle public.", devOk: ms => "OK · " + ms + " s", devFail: "Échec", useTitle: "Usage clé", useCalls: "appels", useFails: "échecs", useEmpty: "Aucun usage cette semaine", useNote: "Uniquement ta clé perso, 7 derniers jours.", useBtn: "Usage de ma clé",
       winMin: "Réduire en petite fenêtre (continuer à utiliser l’appli)", winMax: "Plein écran", wipeBtn: "Supprimer toutes mes données", wipeQ1: "Supprimer tout ce que nous avons sur toi ? Tes conversations, ta mémoire et ton compte seront effacés, de façon irréversible.", wipeQ2: "Sûr ? Ensuite, c’est comme si tu n’avais jamais ouvert le chat.", wipeOk: "Continuer", wipeOk2: "Tout supprimer", wiped: "Toutes tes données ont été supprimées", memDelAll: "Supprimer toute la mémoire", memDelAllQ: "Supprimer tout ce dont je me souviens ? Cette action est irréversible.", memLeft: "Quitté", memDelOne: "Supprimer", memCount: n => n === 1 ? "1 élément" : n + " éléments",
       pv: "Aperçu", pvLoad: "Ouverture du document", pvPages: n => (n === 1 ? "1 page" : n + " pages"), pvPage: "Page", pvSlide: "Diapo", pvAsk: "Demander à Uri à propos du document", pvAskMsg: n => "Que dit « " + n + " » ? Résume-le brièvement.",
-      pvNo: "Ce fichier ne peut pas être affiché ici. Vous pouvez le télécharger.", pvBad: "La page ne s'est pas chargée. Touchez pour réessayer.",
+      pvNo: "Ce fichier ne peut pas être affiché ici. Vous pouvez le télécharger.", pvBad: "La page ne s'est pas chargée. Touchez pour réessayer.", pvFind: "Rechercher dans le document", pvFindPh: "Rechercher dans le document…", pvNone: "Aucun résultat", pvZin: "Agrandir", pvZout: "Réduire", pvGo: "Aller à la page", pvPh: "Poser une question sur le document…",
+      pvC: (n, p, many) => [{ l: "Résumer", t: "Résume « " + n + " » brièvement." }].concat(many ? [{ l: "Expliquer la page " + p, t: "Explique ce que dit la page " + p + " de « " + n + " »." }] : [], [{ l: "Points clés", t: "Quels sont les points clés de « " + n + " » ?" }, { l: "Questions d'entraînement", t: "Donne-moi quelques questions d'entraînement sur « " + n + " » pour vérifier que j'ai compris." }]),
       fileHint: "Touchez pour télécharger",dlDone: "Téléchargé", dlProg: (p, a, b) => p + " % · " + a + " sur " + b,
     },
   };
@@ -1064,6 +1067,44 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
 .aiVf{flex:none;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line)}
 .aiVask{width:100%;padding:12px 16px;border:0;border-radius:99px;background:linear-gradient(145deg,var(--accent),color-mix(in srgb,var(--accent) 72%,#7b5cff));color:var(--on-accent,#fff);font:inherit;font-size:15px;font-weight:750;cursor:pointer;box-shadow:0 6px 16px -8px color-mix(in srgb,var(--accent) 70%,transparent)}
 .aiVask:active{transform:scale(.98)}
+.aiVz{display:none}@media (hover:hover){.aiVz{display:grid}}
+.aiVz:disabled{opacity:.35;cursor:default}.aiVh .aiHb.on{background:var(--accent-soft);color:var(--accent-t,var(--accent))}
+.aiVb:focus{outline:0}
+.aiVb{--vz:1;position:relative}
+.aiVp{width:calc(var(--vz,1)*100%);max-width:calc(var(--vz,1)*900px)}
+.aiVp.zoom{width:calc(var(--vz,1)*100%);max-width:none}
+.aiVb.zoomed .aiVp{cursor:zoom-out}
+.aiVx{font-size:calc(14.5px*var(--vz,1))}
+.aiVn{position:absolute;inset-inline-start:14px;bottom:calc(var(--vfh,112px) + 12px);z-index:3;display:flex;align-items:center;gap:6px;padding:4px 12px;border-radius:99px;background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);box-shadow:0 4px 16px -6px #0006;font-size:13px;font-weight:700;color:var(--muted);backdrop-filter:blur(6px)}
+.aiVn{direction:ltr}.aiVn[hidden]{display:none}
+.aiVn input{width:3.1ch;box-sizing:content-box;padding:2px 0;border:0;border-bottom:1.5px solid var(--line);background:transparent;color:var(--text);font:inherit;text-align:center;font-variant-numeric:tabular-nums}
+.aiVn input:focus{outline:0;border-color:var(--accent)}
+.aiVs{flex:none;padding:8px 10px;background:var(--card);border-bottom:1px solid var(--line)}.aiVs[hidden]{display:none}
+.aiVs input{width:100%;box-sizing:border-box;padding:9px 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--text);font:inherit;font-size:15px}
+.aiVs input:focus{outline:0;border-color:var(--accent)}
+.aiVr{max-height:38vh;overflow:auto;overscroll-behavior:contain;margin-top:6px;display:flex;flex-direction:column}
+.aiVr button{display:flex;flex-direction:column;gap:2px;text-align:start;padding:8px 10px;border:0;border-radius:10px;background:none;color:var(--text);font:inherit;cursor:pointer}
+.aiVr button:hover,.aiVr button:focus-visible{background:var(--accent-soft);outline:0}
+.aiVr b{font-size:12.5px;color:var(--accent-t,var(--accent))}.aiVr span{font-size:13.5px;line-height:1.45;color:var(--muted)}
+.aiVr mark{background:color-mix(in srgb,var(--accent) 28%,transparent);color:var(--text);border-radius:3px;padding:0 2px}
+.aiVrE{padding:10px;color:var(--muted);font-size:13.5px;text-align:center}
+.aiVf{display:flex;flex-direction:column;gap:8px}.aiVf[hidden]{display:none}
+.aiVc{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:1px 1px 3px;-webkit-overflow-scrolling:touch}.aiVc::-webkit-scrollbar{display:none}
+.aiVc button{flex:none;padding:6px 14px;border-radius:99px;border:1.5px solid var(--accent);background:transparent;color:var(--accent-t,var(--accent));font:inherit;font-size:13.5px;font-weight:650;cursor:pointer;white-space:nowrap}
+.aiVc button:hover{background:var(--accent-soft)}.aiVc button:active{transform:scale(.96)}
+.aiVa{display:flex;align-items:center;gap:6px;padding:4px 4px 4px 14px;border-radius:26px;border:1px solid var(--line);background:var(--bg);transition:border-color .15s,box-shadow .15s}
+.aiVa:focus-within{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));box-shadow:0 6px 20px -12px color-mix(in srgb,var(--accent) 55%,transparent)}
+.aiVa input{flex:1;min-width:0;padding:9px 4px;border:0;background:transparent;color:var(--text);font:inherit;font-size:16px}.aiVa input:focus{outline:0}
+.aiVsend{flex:none;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:linear-gradient(145deg,var(--accent),color-mix(in srgb,var(--accent) 72%,#7b5cff));color:var(--on-accent,#fff);display:grid;place-items:center;cursor:pointer}
+.aiVsend svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}html[dir=rtl] .aiVsend .aiSendI{transform:scaleX(-1)}
+.aiCite{display:inline;padding:0 7px;margin:0 1px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:99px;background:var(--accent-soft);color:var(--accent-t,var(--accent));font:inherit;font-size:.92em;font-weight:700;cursor:pointer;white-space:nowrap}
+.aiCite:hover,.aiCite:focus-visible{background:var(--accent);color:var(--on-accent,#fff);outline:0}
+/* a computer: the document sits beside the chat (the chat stays usable), with room for the pages */
+.aiP.aiDesk.aiVwOn{grid-template-columns:var(--aiRail,296px) minmax(0,1fr) minmax(440px,46%)}
+.aiP.aiDesk .aiVw{position:relative;inset:auto;grid-column:3;grid-row:1/-1;z-index:1;min-height:0;border-inline-start:1px solid var(--line);animation:aiVinD .22s ease-out}
+@keyframes aiVinD{from{opacity:0;transform:translateX(18px)}}
+.aiP.aiDesk .aiVh{padding-top:12px}.aiP.aiDesk .aiVb{padding:18px}.aiP.aiDesk .aiVp{max-width:1000px;cursor:zoom-in}
+.aiP.aiDesk .aiVx{font-size:calc(15.5px*var(--vz,1));max-width:820px}
 /* menu, dialog */
 .aiMnBg,.aiDlg{animation:aiFadeIn .17s ease-out}
 .aiMn{animation:aiPop2 .2s cubic-bezier(.34,1.3,.64,1);transform-origin:var(--mo,50% 0)}
@@ -1350,6 +1391,17 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
   }
   // [[file:REF|name]] is how the server's file tool lets the AI hand a file over; it becomes a download card. The REF is only a path inside Moodle - no token.
   const FILE_RE = /\[\[file:([A-Za-z0-9_-]{4,1700})\|([^\]\n|]{1,120})(?:\|(\d{1,10}))?\]\]/g;
+  // [[doc:REF|name|pages]] closes an answer that was based on a file (the server adds it): it is not shown, it makes "page 5" in that answer a link that opens the file there
+  const DOC_RE = /\[\[doc:([A-Za-z0-9_-]{4,1700})\|([^\]\n|]{1,120})\|(\d{1,4})\]\]/g;
+  const CITE_RE = /(^|[^\p{L}\p{N}])([בלהכמוש]{0,2})((?:עמוד|עמ'|עמ׳|שקף|page|p\.|slide|diapositive)\s*)(\d{1,3})(?!\d)/giu;      // (a Hebrew one letter prefix: "בעמוד 5")
+  const citeLinks = (html, d) => {
+    let skip = 0;
+    return html.split(/(<[^>]+>)/).map(part => {
+      if (part[0] === "<") { const t = /^<(\/?)(a|button|code|pre)\b/i.exec(part); if (t) skip += t[1] ? -1 : 1; return part; }
+      if (skip > 0) return part;
+      return part.replace(CITE_RE, (m, pre, hp, word, n) => (+n >= 1 && (!d.n || +n <= d.n)) ? pre + '<button type="button" class="aiCite" data-ref="' + esc2(d.ref) + '" data-name="' + esc2(d.name) + '" data-p="' + n + '">' + hp + word + n + "</button>" : m);
+    }).join("");
+  };
   const FTYPES = { pdf: ["PDF", "pdf"], doc: ["DOC", "doc"], docx: ["DOCX", "doc"], txt: ["TXT", "doc"], ppt: ["PPT", "ppt"], pptx: ["PPTX", "ppt"], xls: ["XLS", "xls"], xlsx: ["XLSX", "xls"], csv: ["CSV", "xls"],
     zip: ["ZIP", "zip"], rar: ["RAR", "zip"], "7z": ["7Z", "zip"], png: ["PNG", "img"], jpg: ["JPG", "img"], jpeg: ["JPG", "img"], gif: ["GIF", "img"], py: ["PY", "code"], java: ["JAVA", "code"], c: ["C", "code"], cpp: ["C++", "code"] };
   const ftype = name => { const p = String(name).split("."); const e = p.length > 1 ? p.pop().toLowerCase() : ""; return FTYPES[e] || [e ? e.slice(0, 4).toUpperCase() : "FILE", "other"]; };
@@ -1794,19 +1846,20 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
     try { document.querySelectorAll(".aiUi [data-due]").forEach(el => { const v = dlRel(+el.dataset.due, el.dataset.long === "1"); if (el.textContent !== v) el.textContent = v; }); } catch (e) {}
   }, 30000);
   const noEmoji = s => String(s).replace(EMOJI_RE, " ");
-  const plain = s => noEmoji(String(s).replace(FILE_RE, (m, r, n) => n).replace(POLL_RE, (m, k, b) => b.split("|").map(x => x.trim()).filter(Boolean).join(" / ")).replace(UI_RE, (m, b) => uiPlain(uiDecode(b))));                       // for copy and share
+  const plain = s => noEmoji(String(s).replace(DOC_RE, "").replace(FILE_RE, (m, r, n) => n).replace(POLL_RE, (m, k, b) => b.split("|").map(x => x.trim()).filter(Boolean).join(" / ")).replace(UI_RE, (m, b) => uiPlain(uiDecode(b))));                       // for copy and share
   // a waving hand, drawn here (not an emoji of the system)
   const WAVE = '<svg class="aiWave" viewBox="0 0 32 32" aria-hidden="true"><g class="aiWaveHand" fill="#ffc83d"><rect x="7.5" y="13" width="15" height="14" rx="6.5"/><rect x="8" y="5" width="3.8" height="14" rx="1.9"/>' +
     '<rect x="12.1" y="3" width="3.8" height="15" rx="1.9"/><rect x="16.2" y="4" width="3.8" height="14.5" rx="1.9"/><rect x="20.3" y="7" width="3.6" height="12" rx="1.8"/>' +
     '<rect x="2.6" y="15.5" width="3.8" height="10" rx="1.9" transform="rotate(-32 4.5 20.5)"/><path d="M11 22q4.5 3 9 0" fill="none" stroke="#e8a000" stroke-width="1.4" stroke-linecap="round"/></g></svg>';
 
   function md(src) {
-    const files = [];
-    src = noEmoji(src).replace(/\[\[[^\]]*$/, "")                                                // a marker still being typed by the stream: not shown yet
+    const files = []; let doc = null;
+    src = noEmoji(src).replace(DOC_RE, (m, r, n, c) => { doc = { ref: r, name: n, n: +c }; return ""; }).replace(/\[\[[^\]]*$/, "")                                                // a marker still being typed by the stream: not shown yet
       .replace(FILE_RE, (m, ref, name, size) => { files.push([ref, name, size]); return "\u0001" + (files.length - 1) + "\u0001"; })
       .replace(POLL_RE, (m, kind, body) => { files.push(["\u0000", pollHTML(kind, body)]); return "\u0001" + (files.length - 1) + "\u0001"; })
       .replace(UI_RE, (m, b) => { files.push(["\u0000", uiHTML(uiDecode(b))]); return "\u0001" + (files.length - 1) + "\u0001"; });
-    const html = md1(src);
+    let html = md1(src);
+    if (doc) html = citeLinks(html, doc);
     return files.length ? html.replace(/\u0001(\d+)\u0001/g, (m, i) => files[i][0] === "\u0000" ? files[i][1] : fileCard(files[i][0], files[i][1], files[i][2])) : html;
   }
   function md1(src) {
@@ -2417,7 +2470,7 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
   };
   // EVERYTHING in a card can be pressed: a row of hours, a step, a price, a contact, a table row... A touch screen: a tap, or a long press; a computer: a click or a right click.
   const GI_SEL = ".aiAgR,.aiAgSc,.aiHoRow,.aiHoWk .c,.aiFaR,.aiHlI,.aiPzI,.aiSt2 li,.aiLi li,.aiCkI,.aiTmI,.aiRtI,.aiCmpCard,.aiTbl tbody tr,.aiLkI,.aiTg span,.aiAcc details,.aiTbP,.aiSm,.aiQt,.aiCo2,.aiBn,.aiHero,.aiCt,.aiLoc,.aiHeroS>div,.aiXc";
-  const GI_TAP_SKIP = "a,button,input,label,summary,details,select,textarea,[data-act],[data-qk],[data-po],[data-tab],[data-hf],.aiFile,.aiFv,.aiPoll,.aiQuick";
+  const GI_TAP_SKIP = "a,button,input,label,summary,details,select,textarea,[data-act],[data-qk],[data-po],[data-tab],[data-hf],.aiFile,.aiFv,.aiCite,.aiPoll,.aiQuick";
   const genericItem = t => { const el = t && t.closest ? t.closest(GI_SEL) : null; return el && el.closest(".aiUi") ? el : null; };
   function itemDescr(el) {
     if (el.dataset && el.dataset.it) { try { return JSON.parse(el.dataset.it); } catch (e) { return null; } }
@@ -2504,31 +2557,52 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
 
   /* ------------------------------------------------------------ the document preview window
      The server downloads the file once (with the student's own rights), keeps it for a few minutes in memory and draws a PDF page by page as pictures (so it is the
-     same on every phone, and no document is ever opened by an engine in the app). Word / PowerPoint / Excel / text come as text. Pages load as they scroll into view. */
-  let vw = null, vwUrls = [], vwIO = null;
+     same on every phone and computer, and no document is ever opened by an engine in the app). Word / PowerPoint / Excel / text come as text. Pages load as they
+     scroll into view. Smart parts: the page number follows the scroll (and goes to the bot with a question: "explain this page"), quick questions about the document,
+     find-in-document, "page 5" in an answer opens the file at that page, and on a computer the window sits beside the chat instead of covering it. */
+  let vw = null, vwUrls = [], vwIO = null, vwSt = null;
+  const I_SEARCH = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>';
+  const I_ZIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+  const I_ZOUT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>';
   function closePreview(restore) {
     if (!vw) return;
     try { vwIO && vwIO.disconnect(); } catch (e) {}
-    vwUrls.forEach(u => { try { URL.revokeObjectURL(u); } catch (e) {} }); vwUrls = []; vwIO = null;
+    vwUrls.forEach(u => { try { URL.revokeObjectURL(u); } catch (e) {} }); vwUrls = []; vwIO = null; vwSt = null;
     const from = vw._from; vw.remove(); vw = null;
+    if (panel) panel.classList.remove("aiVwOn");
     if (restore && from && from.isConnected) { try { from.focus({ preventScroll: true }); } catch (e) {} }
   }
-  async function openPreview(pv) {
+  const openPreview = pv => {
     const fb = pv.parentElement && pv.parentElement.querySelector(".aiFile"); if (!fb) return;
-    const ref = fb.dataset.ref, name = fb.dataset.name || "file", lab = ftype(name)[0];
+    openDoc({ ref: fb.dataset.ref, name: fb.dataset.name || "file", size: fb.dataset.size, from: pv, fb });
+  };
+  async function openDoc(o) {
+    const ref = o.ref, name = o.name || "file", lab = ftype(name)[0];
+    if (vw && vw._ref === ref && vwSt) { if (o.page) vwSt.goto(o.page); return; }          // already open (a "page 5" link): only go there
     closePreview(false);
-    const mine = vw = document.createElement("div"); vw._from = pv;
-    vw.className = "aiVw"; vw.setAttribute("role", "dialog"); vw.setAttribute("aria-modal", "true"); vw.setAttribute("aria-label", name);
-    vw.innerHTML = '<div class="aiVh"><button type="button" class="aiHb" data-v="x"></button><div class="aiVt"><b dir="auto"></b><small></small></div><button type="button" class="aiHb" data-v="dl"></button></div>' +
-      '<div class="aiVb"><div class="aiVmsg"><span class="aiDots"><i></i><i></i><i></i></span><span class="aiVl"></span></div></div><div class="aiVf" hidden><button type="button" class="aiVask"></button></div>';
-    const q = s => vw.querySelector(s), xb = q('[data-v="x"]'), db = q('[data-v="dl"]'), body = q(".aiVb"), foot = q(".aiVf"), sub = q(".aiVt small");
+    const desk = panel.classList.contains("aiDesk");                                         // a computer: the window sits beside the chat
+    const mine = vw = document.createElement("div"); vw._from = o.from || null; vw._ref = ref;
+    vw.className = "aiVw"; vw.setAttribute("role", "dialog"); vw.setAttribute("aria-label", name); if (!desk) vw.setAttribute("aria-modal", "true");
+    vw.innerHTML = '<div class="aiVh"><button type="button" class="aiHb" data-v="x"></button><div class="aiVt"><b dir="auto"></b><small></small></div>' +
+      '<button type="button" class="aiHb aiVz" data-v="zo"></button><button type="button" class="aiHb aiVz" data-v="zi"></button><button type="button" class="aiHb" data-v="s" hidden></button><button type="button" class="aiHb" data-v="dl"></button></div>' +
+      '<div class="aiVs" hidden><input type="search" maxlength="80" autocomplete="off" enterkeyhint="search"><div class="aiVr"></div></div>' +
+      '<div class="aiVb" tabindex="0"><div class="aiVmsg"><span class="aiDots"><i></i><i></i><i></i></span><span class="aiVl"></span></div></div>' +
+      '<div class="aiVn" hidden><input inputmode="numeric" maxlength="4" autocomplete="off"><span></span></div>' +
+      '<div class="aiVf" hidden><div class="aiVc"></div><div class="aiVa"><input type="text" maxlength="300" enterkeyhint="send" autocomplete="off"><button type="button" class="aiVsend"></button></div></div>';
+    const q = s => vw.querySelector(s), xb = q('[data-v="x"]'), db = q('[data-v="dl"]'), sbtn = q('[data-v="s"]'), zi = q('[data-v="zi"]'), zo = q('[data-v="zo"]');
+    const body = q(".aiVb"), foot = q(".aiVf"), sub = q(".aiVt small"), pill = q(".aiVn"), pin = pill.querySelector("input"), pout = pill.querySelector("span");
+    const sbox = q(".aiVs"), sin = sbox.querySelector("input"), sres = q(".aiVr"), chips = q(".aiVc"), ain = q(".aiVa input"), asend = q(".aiVsend");
     xb.innerHTML = I_X; xb.setAttribute("aria-label", tx("close")); xb.title = tx("close");
     db.innerHTML = I_DL; db.setAttribute("aria-label", tx("dl") + " " + name); db.title = tx("dl");
+    sbtn.innerHTML = I_SEARCH; sbtn.setAttribute("aria-label", tx("pvFind")); sbtn.title = tx("pvFind") + " (Ctrl+F)";
+    zi.innerHTML = I_ZIN; zi.setAttribute("aria-label", tx("pvZin")); zi.title = tx("pvZin") + " (+)"; zo.innerHTML = I_ZOUT; zo.setAttribute("aria-label", tx("pvZout")); zo.title = tx("pvZout") + " (-)";
+    asend.innerHTML = I_SEND; asend.setAttribute("aria-label", tx("send")); ain.placeholder = tx("pvPh"); ain.setAttribute("aria-label", tx("pvPh")); sin.placeholder = tx("pvFindPh"); sin.setAttribute("aria-label", tx("pvFind")); pin.setAttribute("aria-label", tx("pvGo"));
     q(".aiVt b").textContent = name; sub.textContent = lab; q(".aiVl").textContent = tx("pvLoad") + "…";
     xb.onclick = () => closePreview(true);
+    const fb = o.fb || (() => { const t = document.createElement("div"); t.innerHTML = fileCard(ref, name, o.size || ""); return t.querySelector(".aiFile"); })();
     db.onclick = () => downloadFile(fb);
     vw.addEventListener("keydown", e => { if (e.key === "Escape") { e.stopPropagation(); closePreview(true); } });
-    panel.appendChild(vw); try { xb.focus({ preventScroll: true }); } catch (e) {}
+    panel.appendChild(vw); if (desk) panel.classList.add("aiVwOn"); try { body.focus({ preventScroll: true }); } catch (e) {}
     const msg = (text, withDl) => {
       body.innerHTML = '<div class="aiVmsg"><span></span>' + (withDl ? '<button type="button" class="aiPgo"></button>' : "") + "</div>";
       body.querySelector("span").textContent = text;
@@ -2541,17 +2615,51 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
       const info = await res.json();
       if (vw !== mine) return;
       body.innerHTML = "";
-      const mkPage = (i, ratio) => { const p = document.createElement("div"); p.className = "aiVp load"; if (ratio) p.style.aspectRatio = "1 / " + ratio; p.dataset.p = i; const n = document.createElement("i"); n.textContent = i; p.appendChild(n); body.appendChild(p); return p; };
+      const els = []; let cur = 1, zoom = 1, reopened = false;
+      const mkEl = (el, i) => { el.dataset.p = i; body.appendChild(el); els.push(el); return el; };
+      const goto = (n, smooth) => {
+        n = Math.max(1, Math.min(els.length, Math.round(+n) || 1)); const el = els[n - 1]; if (!el) return;
+        body.scrollTo({ top: body.scrollTop + el.getBoundingClientRect().top - body.getBoundingClientRect().top - 8, behavior: smooth ? "smooth" : "auto" });
+      };
+      const chipList = () => { const many = els.length > 1; return tx("pvC", name, cur, many); };
+      const renderChips = () => {
+        chips.innerHTML = ""; chipList().forEach(c => { const b = document.createElement("button"); b.type = "button"; b.textContent = c.l; b.dataset.t = c.t; chips.appendChild(b); });
+      };
+      const ask = text => {
+        text = String(text || "").trim(); if (!text) return;
+        if (!desk) closePreview(false);                                                       // on a phone the answer is in the chat behind the window; on a computer it appears beside it
+        send(text, { f: ref, n: name, p: cur }); if (desk) { ain.value = ""; }
+      };
+      chips.addEventListener("click", e => { const b = e.target.closest("button"); if (b) ask(b.dataset.t); });
+      asend.onclick = () => ask(ain.value); ain.onkeydown = e => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); ask(ain.value); } };
+      const setCur = n => { if (n === cur) return; cur = n; pin.value = String(n); renderChips(); };
+      let tick = 0;
+      body.addEventListener("scroll", () => {
+        if (tick) return; tick = requestAnimationFrame(() => {
+          tick = 0; const top = body.getBoundingClientRect().top + body.clientHeight * 0.35; let n = 1;
+          for (let i = 0; i < els.length; i++) { if (els[i].getBoundingClientRect().top <= top) n = i + 1; else break; }
+          setCur(n);
+        });
+      }, { passive: true });
+      const setZoom = z => {
+        zoom = Math.max(1, Math.min(3, Math.round(z * 100) / 100)); body.style.setProperty("--vz", zoom); body.classList.toggle("zoomed", zoom > 1);
+        zi.disabled = zoom >= 3; zo.disabled = zoom <= 1; goto(cur);
+      };
+      zi.onclick = () => setZoom(zoom + 0.25); zo.onclick = () => setZoom(zoom - 0.25); zo.disabled = true;
+      pin.onfocus = () => pin.select();
+      pin.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); goto(pin.value, true); body.focus({ preventScroll: true }); } e.stopPropagation(); };
+      pin.onblur = () => { pin.value = String(cur); };
+
       if (info.mode === "pages" || info.mode === "image") {
         const n = info.mode === "image" ? 1 : Math.max(1, +info.pages || 1);
         sub.textContent = lab + (n > 1 ? " · " + tx("pvPages", n) : "");
-        const W = Math.min(1100, Math.max(700, Math.round((body.clientWidth || 380) * (window.devicePixelRatio || 1))));
-        const pages = []; for (let i = 1; i <= n; i++) pages.push(mkPage(i, info.mode === "pages" ? info.ratio : 0));
-        let active = 0, reopened = false; const queue = [];
+        const W = Math.min(1400, Math.max(700, Math.round((body.clientWidth || 380) * (window.devicePixelRatio || 1))));
+        for (let i = 1; i <= n; i++) { const p = document.createElement("div"); p.className = "aiVp load"; if (info.mode === "pages" && info.ratio) p.style.aspectRatio = "1 / " + info.ratio; const nb = document.createElement("i"); nb.textContent = i; p.appendChild(nb); mkEl(p, i); }
+        let active = 0; const queue = [];
         const load = async p => {
           try {
             const r = await call("/api/moodle/doc/page", { method: "POST", timeout: 60000, body: { doc: info.doc, page: +p.dataset.p, width: W } });
-            if (r.status === 410 && !reopened && vw === mine) { reopened = true; openPreview(pv); return; }           // it left the server's memory: open it again once
+            if (r.status === 410 && !reopened && vw === mine) { reopened = true; openDoc({ ...o, page: cur }); return; }       // it left the server's memory: open it again once
             if (!r.ok) throw new Error("page");
             const b = await r.blob(); if (vw !== mine) return;
             const u = URL.createObjectURL(b); vwUrls.push(u);
@@ -2559,16 +2667,17 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
           } catch (e) { if (vw !== mine) return; p.classList.remove("load"); p.classList.add("bad"); p.title = tx("pvBad"); }
         };
         const pump = () => { while (active < 2 && queue.length) { const p = queue.shift(); active++; load(p).finally(() => { active--; pump(); }); } };
-        vwIO = new IntersectionObserver(es => { es.forEach(en => { if (en.isIntersecting) { vwIO.unobserve(en.target); queue.push(en.target); } }); pump(); }, { root: body, rootMargin: "700px 0px" });
-        pages.forEach(p => vwIO.observe(p));
+        vwIO = new IntersectionObserver(es => { es.forEach(en => { if (en.isIntersecting) { vwIO.unobserve(en.target); queue.push(en.target); } }); pump(); }, { root: body, rootMargin: "800px 0px" });
+        els.forEach(p => vwIO.observe(p));
         body.addEventListener("click", e => {                                                       // a tap zooms a page in or out; a failed page is tried again
           const p = e.target.closest(".aiVp"); if (!p) return;
           if (p.classList.contains("bad")) { p.classList.remove("bad"); p.classList.add("load"); queue.push(p); pump(); return; }
-          p.classList.toggle("zoom"); body.classList.toggle("zoomed", !!body.querySelector(".aiVp.zoom"));
+          setZoom(zoom > 1 ? 1 : 2.3);
         });
       } else {
         const word = info.kind === "pptx" ? tx("pvSlide") : info.kind === "pdf" ? tx("pvPage") : "";
         const list = Array.isArray(info.text) ? info.text : [];
+        if (!list.length) throw new AiErr("nopv");
         list.forEach((t, i) => {
           const s = document.createElement("section"); s.className = "aiVx"; s.setAttribute("dir", "auto");
           if (word) { const h = document.createElement("small"); h.textContent = word + " " + (i + 1); s.appendChild(h); }
@@ -2576,12 +2685,53 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
             if (line.startsWith("## ")) { const h = document.createElement("h4"); h.textContent = line.slice(3); s.appendChild(h); }
             else s.appendChild(document.createTextNode(line + "\n"));
           });
-          body.appendChild(s);
+          mkEl(s, i + 1);
         });
-        if (!list.length) throw new AiErr("nopv");
       }
-      foot.hidden = false; const ask = q(".aiVask"); ask.textContent = tx("pvAsk");
-      ask.onclick = () => { closePreview(false); send(tx("pvAskMsg", name), { f: ref, n: name }); };
+      // the page indicator (go to a page by typing it), the questions bar and find-in-document
+      pin.value = "1"; pout.textContent = "/ " + els.length; if (els.length > 1) pill.hidden = false;
+      renderChips(); foot.hidden = false;
+      requestAnimationFrame(() => { if (vw === mine) vw.style.setProperty("--vfh", foot.offsetHeight + "px"); });       // the page indicator floats just above the questions bar
+      sbtn.hidden = false;
+      let sT = 0, sSeq = 0;
+      const showHits = (hits, term) => {
+        sres.innerHTML = "";
+        if (!hits.length) { const e = document.createElement("div"); e.className = "aiVrE"; e.textContent = tx("pvNone"); sres.appendChild(e); return; }
+        const re = term ? new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i") : null;
+        hits.forEach(h => {
+          const b = document.createElement("button"); b.type = "button"; b.dataset.p = h.p;
+          const l = document.createElement("b"); l.textContent = (info.kind === "pptx" ? tx("pvSlide") : tx("pvPage")) + " " + h.p; b.appendChild(l);
+          const s = document.createElement("span"); const m = re ? re.exec(h.s) : null;
+          if (m) { s.appendChild(document.createTextNode(h.s.slice(0, m.index))); const mk = document.createElement("mark"); mk.textContent = m[0]; s.appendChild(mk); s.appendChild(document.createTextNode(h.s.slice(m.index + m[0].length))); } else s.textContent = h.s;
+          b.appendChild(s); sres.appendChild(b);
+        });
+      };
+      const doFind = async () => {
+        const v = sin.value.trim(); if (v.length < 2) { sres.innerHTML = ""; return; }
+        const my = ++sSeq; sres.innerHTML = '<div class="aiVrE">' + esc2(tx("pvLoad")) + "…</div>";
+        try {
+          const r = await call("/api/moodle/doc/search", { method: "POST", timeout: 45000, body: { doc: info.doc, q: v } });
+          if (r.status === 410 && !reopened && vw === mine) { reopened = true; openDoc({ ...o, page: cur }); return; }
+          if (!r.ok) throw new Error("find"); const j = await r.json(); if (my !== sSeq || vw !== mine) return; showHits(j.hits || [], v);
+        } catch (e) { if (my === sSeq && vw === mine) sres.innerHTML = '<div class="aiVrE">' + esc2(tx("pvNone")) + "</div>"; }
+      };
+      const openFind = () => { sbox.hidden = false; sbtn.classList.add("on"); sin.focus(); sin.select(); };
+      const closeFind = () => { sbox.hidden = true; sbtn.classList.remove("on"); sres.innerHTML = ""; body.focus({ preventScroll: true }); };
+      sbtn.onclick = () => (sbox.hidden ? openFind() : closeFind());
+      sin.oninput = () => { clearTimeout(sT); sT = setTimeout(doFind, 350); };
+      sin.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); clearTimeout(sT); doFind(); } else if (e.key === "Escape") { e.stopPropagation(); closeFind(); } };
+      sres.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; goto(+b.dataset.p, true); if (!desk) { sres.innerHTML = ""; sbox.hidden = true; sbtn.classList.remove("on"); } });
+      vw.addEventListener("keydown", e => {
+        const inField = /^(INPUT|TEXTAREA)$/.test((e.target || {}).tagName || "");
+        if ((e.ctrlKey || e.metaKey) && String(e.key).toLowerCase() === "f") { e.preventDefault(); e.stopPropagation(); openFind(); return; }
+        if (inField) { e.stopPropagation(); return; }
+        if (e.key === "/") { e.preventDefault(); e.stopPropagation(); openFind(); }
+        else if (e.key === "+" || e.key === "=") { e.preventDefault(); setZoom(zoom + 0.25); }
+        else if (e.key === "-") { e.preventDefault(); setZoom(zoom - 0.25); }
+        else if (e.key === "0") { e.preventDefault(); setZoom(1); }
+      });
+      vwSt = { goto: n => goto(n, true) };
+      if (o.page) setTimeout(() => { if (vw === mine) goto(o.page); }, 60);
     } catch (e) {
       if (vw !== mine) return;
       msg(e && e.kind === "nopv" ? tx("pvNo") : fileErrText(e), true);
@@ -2975,6 +3125,7 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
       const u = e.target.closest("[data-undo]"); if (u) { undoMem(u.dataset.undo); return; }
       const mc = e.target.closest(".aiMemChip"); if (mc && !mc.classList.contains("undone")) { openMemory(); return; }
       const pvb = e.target.closest(".aiFv"); if (pvb) { openPreview(pvb); return; }
+      const cite = e.target.closest(".aiCite"); if (cite) { openDoc({ ref: cite.dataset.ref, name: cite.dataset.name, page: +cite.dataset.p, from: cite }); return; }
       const f = e.target.closest(".aiFile"); if (f) { downloadFile(f); return; }
       const q = e.target.closest("[data-q]"); if (q) send(q.dataset.q);
       const ac = e.target.closest("[data-act]"); if (ac) { uiAction(ac); return; }
@@ -3012,7 +3163,7 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
     // long press on a message (touch) or right click / the Menu key (computer) opens the message menu; moving the finger (scrolling) cancels it
     ms.addEventListener("pointerdown", e => {
       closeMenu();
-      if (e.pointerType === "mouse" || e.button !== 0 || e.target.closest(".aiFile,.aiFv,a,.aiErr button")) return;
+      if (e.pointerType === "mouse" || e.button !== 0 || e.target.closest(".aiFile,.aiFv,.aiCite,a,.aiErr button")) return;
       const itEl = e.target.closest("[data-it]") || genericItem(e.target), b = e.target.closest(".aiB"); if (!b) return;
       holdXY = [e.clientX, e.clientY];
       holdT = setTimeout(() => { holdT = 0; try { navigator.vibrate && navigator.vibrate(12); } catch (er) {} if (itEl && !busy) openItemMenu(itEl, holdXY[0], holdXY[1]); else openMenu(b, holdXY[0], holdXY[1]); }, 450);
