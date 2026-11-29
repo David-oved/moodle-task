@@ -735,6 +735,17 @@ body.dashed main{padding-bottom:150px}
 .hero .when{font-size:13.5px;opacity:.9}
 .hero .hsame{margin-top:10px;border-top:1px solid #ffffff40;padding-top:8px;display:flex;flex-direction:column;gap:4px}.hero .hsame[hidden],.hero .hsr[hidden],.hero .hsm[hidden]{display:none}
 .hero .hsh{font-size:12.5px;font-weight:700;opacity:.9}
+.hero button.hsh{all:unset;box-sizing:border-box;cursor:pointer;font-size:12.5px;font-weight:700;opacity:.9;min-height:24px}.hero button.hsh:hover,.hero button.hsh:focus-visible{text-decoration:underline;opacity:1}
+/* the deck's arrows: in the free top corner, 40px to tap, the card's colour behind them */
+.hero .hpg{position:absolute;top:6px;inset-inline-end:6px;z-index:2;display:flex;align-items:center;gap:0;border-radius:99px;background:#0000002e;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.hero .hpg .hpb{all:unset;box-sizing:border-box;cursor:pointer;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:99px;color:#fff}
+.hero .hpg .hpb:hover{background:#ffffff26}.hero .hpg .hpb:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+.hero .hpg .hpb .i{width:18px;height:18px}
+html[dir=rtl] .hero .hpg .hpb .i{transform:scaleX(-1)}
+.hero .hpg .hpn{font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;min-width:26px;text-align:center}
+.hero.hdeck > .gr,.hero.hdeck > .lbl,.hero.hdeck > .nm:first-child,.hero.hdeck.hf2 > .nm{padding-inline-end:118px}
+.hero.hdeck.hf2 > .crs{margin-inline-end:118px}
+body.dashed .hero .hpg{display:none}
 .hero button.hsr{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:baseline;gap:8px;font-size:14px;font-weight:600;line-height:1.35;padding:3px 0;min-height:28px;color:#fff}
 .hero .hsr bdi{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.hero .hsr small{opacity:.85;font-weight:500;white-space:nowrap;font-size:12px}
 .hero .hsr:hover bdi,.hero .hsr:focus-visible bdi{text-decoration:underline}.hero .hsm{font-size:12.5px;opacity:.85}
@@ -2467,7 +2478,7 @@ const I18N = {
     fut: x => "בעוד " + x, past: x => "לפני " + x, cdH: n => n + " שע׳", cdM: n => n + " דק׳", cdS: n => n + " שנ׳", left: x => "נותרו " + x, overdueBy: x => "באיחור של " + x,
     now: "עכשיו", agoM: n => "לפני " + n + " דק׳", agoH: n => "לפני " + n + " שע׳", agoD: n => "לפני " + n + " ימים", closedArrow: "◂",
     viewDash: "סקירה", viewTasks: "משימות", morning: "בוקר טוב", noon: "צהריים טובים", evening: "ערב טוב", night: "לילה טוב",
-    upNext: "הבאה בתור", heroSame: n => n === 1 ? "עוד מטלה באותו יום" : "עוד " + n + " מטלות באותו יום", heroSameMore: n => "ועוד " + n, allDone: "אין מטלות פתוחות", allDoneSub: "כל מה שיש לו מועד הגשה הוגש. כל הכבוד!", openTask: "לפרטים ←",
+    upNext: "הבאה בתור", heroPrev: "המטלה הקודמת באותו יום", heroNext: "המטלה הבאה באותו יום", heroPos: (i, n) => i + "/" + n, heroSame: n => n === 1 ? "עוד מטלה באותו יום" : "עוד " + n + " מטלות באותו יום", heroSameMore: n => "ועוד " + n, allDone: "אין מטלות פתוחות", allDoneSub: "כל מה שיש לו מועד הגשה הוגש. כל הכבוד!", openTask: "לפרטים ←",
     tLate: "באיחור", tToday: "להיום", tWeek: "ב-7 הימים הקרובים", tProgress: "הוגשו השבוע", progressOf: (a, b) => a + " מתוך " + b, noWeekTasks: "אין מטלות השבוע",
     weekTitle: "7 הימים הקרובים", tapDay: "לחיצה על יום מציגה אותו", todayBtn: "היום", prevMonth: "חודש קודם", nextMonth: "חודש הבא",
     loadTitle: "עומס לפי קורס", loadLate: n => n + " באיחור", noLoad: "אין מטלות פתוחות 🎉",
@@ -2723,7 +2734,7 @@ const I18N = {
     fut: x => "in " + x, past: x => x + " ago", cdH: n => n + " h", cdM: n => n + " min", cdS: n => n + " s", left: x => x + " left", overdueBy: x => "overdue by " + x,
     now: "just now", agoM: n => n + " min ago", agoH: n => n + " h ago", agoD: n => n + " d ago", closedArrow: "▸",
     viewDash: "Overview", viewTasks: "Tasks", morning: "Good morning", noon: "Good afternoon", evening: "Good evening", night: "Good night",
-    upNext: "Up next", heroSame: n => n === 1 ? "One more due that day" : n + " more due that day", heroSameMore: n => "+" + n + " more", allDone: "Nothing due", allDoneSub: "Everything with a deadline is submitted. Nice work!", openTask: "Details →",
+    upNext: "Up next", heroPrev: "Previous one due that day", heroNext: "Next one due that day", heroPos: (i, n) => i + "/" + n, heroSame: n => n === 1 ? "One more due that day" : n + " more due that day", heroSameMore: n => "+" + n + " more", allDone: "Nothing due", allDoneSub: "Everything with a deadline is submitted. Nice work!", openTask: "Details →",
     tLate: "overdue", tToday: "due today", tWeek: "in the next 7 days", tProgress: "submitted this week", progressOf: (a, b) => a + " of " + b, noWeekTasks: "No tasks this week",
     weekTitle: "Next 7 days", tapDay: "tap a day to see it", todayBtn: "Today", prevMonth: "Previous month", nextMonth: "Next month",
     loadTitle: "Load by course", loadLate: n => n + " overdue", noLoad: "Nothing open 🎉",
@@ -2979,7 +2990,7 @@ const I18N = {
     fut: x => "dans " + x, past: x => "il y a " + x, cdH: n => n + " h", cdM: n => n + " min", cdS: n => n + " s", left: x => "il reste " + x, overdueBy: x => "en retard de " + x,
     now: "à l’instant", agoM: n => "il y a " + n + " min", agoH: n => "il y a " + n + " h", agoD: n => "il y a " + n + " j", closedArrow: "▸",
     viewDash: "Aperçu", viewTasks: "Devoirs", morning: "Bonjour", noon: "Bon après-midi", evening: "Bonsoir", night: "Bonne nuit",
-    upNext: "À venir", heroSame: n => n === 1 ? "Encore un devoir ce jour-là" : n + " autres devoirs ce jour-là", heroSameMore: n => "et " + n + " autres", allDone: "Rien à rendre", allDoneSub: "Tout ce qui a une date limite est rendu. Bravo !", openTask: "Détails →",
+    upNext: "À venir", heroPrev: "Devoir précédent ce jour-là", heroNext: "Devoir suivant ce jour-là", heroPos: (i, n) => i + "/" + n, heroSame: n => n === 1 ? "Encore un devoir ce jour-là" : n + " autres devoirs ce jour-là", heroSameMore: n => "et " + n + " autres", allDone: "Rien à rendre", allDoneSub: "Tout ce qui a une date limite est rendu. Bravo !", openTask: "Détails →",
     tLate: "en retard", tToday: "pour aujourd’hui", tWeek: "dans les 7 prochains jours", tProgress: "rendus cette semaine", progressOf: (a, b) => a + " sur " + b, noWeekTasks: "Aucun devoir cette semaine",
     weekTitle: "7 prochains jours", tapDay: "touchez un jour pour le voir", todayBtn: "Aujourd’hui", prevMonth: "Mois précédent", nextMonth: "Mois suivant",
     loadTitle: "Charge par cours", loadLate: n => n + " en retard", noLoad: "Rien à rendre 🎉",
@@ -3711,11 +3722,11 @@ function renderDash(d, now) {
   const next7 = open.filter(x => x.due >= now && x.due < now + 7 * 86400);
   const next = open.filter(x => x.due >= now && !snzUntil(x, now)).sort((a, b) => a.due - b.due)[0];
   /* the other deadlines of that same day (Tohar, 24.11: "several tasks end the same day – show them all"), as many as fit (heroFit) */
-  function heroSame(nx, open, now) {
-    const dk = dueDay(nx), L = open.filter(x => x !== nx && x.due >= now && !snzUntil(x, now) && dueDay(x) === dk).sort((a, b) => a.due - b.due);
+  function heroSame(nx, deck, now) {
+    const L = deck.filter(x => x !== nx && x.due >= now);
     if (!L.length) return "";
     const tm = ts => { const x = new Date(ts * 1000); return String(x.getHours()).padStart(2, "0") + ":" + String(x.getMinutes()).padStart(2, "0"); };
-    return '<div class="hsame"><div class="hsh">' + esc(t("heroSame", L.length)) + "</div>" + L.map(x => '<button class="hsr" data-tk="' + esc(x.key) + '"><bdi>' + esc(x.name) + '</bdi><small><bdi>' + esc(shortName(x.course)) + "</bdi> · " + esc(tm(x.due)) + "</small></button>").join("") +
+    return '<div class="hsame"><button class="hsh" data-hnav="1">' + esc(t("heroSame", L.length)) + "</button>" + L.map(x => '<button class="hsr" data-hto="' + esc(x.key) + '"><bdi>' + esc(x.name) + '</bdi><small><bdi>' + esc(shortName(x.course)) + "</bdi> · " + esc(tm(x.due)) + "</small></button>").join("") +
       '<span class="hsm" hidden></span></div>';
   }
   // hero: greeting + the next deadline, in its course colour
@@ -3723,11 +3734,24 @@ function renderDash(d, now) {
   const first = (d.user || "").trim().split(/\s+/)[0] || "";
   const hero = $("#hero"), hi = '<div class="gr">' + esc(greet) + (first ? ", <bdi>" + esc(first) + "</bdi>" : "") + "</div>";
   if (next) {
-    hero.className = "dcard hero"; hero.style.setProperty("--c", colorOf(next.cid));
-    hero.innerHTML = hi + '<div class="lbl">' + esc(t("upNext")) + '</div><div class="nm"><bdi>' + esc(next.name) + "</bdi></div>" +
-      '<span class="crs"><bdi>' + esc(shortName(next.course)) + "</bdi></span>" + S("badge", next) + cdSpan(next.due, now, "big") + '<div class="when">' + esc(when(next.due)) + "</div>" + heroSame(next, open, now) +
-      '<button data-tk="' + esc(next.key) + '">' + esc(t("openTask")) + "</button>";
+    /* the other deadlines of that day are slides too (a student, 29.11: "it says there's another task that day but I can't get to it –
+       let me swipe between them, and it can move by itself, slowly"): ‹ 2/3 › in the corner, a swipe, or it turns every 8 seconds */
+    const dk = dueDay(next), deck = [next].concat(open.filter(x => x !== next && x.due >= now && !snzUntil(x, now) && dueDay(x) === dk).sort((a, b) => a.due - b.due));
+    const was = HERO.deck[HERO.i]; HERO.deck = deck; HERO.i = Math.max(0, deck.findIndex(x => was && x.key === was.key));
+    HERO.paint = i => {
+      const cur = deck[i], nw = nowS(); HERO.i = i;
+      hero.className = "dcard hero" + (deck.length > 1 ? " hdeck" : ""); hero.style.setProperty("--c", colorOf(cur.cid));
+      const keep = [...hero.children].filter(c => c.matches(".dtool,.drsz,.dxx,.dmore"));        // the card's own edit and "more" controls stay
+      hero.innerHTML = hi + '<div class="lbl">' + esc(t("upNext")) + '</div><div class="nm"><bdi>' + esc(cur.name) + "</bdi></div>" +
+        '<span class="crs"><bdi>' + esc(shortName(cur.course)) + "</bdi></span>" + S("badge", cur) + cdSpan(cur.due, nw, "big") + '<div class="when">' + esc(when(cur.due)) + "</div>" + heroSame(cur, deck, nw) +
+        '<button data-tk="' + esc(cur.key) + '">' + esc(t("openTask")) + "</button>" +
+        (deck.length > 1 ? '<div class="hpg" role="group" aria-label="' + esc(t("heroSame", deck.length - 1)) + '"><button class="hpb" data-hnav="-1" aria-label="' + esc(t("heroPrev")) + '">' + ic("chevron-left") + '</button><span class="hpn" aria-live="polite">' +
+          esc(t("heroPos", i + 1, deck.length)) + '</span><button class="hpb" data-hnav="1" aria-label="' + esc(t("heroNext")) + '">' + ic("chevron-right") + "</button></div>" : "");
+      keep.forEach(c => hero.append(c));
+    };
+    HERO.paint(HERO.i); heroAuto();
   } else {
+    HERO.deck = []; HERO.paint = null; heroAuto();
     hero.className = "dcard hero done"; hero.style.removeProperty("--c");
     hero.innerHTML = hi + '<div class="emo">🎉</div><div class="nm">' + esc(t("allDone")) + '</div><div class="when">' + esc(t("allDoneSub")) + "</div>";
   }
@@ -4592,7 +4616,7 @@ async function syncNow(manual) {
 /* ---------- feedback + anonymous usage count ----------
    Sent to the app owner's Google Form (answers land in his Google Sheet). Nothing from Moodle goes there: no name, token, courses or grades.
    The usage count is one row per device per day with a random device id, the app version, language and device type. Users can turn it off. */
-const APP_VERSION = "1.9.4-beta.17";
+const APP_VERSION = "1.9.4-beta.18";
 /* ---------- the community: social.js, loaded only when it is on (or to show the invitation) ---------- */
 const socOn = () => P.soc_on === true;
 const S = (fn, ...a) => { try { return window.SOC && socOn() && SOC[fn] ? SOC[fn](...a) || "" : ""; } catch (e) { console.error(e); return ""; } };
@@ -8228,6 +8252,53 @@ $("#dash").addEventListener("click", e => {
   const go = e.target.closest("[data-goto]"); if (go) return gotoTask(go.dataset.goto);
   const tk = e.target.closest("[data-tk]"); if (tk) return openTask(tk.dataset.tk);
 });
+/* "up next" as a deck (see renderDash): arrows, a swipe (finger, or two fingers on a trackpad), ← → on the keyboard, and a slow turn by itself –
+   never while the pointer or focus is on it, a window is open, the page is hidden, after the student moved it (a minute), or in calm mode / reduced motion */
+const HERO = { deck: [], i: 0, paint: null, hold: 0, t: 0 };
+function heroGo(step, by) {
+  const n = HERO.deck.length; if (n < 2 || !HERO.paint) return;
+  if (by) HERO.hold = Date.now() + 60e3;
+  const el = $("#hero"), dir = (document.dir === "rtl" ? -1 : 1) * step;
+  HERO.paint((HERO.i + step + n) % n); heroFit();
+  if (motionOk()) for (const c of el.children) if (!c.matches(".hpg,.dtool,.drsz,.dxx,.dmore")) try { c.animate([{ opacity: 0, transform: "translateX(" + 22 * dir + "px)" }, { opacity: 1, transform: "none" }], { duration: by ? 300 : 650, easing: "cubic-bezier(.23,1,.32,1)" }); } catch (e) {}
+}
+function heroAuto() {
+  clearInterval(HERO.t); HERO.t = 0;
+  if (HERO.deck.length < 2 || !motionOk()) return;
+  HERO.t = setInterval(() => {
+    const el = $("#hero"); if (!el || !el.isConnected || document.hidden || Date.now() < HERO.hold || document.body.classList.contains("dashed")) return;
+    // a mouse resting on it, or the keyboard in it (a finger's leftover :hover or focus on a phone doesn't count)
+    if ((matchMedia("(hover: hover)").matches && el.matches(":hover")) || el.querySelector(":focus-visible") || $$(".sheet").some(x => !x.hidden) || !el.getBoundingClientRect().height) return;
+    const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+    heroGo(1, false);
+  }, 8000);
+}
+$("#dash").addEventListener("click", e => {
+  const nv = e.target.closest("#hero [data-hnav]"); if (nv) { e.stopPropagation(); return heroGo(Number(nv.dataset.hnav), true); }
+  const to = e.target.closest("#hero [data-hto]"); if (to) { e.stopPropagation(); const j = HERO.deck.findIndex(x => x.key === to.dataset.hto); if (j >= 0) heroGo(j - HERO.i, true); }
+}, true);
+{ let sx = 0, sy = 0, on = false, ww = 0, wt = 0;
+  const hero = () => $("#hero");
+  document.addEventListener("pointerdown", e => { const h = hero(); on = !!(h && h.contains(e.target) && e.pointerType !== "mouse" && HERO.deck.length > 1 && !document.body.classList.contains("dashed")); sx = e.clientX; sy = e.clientY; }, { passive: true });
+  document.addEventListener("pointerup", e => {
+    if (!on) return; on = false; const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    heroGo((dx < 0) === (document.dir !== "rtl") ? 1 : -1, true);                // the next one comes from the reading side (RTL: from the left)
+    const eat = ev => { ev.stopPropagation(); ev.preventDefault(); };            // the swipe is not also a tap on the card
+    document.addEventListener("click", eat, { capture: true, once: true }); setTimeout(() => document.removeEventListener("click", eat, true), 350);
+  }, { passive: true });
+  document.addEventListener("pointercancel", () => { on = false; }, { passive: true });
+  document.addEventListener("wheel", e => {            // a sideways two-finger swipe on a trackpad
+    const h = hero(); if (!h || !h.contains(e.target) || HERO.deck.length < 2 || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    e.preventDefault(); if (Date.now() < wt) return; ww += e.deltaX;
+    if (Math.abs(ww) > 50) { heroGo((ww > 0) === (document.dir !== "rtl") ? 1 : -1, true); ww = 0; wt = Date.now() + 600; }
+  }, { passive: false });
+  document.addEventListener("keydown", e => {
+    const h = hero(); if (!h || !h.contains(document.activeElement) || HERO.deck.length < 2 || !/^Arrow(Left|Right)$/.test(e.key)) return;
+    e.preventDefault(); heroGo((e.key === "ArrowLeft") === (document.dir === "rtl") ? 1 : -1, true);
+    const b = $("#hero .hpb[data-hnav=\"" + ((e.key === "ArrowLeft") === (document.dir === "rtl") ? 1 : -1) + "\"]"); if (b) b.focus();
+  });
+}
 function goTT() { V.lz = "tt"; LS.set("lz", "tt"); if (wide()) $("#ttCard").scrollIntoView({ block: "start", behavior: smoothB() }); else { setView("tt"); render(); window.scrollTo(0, 0); } }
 function openSemSettings() { renderSheet(); setPage("sem"); $("#sheet").hidden = false; }
 $("#dash").addEventListener("click", e => {

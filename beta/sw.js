@@ -2,7 +2,7 @@
 // הבקשות ל-Moodle לא עוברות כאן ולא נשמרות במטמון.
 // the beta (…/beta/) and the regular app share one site: each keeps and cleans only its own cache
 const CH = /\/beta\/$/.test(self.registration.scope) ? "beta-" : "";
-const CACHE = "moodle-tasks-" + CH + "v119";
+const CACHE = "moodle-tasks-" + CH + "v120";
 const SHELL = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "icon-any-192.png", "icon-any-512.png", "apple-touch-icon.png", "favicon-64.png", "badge-96.png", "logo.svg"];
 self.addEventListener("install", e => {
   // "reload": straight from the site, not from the browser's own 10-minute cache (else a new version could install an old page)
@@ -123,10 +123,13 @@ async function bgCheck(why) {
       if (x.opens) continue;
       const kk = s.k && s.k[key], kd = kk ? kk.due : 0;
       if (kk && kk.x) continue;                                                         // an extension: the calendar shows the course's date
-      const before = was ? was.d : x.ty === "event" ? kd : 0;          // an assignment's own date can differ from its calendar one: compared only with what this check saw
+      /* before: what this check saw last, else the date the app showed (a student, 29.11: Infinitesimal was postponed before this check
+         ever saw it, so no alert). Once told, this check remembers the new date, so a date that differs for good (a personal date in the
+         calendar) tells once, never again; a date the app already shows is not news */
+      const before = was ? was.d : kd;
       if (before && Math.abs(ts - before) > 60 && !(kd && Math.abs(kd - ts) <= 60)) moved.push(x);
     }
-    for (const k of Object.keys(seen)) if (seen[k].d < ns - 86400 || (known.has(k) && seen[k].t < (s.at || 0))) delete seen[k];     // the app knows it now
+    for (const k of Object.keys(seen)) if (seen[k].d < ns - 86400) delete seen[k];
     st.seen = seen; await kv("bg", st);
     if (!fresh.length && !moved.length) return;
     // the server's reminders: this task's old ones out, new ones by the chosen times
