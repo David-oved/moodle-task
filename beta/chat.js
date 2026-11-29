@@ -30,7 +30,7 @@
       stMemAdd: "שומר בזיכרון", stMemDel: "מוחק מהזיכרון", tlGeneric: "פונה ל-Moodle", tlVisual: "מסדר לך את זה בצורה ויזואלית",
       tl_get_my_courses: () => "מושך את רשימת הקורסים שלך מ-Moodle", tl_get_course_assignments: a => a ? "בודק מטלות ומועדי הגשה בקורס " + a : "בודק מטלות ומועדי הגשה",
       tl_get_course_grades: a => a ? "בודק את הציונים שלך בקורס " + a : "בודק את הציונים שלך", tl_get_calendar_events: () => "קורא את היומן שלך ב-Moodle",
-      tl_get_course_content: a => a ? "קורא את התוכן של הקורס " + a : "קורא את תוכן הקורס", tl_get_course_files: (a, d) => (a ? "מחפש קבצים בקורס " + a : "מחפש קבצים") + (d ? " (" + d + ")" : ""),
+      tl_read_file: () => "קורא את המסמך", tl_get_course_content: a => a ? "קורא את התוכן של הקורס " + a : "קורא את תוכן הקורס",tl_get_course_files: (a, d) => (a ? "מחפש קבצים בקורס " + a : "מחפש קבצים") + (d ? " (" + d + ")" : ""),
       tl_get_assignment_submission_status: a => a ? "בודק סטטוס הגשה בקורס " + a : "בודק סטטוס הגשה", tl_get_upcoming_deadlines: () => "בודק מה דחוף בכל הקורסים",
       tl_get_overall_grades: () => "מושך סקירת ציונים כללית", tl_get_quiz_attempts: a => a ? "בודק ניסיונות במבחן מקוון בקורס " + a : "בודק ניסיונות במבחן מקוון",
       tl_get_completion_status: a => a ? "בודק מה כבר השלמת בקורס " + a : "בודק מה כבר השלמת", tl_search_college_info: () => "בודק במידע של המכללה", tl_get_my_exams: a => a ? "בודק מבחנים ובחנים בקורס " + a : "בודק את המבחנים והבחנים שלך", tl_get_course_announcements: a => a ? "בודק הכרזות בקורס " + a : "בודק הכרזות מהמרצים", tl_get_course_updates: a => a ? "בודק מה חדש בקורס " + a : "בודק מה חדש בקורס", tl_get_courses_by_status: () => "בודק אילו קורסים פעילים אצלך", tl_get_course_teachers: a => a ? "בודק מי המרצה בקורס " + a : "בודק מי המרצה", tl_get_my_notifications: () => "בודק את ההתראות שלך", tl_remember_about_student: () => "שומר בזיכרון", tl_forget_about_student: () => "מוחק מהזיכרון",
@@ -38,7 +38,9 @@
       memEmpty: "עדיין לא זכרתי שום דבר עליך. אפשר לספר לי, למשל ״עזבתי את הקורס אלגברה״.", memSaved: "נשמר בזיכרון", memGone: "נמחק מהזיכרון", memUndo: "בטל", memUndone: "בוטל",
       devT: "למפתחים: מפתח AI אישי", devNote: "אופציה למפתחים: הבוט יענה בעזרת מפתח ה-API שלך (Google, OpenAI, Grok או Groq) במקום המודל הציבורי. הקריאות מחויבות בחשבון שלך אצל הספק. המפתח נשמר מוצפן אצלנו ולא מוצג שוב.", devNone: "אין מפתח אישי: הבוט משתמש במודל הציבורי.", devSaved: m => "מפתח שמור: " + m, devPh: "הדבק מפתח API", devSave: "שמור מפתח", devList: "טען מודלים", devTest: "בדוק", devOn: "השתמש במפתח האישי שלי", devDel: "מחק את המפתח", devDelQ: "למחוק את המפתח האישי? הבוט יחזור למודל הציבורי.", devOk: ms => "עובד · " + ms + " שניות", devFail: "נכשל", useTitle: "שימוש במפתח", useCalls: "קריאות", useFails: "נכשלו", useEmpty: "עדיין אין שימוש בשבוע האחרון", useNote: "רק על המפתח האישי שלך, 7 הימים האחרונים. אצל הספק תראה את החיוב המלא.", useBtn: "השימוש במפתח שלי",
       winMin: "הקטן לחלון קטן (אפשר להמשיך להשתמש באפליקציה)", winMax: "הגדל למסך מלא", wipeBtn: "מחק את כל המידע שלי", wipeQ1: "למחוק את כל מה שיש עליך אצלנו? השיחות, הזיכרון והחשבון שלך יימחקו, ואי אפשר לשחזר.", wipeQ2: "בטוח? אחרי המחיקה זה כאילו מעולם לא פתחת את הצ'אט.", wipeOk: "המשך", wipeOk2: "מחק הכול", wiped: "כל המידע שלך נמחק", memDelAll: "מחק את כל הזיכרון", memDelAllQ: "למחוק את כל מה שאני זוכר עליך? אי אפשר לשחזר.", memLeft: "עזבת", memDelOne: "מחק", memCount: n => n === 1 ? "דבר אחד" : n + " דברים",
-      fileHint: "הקש להורדה", dlDone: "הורד", dlProg: (p, a, b) => p + "% · " + a + " מתוך " + b,
+      pv: "תצוגה מקדימה", pvLoad: "פותח את המסמך", pvPages: n => (n === 1 ? "עמוד אחד" : n + " עמודים"), pvPage: "עמוד", pvSlide: "שקף", pvAsk: "שאל את אורי על המסמך", pvAskMsg: n => "מה כתוב ב\"" + n + "\"? סכם לי אותו בקצרה.",
+      pvNo: "אי אפשר להציג את הקובץ הזה כאן. אפשר להוריד אותו.", pvBad: "העמוד לא נטען. הקש לנסות שוב.",
+      fileHint: "הקש להורדה",dlDone: "הורד", dlProg: (p, a, b) => p + "% · " + a + " מתוך " + b,
     },
     en: {
       title: "Uri", sub: "The assistant of the Lev Academic Center", hello: n => "Hello " + n, helloNo: "Hello",
@@ -57,7 +59,7 @@
       stMemAdd: "Saving to memory", stMemDel: "Removing from memory", tlGeneric: "Asking Moodle", tlVisual: "Laying it out visually for you",
       tl_get_my_courses: () => "Fetching your course list from Moodle", tl_get_course_assignments: a => a ? "Checking assignments and deadlines in " + a : "Checking assignments and deadlines",
       tl_get_course_grades: a => a ? "Checking your grades in " + a : "Checking your grades", tl_get_calendar_events: () => "Reading your Moodle calendar",
-      tl_get_course_content: a => a ? "Reading the content of " + a : "Reading the course content", tl_get_course_files: (a, d) => (a ? "Searching files in " + a : "Searching files") + (d ? " (" + d + ")" : ""),
+      tl_read_file: () => "Reading the document", tl_get_course_content: a => a ? "Reading the content of " + a : "Reading the course content",tl_get_course_files: (a, d) => (a ? "Searching files in " + a : "Searching files") + (d ? " (" + d + ")" : ""),
       tl_get_assignment_submission_status: a => a ? "Checking submission status in " + a : "Checking submission status", tl_get_upcoming_deadlines: () => "Checking what is urgent in all courses",
       tl_get_overall_grades: () => "Fetching an overall grades summary", tl_get_quiz_attempts: a => a ? "Checking quiz attempts in " + a : "Checking quiz attempts",
       tl_get_completion_status: a => a ? "Checking what you completed in " + a : "Checking what you completed", tl_search_college_info: () => "Checking the college’s information", tl_get_my_exams: a => a ? "Checking exams and quizzes in " + a : "Checking your exams and quizzes", tl_get_course_announcements: a => a ? "Checking announcements in " + a : "Checking lecturer announcements", tl_get_course_updates: a => a ? "Checking what is new in " + a : "Checking what is new", tl_get_courses_by_status: () => "Checking which courses are active", tl_get_course_teachers: a => a ? "Finding the lecturer of " + a : "Finding the lecturer", tl_get_my_notifications: () => "Checking your notifications", tl_remember_about_student: () => "Saving to memory", tl_forget_about_student: () => "Removing from memory",
@@ -65,7 +67,9 @@
       memEmpty: "I haven’t remembered anything about you yet. You can tell me, for example “I left the Algebra course”.", memSaved: "Saved to memory", memGone: "Removed from memory", memUndo: "Undo", memUndone: "Undone",
       devT: "For developers: personal AI key", devNote: "Developer option: the bot answers with your own API key (Google, OpenAI, Grok or Groq) instead of the public model. Calls are billed to your account with the provider. The key is stored encrypted and never shown again.", devNone: "No personal key: the bot uses the public model.", devSaved: m => "Saved key: " + m, devPh: "Paste an API key", devSave: "Save key", devList: "Load models", devTest: "Test", devOn: "Use my personal key", devDel: "Delete the key", devDelQ: "Delete the personal key? The bot returns to the public model.", devOk: ms => "Works · " + ms + " s", devFail: "Failed", useTitle: "Key usage", useCalls: "calls", useFails: "failed", useEmpty: "No usage in the last week", useNote: "Only your personal key, last 7 days. The full bill is with the provider.", useBtn: "My key usage",
       winMin: "Shrink to a small window (keep using the app)", winMax: "Make full screen", wipeBtn: "Delete all my data", wipeQ1: "Delete everything we hold about you? Your chats, memory and account will be erased and this can’t be undone.", wipeQ2: "Are you sure? Afterwards it is as if you never opened the chat.", wipeOk: "Continue", wipeOk2: "Delete everything", wiped: "All your data was deleted", memDelAll: "Delete all memory", memDelAllQ: "Delete everything I remember about you? This can’t be undone.", memLeft: "Left", memDelOne: "Delete", memCount: n => n === 1 ? "1 item" : n + " items",
-      fileHint: "Tap to download", dlDone: "Downloaded", dlProg: (p, a, b) => p + "% · " + a + " of " + b,
+      pv: "Preview", pvLoad: "Opening the document", pvPages: n => (n === 1 ? "1 page" : n + " pages"), pvPage: "Page", pvSlide: "Slide", pvAsk: "Ask Uri about this document", pvAskMsg: n => "What does \"" + n + "\" say? Please summarize it briefly.",
+      pvNo: "This file cannot be shown here. You can download it.", pvBad: "The page did not load. Tap to try again.",
+      fileHint: "Tap to download",dlDone: "Downloaded", dlProg: (p, a, b) => p + "% · " + a + " of " + b,
     },
     fr: {
       title: "Uri", sub: "L’assistant du Centre académique Lev", hello: n => "Bonjour " + n, helloNo: "Bonjour",
@@ -84,7 +88,7 @@
       stMemAdd: "Enregistrement en mémoire", stMemDel: "Suppression de la mémoire", tlGeneric: "Question à Moodle", tlVisual: "Je le mets en forme pour toi",
       tl_get_my_courses: () => "Récupération de vos cours sur Moodle", tl_get_course_assignments: a => a ? "Vérification des devoirs et échéances de " + a : "Vérification des devoirs et échéances",
       tl_get_course_grades: a => a ? "Vérification de vos notes en " + a : "Vérification de vos notes", tl_get_calendar_events: () => "Lecture de votre calendrier Moodle",
-      tl_get_course_content: a => a ? "Lecture du contenu de " + a : "Lecture du contenu du cours", tl_get_course_files: (a, d) => (a ? "Recherche de fichiers dans " + a : "Recherche de fichiers") + (d ? " (" + d + ")" : ""),
+      tl_read_file: () => "Lecture du document", tl_get_course_content: a => a ? "Lecture du contenu de " + a : "Lecture du contenu du cours",tl_get_course_files: (a, d) => (a ? "Recherche de fichiers dans " + a : "Recherche de fichiers") + (d ? " (" + d + ")" : ""),
       tl_get_assignment_submission_status: a => a ? "Vérification du statut de remise dans " + a : "Vérification du statut de remise", tl_get_upcoming_deadlines: () => "Vérification de ce qui est urgent dans tous les cours",
       tl_get_overall_grades: () => "Récupération d’un résumé général des notes", tl_get_quiz_attempts: a => a ? "Vérification des tentatives de quiz dans " + a : "Vérification des tentatives de quiz",
       tl_get_completion_status: a => a ? "Vérification de ce que vous avez terminé dans " + a : "Vérification de ce que vous avez terminé", tl_search_college_info: () => "Je consulte les informations du collège", tl_get_my_exams: a => a ? "Vérification des examens et quiz de " + a : "Vérification de vos examens et quiz", tl_get_course_announcements: a => a ? "Vérification des annonces de " + a : "Vérification des annonces", tl_get_course_updates: a => a ? "Vérification des nouveautés de " + a : "Vérification des nouveautés", tl_get_courses_by_status: () => "Vérification des cours actifs", tl_get_course_teachers: a => a ? "Recherche de l’enseignant de " + a : "Recherche de l’enseignant", tl_get_my_notifications: () => "Vérification de vos notifications", tl_remember_about_student: () => "Enregistrement en mémoire", tl_forget_about_student: () => "Suppression de la mémoire",
@@ -92,7 +96,9 @@
       memEmpty: "Je ne me souviens encore de rien à votre sujet. Vous pouvez me dire, par exemple « j’ai quitté le cours d’algèbre ».", memSaved: "Enregistré en mémoire", memGone: "Supprimé de la mémoire", memUndo: "Annuler", memUndone: "Annulé",
       devT: "Pour les développeurs : clé IA perso", devNote: "Option développeur : le bot répond avec ta propre clé API (Google, OpenAI, Grok ou Groq) au lieu du modèle public. Les appels sont facturés chez le fournisseur. La clé est chiffrée et jamais ré-affichée.", devNone: "Pas de clé perso : le bot utilise le modèle public.", devSaved: m => "Clé enregistrée : " + m, devPh: "Colle une clé API", devSave: "Enregistrer", devList: "Charger les modèles", devTest: "Tester", devOn: "Utiliser ma clé perso", devDel: "Supprimer la clé", devDelQ: "Supprimer la clé perso ? Le bot revient au modèle public.", devOk: ms => "OK · " + ms + " s", devFail: "Échec", useTitle: "Usage clé", useCalls: "appels", useFails: "échecs", useEmpty: "Aucun usage cette semaine", useNote: "Uniquement ta clé perso, 7 derniers jours.", useBtn: "Usage de ma clé",
       winMin: "Réduire en petite fenêtre (continuer à utiliser l’appli)", winMax: "Plein écran", wipeBtn: "Supprimer toutes mes données", wipeQ1: "Supprimer tout ce que nous avons sur toi ? Tes conversations, ta mémoire et ton compte seront effacés, de façon irréversible.", wipeQ2: "Sûr ? Ensuite, c’est comme si tu n’avais jamais ouvert le chat.", wipeOk: "Continuer", wipeOk2: "Tout supprimer", wiped: "Toutes tes données ont été supprimées", memDelAll: "Supprimer toute la mémoire", memDelAllQ: "Supprimer tout ce dont je me souviens ? Cette action est irréversible.", memLeft: "Quitté", memDelOne: "Supprimer", memCount: n => n === 1 ? "1 élément" : n + " éléments",
-      fileHint: "Touchez pour télécharger", dlDone: "Téléchargé", dlProg: (p, a, b) => p + " % · " + a + " sur " + b,
+      pv: "Aperçu", pvLoad: "Ouverture du document", pvPages: n => (n === 1 ? "1 page" : n + " pages"), pvPage: "Page", pvSlide: "Diapo", pvAsk: "Demander à Uri à propos du document", pvAskMsg: n => "Que dit « " + n + " » ? Résume-le brièvement.",
+      pvNo: "Ce fichier ne peut pas être affiché ici. Vous pouvez le télécharger.", pvBad: "La page ne s'est pas chargée. Touchez pour réessayer.",
+      fileHint: "Touchez pour télécharger",dlDone: "Téléchargé", dlProg: (p, a, b) => p + " % · " + a + " sur " + b,
     },
   };
   const lang = () => (typeof LANG === "string" && TX[LANG] ? LANG : "he");
@@ -1032,6 +1038,32 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
 .aiP.aiCompact:not(.aiWide) .aiIn textarea{min-height:38px;padding:8px 10px}
 .aiP:not(.aiWide) .aiSd{width:40px;height:40px;background:linear-gradient(145deg,var(--accent),color-mix(in srgb,var(--accent) 72%,#7b5cff));box-shadow:0 4px 12px -4px color-mix(in srgb,var(--accent) 60%,transparent)}
 .aiP:not(.aiWide) .aiNt{font-size:11px;opacity:.85;padding-top:5px}
+/* ---- a document: the eye button beside the download card, and the preview window */
+.aiFw{display:flex;align-items:stretch;gap:8px;width:100%;max-width:370px;margin:9px 0 2px}
+.aiFw .aiFile{flex:1;min-width:0;width:auto;max-width:none;margin:0}
+.aiFv{flex:none;align-self:center;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--text) 4%,var(--card));color:var(--muted);display:grid;place-items:center;cursor:pointer;transition:border-color .2s,color .2s,transform .12s}
+.aiFv:hover,.aiFv:focus-visible{border-color:var(--accent);color:var(--accent-t,var(--accent));outline:none}.aiFv:active{transform:scale(.94)}
+.aiFv svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.aiVw{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;background:var(--bg);color:var(--text);animation:aiVin .22s ease-out}
+@keyframes aiVin{from{opacity:0;transform:translateY(16px)}}
+.aiVh{flex:none;display:flex;align-items:center;gap:4px;padding:max(8px,env(safe-area-inset-top)) 8px 8px;background:var(--card);border-bottom:1px solid var(--line)}
+.aiVh .aiHb{color:var(--muted)}.aiVh .aiHb:hover{background:color-mix(in srgb,var(--text) 8%,transparent);color:var(--text)}.aiVh .aiHb:focus-visible{outline-color:var(--accent)}
+.aiVt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start}.aiVt b{display:block;max-width:100%;font-size:15px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.aiVt small{display:block;color:var(--muted);font-size:12px}
+.aiVb{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:12px;display:flex;flex-direction:column;align-items:center;gap:12px;background:color-mix(in srgb,var(--text) 6%,var(--bg))}
+.aiVb.zoomed{align-items:flex-start}
+.aiVp{position:relative;flex:none;width:100%;max-width:900px;min-height:120px;background:#fff;border-radius:6px;box-shadow:0 2px 14px #0003;overflow:hidden;cursor:zoom-in}
+.aiVp img{display:block;width:100%;height:auto}
+.aiVp i{position:absolute;inset-inline-end:8px;bottom:8px;font-style:normal;font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;background:#000a;color:#fff}
+.aiVp.zoom{width:230%;max-width:none;cursor:zoom-out}
+.aiVp.load{background:linear-gradient(100deg,#e9ecf2 30%,#f6f7fa 50%,#e9ecf2 70%) 0 0/200% 100%;animation:aiVsh 1.2s linear infinite}
+@keyframes aiVsh{to{background-position:-200% 0}}
+.aiVp.bad{background:color-mix(in srgb,var(--err) 8%,var(--card))}.aiVp.bad::before{content:"!";position:absolute;inset:0;display:grid;place-items:center;font-size:30px;font-weight:800;color:var(--err)}
+.aiVx{width:100%;max-width:760px;box-sizing:border-box;padding:12px 15px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:14.5px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.aiVx small{display:block;margin-bottom:4px;color:var(--accent-t,var(--accent));font-weight:800;font-size:12px}.aiVx h4{margin:.5em 0 .2em;font-size:16px;font-weight:800;white-space:normal}
+.aiVmsg{margin:auto;display:flex;flex-direction:column;align-items:center;gap:14px;padding:26px;text-align:center;color:var(--muted)}
+.aiVf{flex:none;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line)}
+.aiVask{width:100%;padding:12px 16px;border:0;border-radius:99px;background:linear-gradient(145deg,var(--accent),color-mix(in srgb,var(--accent) 72%,#7b5cff));color:var(--on-accent,#fff);font:inherit;font-size:15px;font-weight:750;cursor:pointer;box-shadow:0 6px 16px -8px color-mix(in srgb,var(--accent) 70%,transparent)}
+.aiVask:active{transform:scale(.98)}
 /* menu, dialog */
 .aiMnBg,.aiDlg{animation:aiFadeIn .17s ease-out}
 .aiMn{animation:aiPop2 .2s cubic-bezier(.34,1.3,.64,1);transform-origin:var(--mo,50% 0)}
@@ -1328,10 +1360,14 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
   const I_BRAIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 4A3 3 0 0 0 6.5 7a3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3 2.5 2.5 0 0 0 2.5-2.5v-11A2.5 2.5 0 0 0 9.5 4z"/><path d="M14.5 4A3 3 0 0 1 17.5 7a3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-3 3 2.5 2.5 0 0 1-2.5-2.5"/></svg>';
   const fileCard = (ref, name, size) => {
     const [lab, t] = ftype(name), idle = lab + (size ? " · " + fmtSize(size) : "") + " · " + tx("fileHint");
-    return '<button type="button" class="aiFile" data-t="' + t + '" data-ref="' + esc2(ref) + '" data-name="' + esc2(name) + '" data-size="' + (size || "") + '" data-idle="' + esc2(idle) + '" aria-label="' + esc2(tx("dl") + " " + name) + '">' +
+    const card = '<button type="button" class="aiFile" data-t="' + t + '" data-ref="' + esc2(ref) + '" data-name="' + esc2(name) + '" data-size="' + (size || "") + '" data-idle="' + esc2(idle) + '" aria-label="' + esc2(tx("dl") + " " + name) + '">' +
       '<span class="aiFi"><b>' + esc2(lab) + '</b></span><span class="aiFx"><span class="aiFn" dir="auto">' + esc2(name) + '</span><span class="aiFm">' + esc2(idle) + '</span><span class="aiFp"><i></i></span></span>' +
       '<span class="aiFd">' + I_DL + "</span></button>";
+    // a document that can be opened in the chat's own window gets an eye button next to the download card
+    return PV_EXT.test(name) ? '<span class="aiFw">' + card + '<button type="button" class="aiFv" aria-label="' + esc2(tx("pv") + " " + name) + '" title="' + esc2(tx("pv")) + '">' + I_EYE + "</button></span>" : card;
   };
+  const I_EYE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  const PV_EXT = /\.(pdf|docx|pptx|xlsx|txt|md|csv|tsv|json|xml|py|java|c|cpp|h|js|ts|cs|sql|html|css|tex|log|png|jpe?g|gif|webp)$/i;
   // the bot is asked not to use emojis; if one slips through it is removed here (the chat has its own drawn icons)
   const EMOJI_RE = /[ \t]*[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\uFE0F\u200D\u20E3]+[ \t]*/gu;     // (with the spaces around it, so no double space is left)
   // [[poll:multi|question|a|b|c]] / [[poll:single|...]] become a tappable poll, [[quick|a|b]] becomes quick-reply buttons. The answer goes back as a normal message.
@@ -2381,7 +2417,7 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
   };
   // EVERYTHING in a card can be pressed: a row of hours, a step, a price, a contact, a table row... A touch screen: a tap, or a long press; a computer: a click or a right click.
   const GI_SEL = ".aiAgR,.aiAgSc,.aiHoRow,.aiHoWk .c,.aiFaR,.aiHlI,.aiPzI,.aiSt2 li,.aiLi li,.aiCkI,.aiTmI,.aiRtI,.aiCmpCard,.aiTbl tbody tr,.aiLkI,.aiTg span,.aiAcc details,.aiTbP,.aiSm,.aiQt,.aiCo2,.aiBn,.aiHero,.aiCt,.aiLoc,.aiHeroS>div,.aiXc";
-  const GI_TAP_SKIP = "a,button,input,label,summary,details,select,textarea,[data-act],[data-qk],[data-po],[data-tab],[data-hf],.aiFile,.aiPoll,.aiQuick";
+  const GI_TAP_SKIP = "a,button,input,label,summary,details,select,textarea,[data-act],[data-qk],[data-po],[data-tab],[data-hf],.aiFile,.aiFv,.aiPoll,.aiQuick";
   const genericItem = t => { const el = t && t.closest ? t.closest(GI_SEL) : null; return el && el.closest(".aiUi") ? el : null; };
   function itemDescr(el) {
     if (el.dataset && el.dataset.it) { try { return JSON.parse(el.dataset.it); } catch (e) { return null; } }
@@ -2463,6 +2499,92 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
     } catch (e) {
       fileState(btn, "err", fileErrText(e));
       setTimeout(() => { if (btn.classList.contains("err")) fileState(btn, "idle", idle); }, 6000);
+    }
+  }
+
+  /* ------------------------------------------------------------ the document preview window
+     The server downloads the file once (with the student's own rights), keeps it for a few minutes in memory and draws a PDF page by page as pictures (so it is the
+     same on every phone, and no document is ever opened by an engine in the app). Word / PowerPoint / Excel / text come as text. Pages load as they scroll into view. */
+  let vw = null, vwUrls = [], vwIO = null;
+  function closePreview(restore) {
+    if (!vw) return;
+    try { vwIO && vwIO.disconnect(); } catch (e) {}
+    vwUrls.forEach(u => { try { URL.revokeObjectURL(u); } catch (e) {} }); vwUrls = []; vwIO = null;
+    const from = vw._from; vw.remove(); vw = null;
+    if (restore && from && from.isConnected) { try { from.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  async function openPreview(pv) {
+    const fb = pv.parentElement && pv.parentElement.querySelector(".aiFile"); if (!fb) return;
+    const ref = fb.dataset.ref, name = fb.dataset.name || "file", lab = ftype(name)[0];
+    closePreview(false);
+    const mine = vw = document.createElement("div"); vw._from = pv;
+    vw.className = "aiVw"; vw.setAttribute("role", "dialog"); vw.setAttribute("aria-modal", "true"); vw.setAttribute("aria-label", name);
+    vw.innerHTML = '<div class="aiVh"><button type="button" class="aiHb" data-v="x"></button><div class="aiVt"><b dir="auto"></b><small></small></div><button type="button" class="aiHb" data-v="dl"></button></div>' +
+      '<div class="aiVb"><div class="aiVmsg"><span class="aiDots"><i></i><i></i><i></i></span><span class="aiVl"></span></div></div><div class="aiVf" hidden><button type="button" class="aiVask"></button></div>';
+    const q = s => vw.querySelector(s), xb = q('[data-v="x"]'), db = q('[data-v="dl"]'), body = q(".aiVb"), foot = q(".aiVf"), sub = q(".aiVt small");
+    xb.innerHTML = I_X; xb.setAttribute("aria-label", tx("close")); xb.title = tx("close");
+    db.innerHTML = I_DL; db.setAttribute("aria-label", tx("dl") + " " + name); db.title = tx("dl");
+    q(".aiVt b").textContent = name; sub.textContent = lab; q(".aiVl").textContent = tx("pvLoad") + "…";
+    xb.onclick = () => closePreview(true);
+    db.onclick = () => downloadFile(fb);
+    vw.addEventListener("keydown", e => { if (e.key === "Escape") { e.stopPropagation(); closePreview(true); } });
+    panel.appendChild(vw); try { xb.focus({ preventScroll: true }); } catch (e) {}
+    const msg = (text, withDl) => {
+      body.innerHTML = '<div class="aiVmsg"><span></span>' + (withDl ? '<button type="button" class="aiPgo"></button>' : "") + "</div>";
+      body.querySelector("span").textContent = text;
+      const b = body.querySelector(".aiPgo"); if (b) { b.textContent = tx("dl"); b.onclick = () => downloadFile(fb); }
+    };
+    try {
+      if (!M.token) throw new AiErr("moodle");
+      const res = await call("/api/moodle/doc/open", { method: "POST", timeout: 90000, body: { ref, moodle_token: M.token } });
+      if (!res.ok) throw new AiErr(res.status === 403 ? "moodle" : res.status === 429 ? "rate" : res.status === 404 ? "nofile" : res.status === 413 ? "big" : (res.status === 415 || res.status === 422) ? "nopv" : res.status >= 500 ? "net" : "gen");
+      const info = await res.json();
+      if (vw !== mine) return;
+      body.innerHTML = "";
+      const mkPage = (i, ratio) => { const p = document.createElement("div"); p.className = "aiVp load"; if (ratio) p.style.aspectRatio = "1 / " + ratio; p.dataset.p = i; const n = document.createElement("i"); n.textContent = i; p.appendChild(n); body.appendChild(p); return p; };
+      if (info.mode === "pages" || info.mode === "image") {
+        const n = info.mode === "image" ? 1 : Math.max(1, +info.pages || 1);
+        sub.textContent = lab + (n > 1 ? " · " + tx("pvPages", n) : "");
+        const W = Math.min(1100, Math.max(700, Math.round((body.clientWidth || 380) * (window.devicePixelRatio || 1))));
+        const pages = []; for (let i = 1; i <= n; i++) pages.push(mkPage(i, info.mode === "pages" ? info.ratio : 0));
+        let active = 0, reopened = false; const queue = [];
+        const load = async p => {
+          try {
+            const r = await call("/api/moodle/doc/page", { method: "POST", timeout: 60000, body: { doc: info.doc, page: +p.dataset.p, width: W } });
+            if (r.status === 410 && !reopened && vw === mine) { reopened = true; openPreview(pv); return; }           // it left the server's memory: open it again once
+            if (!r.ok) throw new Error("page");
+            const b = await r.blob(); if (vw !== mine) return;
+            const u = URL.createObjectURL(b); vwUrls.push(u);
+            const im = new Image(); im.decoding = "async"; im.alt = name + " " + p.dataset.p; im.onload = () => { p.classList.remove("load"); }; im.src = u; p.insertBefore(im, p.firstChild);
+          } catch (e) { if (vw !== mine) return; p.classList.remove("load"); p.classList.add("bad"); p.title = tx("pvBad"); }
+        };
+        const pump = () => { while (active < 2 && queue.length) { const p = queue.shift(); active++; load(p).finally(() => { active--; pump(); }); } };
+        vwIO = new IntersectionObserver(es => { es.forEach(en => { if (en.isIntersecting) { vwIO.unobserve(en.target); queue.push(en.target); } }); pump(); }, { root: body, rootMargin: "700px 0px" });
+        pages.forEach(p => vwIO.observe(p));
+        body.addEventListener("click", e => {                                                       // a tap zooms a page in or out; a failed page is tried again
+          const p = e.target.closest(".aiVp"); if (!p) return;
+          if (p.classList.contains("bad")) { p.classList.remove("bad"); p.classList.add("load"); queue.push(p); pump(); return; }
+          p.classList.toggle("zoom"); body.classList.toggle("zoomed", !!body.querySelector(".aiVp.zoom"));
+        });
+      } else {
+        const word = info.kind === "pptx" ? tx("pvSlide") : info.kind === "pdf" ? tx("pvPage") : "";
+        const list = Array.isArray(info.text) ? info.text : [];
+        list.forEach((t, i) => {
+          const s = document.createElement("section"); s.className = "aiVx"; s.setAttribute("dir", "auto");
+          if (word) { const h = document.createElement("small"); h.textContent = word + " " + (i + 1); s.appendChild(h); }
+          String(t).split("\n").forEach(line => {
+            if (line.startsWith("## ")) { const h = document.createElement("h4"); h.textContent = line.slice(3); s.appendChild(h); }
+            else s.appendChild(document.createTextNode(line + "\n"));
+          });
+          body.appendChild(s);
+        });
+        if (!list.length) throw new AiErr("nopv");
+      }
+      foot.hidden = false; const ask = q(".aiVask"); ask.textContent = tx("pvAsk");
+      ask.onclick = () => { closePreview(false); send(tx("pvAskMsg", name), { f: ref, n: name }); };
+    } catch (e) {
+      if (vw !== mine) return;
+      msg(e && e.kind === "nopv" ? tx("pvNo") : fileErrText(e), true);
     }
   }
 
@@ -2852,6 +2974,7 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
       }
       const u = e.target.closest("[data-undo]"); if (u) { undoMem(u.dataset.undo); return; }
       const mc = e.target.closest(".aiMemChip"); if (mc && !mc.classList.contains("undone")) { openMemory(); return; }
+      const pvb = e.target.closest(".aiFv"); if (pvb) { openPreview(pvb); return; }
       const f = e.target.closest(".aiFile"); if (f) { downloadFile(f); return; }
       const q = e.target.closest("[data-q]"); if (q) send(q.dataset.q);
       const ac = e.target.closest("[data-act]"); if (ac) { uiAction(ac); return; }
@@ -2889,7 +3012,7 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
     // long press on a message (touch) or right click / the Menu key (computer) opens the message menu; moving the finger (scrolling) cancels it
     ms.addEventListener("pointerdown", e => {
       closeMenu();
-      if (e.pointerType === "mouse" || e.button !== 0 || e.target.closest(".aiFile,a,.aiErr button")) return;
+      if (e.pointerType === "mouse" || e.button !== 0 || e.target.closest(".aiFile,.aiFv,a,.aiErr button")) return;
       const itEl = e.target.closest("[data-it]") || genericItem(e.target), b = e.target.closest(".aiB"); if (!b) return;
       holdXY = [e.clientX, e.clientY];
       holdT = setTimeout(() => { holdT = 0; try { navigator.vibrate && navigator.vibrate(12); } catch (er) {} if (itEl && !busy) openItemMenu(itEl, holdXY[0], holdXY[1]); else openMenu(b, holdXY[0], holdXY[1]); }, 450);
