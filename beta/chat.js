@@ -17,7 +17,7 @@
       title: "אורי", sub: "העוזר של המרכז האקדמי לב", hello: n => "שלום " + n, helloNo: "שלום",
       intro: "אני אורי. אפשר לשאול אותי על המרכז האקדמי לב, ועל המטלות, הציונים, המועדים והקורסים שלך.",
       s1: "מה המטלות הפתוחות שלי?", s2: "מה המועדים הקרובים שלי?", s3: "איך הציונים שלי בקורסים?",
-      ph: "כתוב שאלה…", send: "שלח", stop: "עצור", close: "סגור", hist: "שיחות קודמות", newc: "שיחה חדשה", back: "חזרה לשיחה",
+      ph: "כתוב שאלה…", send: "שלח", stop: "עצור", close: "סגור", more: "עוד", hist: "שיחות קודמות", newc: "שיחה חדשה", back: "חזרה לשיחה",
       note: "AI עלול לטעות. כדאי לוודא פרטים חשובים ב-Moodle.", histEmpty: "עדיין אין שיחות קודמות", histNone: "שיחה ללא כותרת",
       connecting: "מתחבר…", wake: "השרת מתעורר, זה יכול לקחת עד דקה…", retry: "נסה שוב", cut: "(התשובה נקטעה)",
       errNet: "אין חיבור לשרת כרגע. נסה שוב בעוד רגע.", errMoodle: "החיבור ל-Moodle פג. התחבר מחדש בהגדרות ונסה שוב.",
@@ -44,7 +44,7 @@
       title: "Uri", sub: "The assistant of the Lev Academic Center", hello: n => "Hello " + n, helloNo: "Hello",
       intro: "I’m Uri. Ask me about the Lev Academic Center, and about your assignments, grades, deadlines and courses.",
       s1: "What are my open assignments?", s2: "What are my upcoming deadlines?", s3: "How are my grades in my courses?",
-      ph: "Type a question…", send: "Send", stop: "Stop", close: "Close", hist: "Earlier chats", newc: "New chat", back: "Back to the chat",
+      ph: "Type a question…", send: "Send", stop: "Stop", close: "Close", more: "More", hist: "Earlier chats", newc: "New chat", back: "Back to the chat",
       note: "AI can make mistakes. Check important details in Moodle.", histEmpty: "No earlier chats yet", histNone: "Untitled chat",
       connecting: "Connecting…", wake: "The server is waking up, this can take up to a minute…", retry: "Try again", cut: "(the answer was cut off)",
       errNet: "Can’t reach the server right now. Try again in a moment.", errMoodle: "The Moodle connection expired. Reconnect in Settings and try again.",
@@ -71,7 +71,7 @@
       title: "Uri", sub: "L’assistant du Centre académique Lev", hello: n => "Bonjour " + n, helloNo: "Bonjour",
       intro: "Je suis Uri. Posez-moi des questions sur le Centre académique Lev, et sur vos devoirs, notes, échéances et cours.",
       s1: "Quels sont mes devoirs en cours ?", s2: "Quelles sont mes prochaines échéances ?", s3: "Comment sont mes notes dans mes cours ?",
-      ph: "Écrivez une question…", send: "Envoyer", stop: "Arrêter", close: "Fermer", hist: "Conversations précédentes", newc: "Nouvelle conversation", back: "Retour à la conversation",
+      ph: "Écrivez une question…", send: "Envoyer", stop: "Arrêter", close: "Fermer", more: "Plus", hist: "Conversations précédentes", newc: "Nouvelle conversation", back: "Retour à la conversation",
       note: "L’IA peut se tromper. Vérifiez les détails importants dans Moodle.", histEmpty: "Aucune conversation précédente", histNone: "Conversation sans titre",
       connecting: "Connexion…", wake: "Le serveur se réveille, cela peut prendre jusqu’à une minute…", retry: "Réessayer", cut: "(la réponse a été coupée)",
       errNet: "Impossible de joindre le serveur pour le moment. Réessayez dans un instant.", errMoodle: "La connexion à Moodle a expiré. Reconnectez-vous dans les réglages et réessayez.",
@@ -1003,6 +1003,35 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
 .aiSd.aiSwap svg{animation:aiIconPop .32s cubic-bezier(.34,1.56,.64,1)}
 @keyframes aiIconPop{from{opacity:0;transform:scale(.3) rotate(-90deg)}to{opacity:1;transform:none}}
 .aiIn textarea{transition:border-color .15s,box-shadow .15s}
+/* ---- the quiet bars of the phone and the small window (the wide layout has its own, above): a light header that carries the theme colour as a tint, one composer capsule */
+.aiHd{position:relative}
+.aiHmore{display:none}
+.aiP:not(.aiWide) .aiHmore{display:grid}
+.aiP:not(.aiWide) .aiHb[data-a="mem"],.aiP:not(.aiWide) .aiHb[data-a="demo"]{display:none}
+.aiP:not(.aiWide) .aiHd{color:var(--text);gap:2px;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 13%,var(--card)),var(--card) 92%);border-bottom:1px solid color-mix(in srgb,var(--accent) 16%,var(--line))}
+.aiP:not(.aiWide) .aiHb{width:40px;height:40px;color:var(--muted)}
+.aiP:not(.aiWide) .aiHb:hover{background:color-mix(in srgb,var(--text) 8%,transparent);color:var(--text)}.aiP:not(.aiWide) .aiHb:focus-visible{outline-color:var(--accent)}
+.aiP:not(.aiWide) .aiHb.on{background:var(--accent-soft);color:var(--accent-t,var(--accent))}
+.aiP.aiCompact:not(.aiWide) .aiHb{width:36px;height:36px}
+.aiP:not(.aiWide) .aiTt{gap:10px}
+.aiP:not(.aiWide) .aiTt .aiAv{width:40px;height:40px;background:linear-gradient(145deg,var(--accent),color-mix(in srgb,var(--accent) 45%,#7b5cff));box-shadow:0 4px 12px -3px color-mix(in srgb,var(--accent) 55%,transparent)}
+.aiP:not(.aiWide) .aiTt .aiAv svg{width:28px;height:28px}
+.aiP:not(.aiWide) .aiTt b{font-size:16.5px;font-weight:800;color:var(--text);letter-spacing:-.01em}
+.aiP:not(.aiWide) .aiTt small{opacity:1;color:var(--muted);font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.aiHm{position:absolute;z-index:8;inset-block-start:calc(100% + 4px);inset-inline-end:10px;min-width:220px;max-width:calc(100% - 20px);padding:6px;border-radius:16px;background:var(--card);color:var(--text);border:1px solid var(--line);box-shadow:0 14px 40px #0006;display:flex;flex-direction:column}
+.aiHm[hidden]{display:none}
+.aiHmi{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border:0;border-radius:10px;background:none;color:var(--text);font:inherit;font-size:15px;text-align:start;cursor:pointer}
+.aiHmi:hover,.aiHmi:focus-visible{background:var(--accent-soft);outline:none}.aiHmi.on{color:var(--accent-t,var(--accent))}
+.aiHmi svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;color:var(--accent-t,var(--accent))}
+.aiP:not(.aiWide) .aiFt{border-top:0;background:var(--bg);padding-top:6px}
+.aiP:not(.aiWide) .aiIn{align-items:flex-end;gap:4px;padding:4px 4px 4px 6px;border-radius:26px;border:1px solid var(--line);background:var(--card);box-shadow:0 6px 22px -14px #0007;transition:border-color .15s,box-shadow .15s}
+.aiP:not(.aiWide) .aiIn:focus-within{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));box-shadow:0 8px 26px -14px color-mix(in srgb,var(--accent) 55%,transparent)}
+.aiP:not(.aiWide) .aiIn textarea{border:0;background:transparent;box-shadow:none;min-height:40px;padding:9px 10px;font-size:16px}
+.aiP:not(.aiWide) .aiIn textarea:focus{outline:0}
+.aiP:not(.aiWide) .aiIn.aiDmFocus{border-color:transparent;box-shadow:0 0 0 2px var(--accent),0 0 0 6px color-mix(in srgb,var(--accent) 22%,transparent)}.aiP:not(.aiWide) .aiIn.aiDmFocus textarea{outline:0;box-shadow:none}
+.aiP.aiCompact:not(.aiWide) .aiIn textarea{min-height:38px;padding:8px 10px}
+.aiP:not(.aiWide) .aiSd{width:40px;height:40px;background:linear-gradient(145deg,var(--accent),color-mix(in srgb,var(--accent) 72%,#7b5cff));box-shadow:0 4px 12px -4px color-mix(in srgb,var(--accent) 60%,transparent)}
+.aiP:not(.aiWide) .aiNt{font-size:11px;opacity:.85;padding-top:5px}
 /* menu, dialog */
 .aiMnBg,.aiDlg{animation:aiFadeIn .17s ease-out}
 .aiMn{animation:aiPop2 .2s cubic-bezier(.34,1.3,.64,1);transform-origin:var(--mo,50% 0)}
@@ -1264,7 +1293,8 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
   }
   const I_X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   const I_HIST = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>';
-  const I_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></svg>';
+  const I_MORE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.5" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="18.5" r="1.7" fill="currentColor" stroke="none"/></svg>';
+  const I_PLAY ='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></svg>';
   const I_USE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>';
   const I_NEW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
   const I_BACK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
@@ -2754,7 +2784,7 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
     panel.innerHTML =
       '<div class="aiHd"><button type="button" class="aiHb" data-a="close"></button>' +
       '<div class="aiTt"><div class="aiAv">' + FACE + '<span class="aiTag">AI</span></div><div class="aiTl"><b></b><small></small></div></div>' +
-      '<button type="button" class="aiHb" data-a="hist"></button><button type="button" class="aiHb" data-a="mem"></button><button type="button" class="aiHb" data-a="new"></button><button type="button" class="aiHb" data-a="demo"></button><button type="button" class="aiHb" data-a="win" hidden></button><button type="button" class="aiHb" data-a="use" hidden></button></div>' +
+      '<button type="button" class="aiHb" data-a="hist"></button><button type="button" class="aiHb" data-a="mem"></button><button type="button" class="aiHb" data-a="new"></button><button type="button" class="aiHb" data-a="demo"></button><button type="button" class="aiHb" data-a="win" hidden></button><button type="button" class="aiHb" data-a="use" hidden></button><button type="button" class="aiHb aiHmore" data-a="more" aria-haspopup="true" aria-expanded="false"></button><div class="aiHm" hidden role="menu"></div></div>' +
       '<div class="aiMs" role="log" aria-live="polite"></div>' +
       '<div class="aiFt"><div class="aiSt" hidden></div><div class="aiIn"><textarea rows="1" maxlength="2000" enterkeyhint="send"></textarea>' +
       '<button type="button" class="aiSd"></button></div><div class="aiNt"></div></div>' +
@@ -2768,6 +2798,24 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
     splash = panel.querySelector(".aiSplash"); statusEl = panel.querySelector(".aiSt"); titleEl = panel.querySelector(".aiTt .aiTl"); histBtn = panel.querySelector('[data-a="hist"]'); memBtn = panel.querySelector('[data-a="mem"]');
 
     panel.querySelector('[data-a="close"]').onclick = () => close();
+    {                                                                  // the quiet header: memory and the demo live in a small menu (the phone and the small window); the wide layout keeps every button
+      const more = panel.querySelector('[data-a="more"]'), menu = panel.querySelector(".aiHm");
+      const shut = () => { menu.hidden = true; more.setAttribute("aria-expanded", "false"); };
+      more.onclick = e => {
+        e.stopPropagation(); if (!menu.hidden) { shut(); return; }
+        menu.innerHTML = "";
+        ["mem", "demo"].forEach(a => {
+          const src = panel.querySelector('[data-a="' + a + '"]'); if (!src) return;
+          const r = document.createElement("button"); r.type = "button"; r.setAttribute("role", "menuitem"); r.className = "aiHmi" + (src.classList.contains("on") ? " on" : "");
+          r.innerHTML = src.innerHTML; const sp = document.createElement("span"); sp.textContent = src.getAttribute("aria-label") || src.title || ""; r.appendChild(sp);
+          r.onclick = () => { shut(); src.click(); };
+          menu.appendChild(r);
+        });
+        menu.hidden = false; more.setAttribute("aria-expanded", "true");
+      };
+      panel.addEventListener("pointerdown", e => { if (!menu.hidden && !e.target.closest(".aiHm, .aiHmore")) shut(); });
+      panel.addEventListener("keydown", e => { if (e.key === "Escape" && !menu.hidden) { shut(); e.stopPropagation(); } }, true);
+    }
     histBtn.onclick = () => (histMode || memMode ? renderMsgs() : openHistory());
     memBtn.onclick = () => (memMode ? renderMsgs() : openMemory());
     panel.querySelector('[data-a="new"]').onclick = () => { startNew(); if (matchMedia("(hover:hover)").matches) input.focus(); };
@@ -2889,6 +2937,7 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
     const nb = panel.querySelector('[data-a="new"]'); nb.innerHTML = I_NEW; nb.setAttribute("aria-label", tx("newc")); nb.title = tx("newc");
     { const ub = panel.querySelector('[data-a="use"]'); ub.innerHTML = I_USE; ub.setAttribute("aria-label", tx("useBtn")); ub.title = tx("useBtn"); }
     const db = panel.querySelector('[data-a="demo"]'); db.innerHTML = I_PLAY; { const lbl = demoData().replay; db.setAttribute("aria-label", lbl); db.title = lbl; }
+    { const mb = panel.querySelector('[data-a="more"]'); mb.innerHTML = I_MORE; mb.setAttribute("aria-label", tx("more")); mb.title = tx("more"); }
     input.placeholder = tx("ph"); input.setAttribute("aria-label", tx("ph"));
     { const D = DK[lang()] || DK.he, nt = panel.querySelector(".aiNt"); nt.textContent = tx("note"); const k = document.createElement("span"); k.className = "aiKeys"; k.textContent = " · " + D.keys; nt.appendChild(k); }
     try { railTexts(); } catch (e) {}
