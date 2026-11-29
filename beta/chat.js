@@ -39,7 +39,7 @@
       devT: "למפתחים: מפתח AI אישי", devNote: "אופציה למפתחים: הבוט יענה בעזרת מפתח ה-API שלך (Google, OpenAI, Grok או Groq) במקום המודל הציבורי. הקריאות מחויבות בחשבון שלך אצל הספק. המפתח נשמר מוצפן אצלנו ולא מוצג שוב.", devNone: "אין מפתח אישי: הבוט משתמש במודל הציבורי.", devSaved: m => "מפתח שמור: " + m, devPh: "הדבק מפתח API", devSave: "שמור מפתח", devList: "טען מודלים", devTest: "בדוק", devOn: "השתמש במפתח האישי שלי", devDel: "מחק את המפתח", devDelQ: "למחוק את המפתח האישי? הבוט יחזור למודל הציבורי.", devOk: ms => "עובד · " + ms + " שניות", devFail: "נכשל", useTitle: "שימוש במפתח", useCalls: "קריאות", useFails: "נכשלו", useEmpty: "עדיין אין שימוש בשבוע האחרון", useNote: "רק על המפתח האישי שלך, 7 הימים האחרונים. אצל הספק תראה את החיוב המלא.", useBtn: "השימוש במפתח שלי",
       winMin: "הקטן לחלון קטן (אפשר להמשיך להשתמש באפליקציה)", winMax: "הגדל למסך מלא", wipeBtn: "מחק את כל המידע שלי", wipeQ1: "למחוק את כל מה שיש עליך אצלנו? השיחות, הזיכרון והחשבון שלך יימחקו, ואי אפשר לשחזר.", wipeQ2: "בטוח? אחרי המחיקה זה כאילו מעולם לא פתחת את הצ'אט.", wipeOk: "המשך", wipeOk2: "מחק הכול", wiped: "כל המידע שלך נמחק", memDelAll: "מחק את כל הזיכרון", memDelAllQ: "למחוק את כל מה שאני זוכר עליך? אי אפשר לשחזר.", memLeft: "עזבת", memDelOne: "מחק", memCount: n => n === 1 ? "דבר אחד" : n + " דברים",
       pv: "תצוגה מקדימה", pvLoad: "פותח את המסמך", pvPages: n => (n === 1 ? "עמוד אחד" : n + " עמודים"), pvPage: "עמוד", pvSlide: "שקף", pvAsk: "שאל את אורי על המסמך", pvAskMsg: n => "מה כתוב ב\"" + n + "\"? סכם לי אותו בקצרה.",
-      pvNo: "אי אפשר להציג את הקובץ הזה כאן. אפשר להוריד אותו.", pvBad: "העמוד לא נטען. הקש לנסות שוב.", pvCtx: (n, p) => "שואל על: " + n + " · עמוד " + p, pvPhDoc: n => "שאל על \"" + n + "\"…", pvFind: "חיפוש במסמך", pvFindPh: "חפש במסמך…", pvNone: "לא נמצא", pvZin: "הגדל", pvZout: "הקטן", pvGo: "מעבר לעמוד", pvPh: "שאל על המסמך…",
+      pvNo: "אי אפשר להציג את הקובץ הזה כאן. אפשר להוריד אותו.", pvBad: "העמוד לא נטען. הקש לנסות שוב.", pvCtx: (n, p) => "שואל על: " + n + " · עמוד " + p, pvTag: (n, p) => n + " · " + p, pvQuick: "שאלות מהירות על המסמך", pvPhDoc: n => "שאל על \"" + n + "\"…", pvFind: "חיפוש במסמך", pvFindPh: "חפש במסמך…", pvNone: "לא נמצא", pvZin: "הגדל", pvZout: "הקטן", pvGo: "מעבר לעמוד", pvPh: "שאל על המסמך…",
       pvC: (n, p, many) => [{ l: "סכם", t: "סכם לי את \"" + n + "\" בקצרה." }].concat(many ? [{ l: "הסבר עמוד " + p, t: "הסבר לי מה כתוב בעמוד " + p + " ב\"" + n + "\"." }] : [], [{ l: "נקודות מפתח", t: "מה הנקודות החשובות ב\"" + n + "\"?" }, { l: "שאלות לתרגול", t: "תן לי כמה שאלות לתרגול על \"" + n + "\" כדי לבדוק שהבנתי." }]),
       fileHint: "הקש להורדה",dlDone: "הורד", dlProg: (p, a, b) => p + "% · " + a + " מתוך " + b,
     },
@@ -69,7 +69,7 @@
       devT: "For developers: personal AI key", devNote: "Developer option: the bot answers with your own API key (Google, OpenAI, Grok or Groq) instead of the public model. Calls are billed to your account with the provider. The key is stored encrypted and never shown again.", devNone: "No personal key: the bot uses the public model.", devSaved: m => "Saved key: " + m, devPh: "Paste an API key", devSave: "Save key", devList: "Load models", devTest: "Test", devOn: "Use my personal key", devDel: "Delete the key", devDelQ: "Delete the personal key? The bot returns to the public model.", devOk: ms => "Works · " + ms + " s", devFail: "Failed", useTitle: "Key usage", useCalls: "calls", useFails: "failed", useEmpty: "No usage in the last week", useNote: "Only your personal key, last 7 days. The full bill is with the provider.", useBtn: "My key usage",
       winMin: "Shrink to a small window (keep using the app)", winMax: "Make full screen", wipeBtn: "Delete all my data", wipeQ1: "Delete everything we hold about you? Your chats, memory and account will be erased and this can’t be undone.", wipeQ2: "Are you sure? Afterwards it is as if you never opened the chat.", wipeOk: "Continue", wipeOk2: "Delete everything", wiped: "All your data was deleted", memDelAll: "Delete all memory", memDelAllQ: "Delete everything I remember about you? This can’t be undone.", memLeft: "Left", memDelOne: "Delete", memCount: n => n === 1 ? "1 item" : n + " items",
       pv: "Preview", pvLoad: "Opening the document", pvPages: n => (n === 1 ? "1 page" : n + " pages"), pvPage: "Page", pvSlide: "Slide", pvAsk: "Ask Uri about this document", pvAskMsg: n => "What does \"" + n + "\" say? Please summarize it briefly.",
-      pvNo: "This file cannot be shown here. You can download it.", pvBad: "The page did not load. Tap to try again.", pvCtx: (n, p) => "Asking about: " + n + " · page " + p, pvPhDoc: n => "Ask about \"" + n + "\"…", pvFind: "Find in document", pvFindPh: "Find in the document…", pvNone: "Nothing found", pvZin: "Zoom in", pvZout: "Zoom out", pvGo: "Go to page", pvPh: "Ask about the document…",
+      pvNo: "This file cannot be shown here. You can download it.", pvBad: "The page did not load. Tap to try again.", pvCtx: (n, p) => "Asking about: " + n + " · page " + p, pvTag: (n, p) => n + " · " + p, pvQuick: "Quick questions about the document", pvPhDoc: n => "Ask about \"" + n + "\"…", pvFind: "Find in document", pvFindPh: "Find in the document…", pvNone: "Nothing found", pvZin: "Zoom in", pvZout: "Zoom out", pvGo: "Go to page", pvPh: "Ask about the document…",
       pvC: (n, p, many) => [{ l: "Summarize", t: "Summarize \"" + n + "\" briefly." }].concat(many ? [{ l: "Explain page " + p, t: "Explain what page " + p + " of \"" + n + "\" says." }] : [], [{ l: "Key points", t: "What are the key points of \"" + n + "\"?" }, { l: "Practice questions", t: "Give me a few practice questions on \"" + n + "\" to check that I understood." }]),
       fileHint: "Tap to download",dlDone: "Downloaded", dlProg: (p, a, b) => p + "% · " + a + " of " + b,
     },
@@ -99,7 +99,7 @@
       devT: "Pour les développeurs : clé IA perso", devNote: "Option développeur : le bot répond avec ta propre clé API (Google, OpenAI, Grok ou Groq) au lieu du modèle public. Les appels sont facturés chez le fournisseur. La clé est chiffrée et jamais ré-affichée.", devNone: "Pas de clé perso : le bot utilise le modèle public.", devSaved: m => "Clé enregistrée : " + m, devPh: "Colle une clé API", devSave: "Enregistrer", devList: "Charger les modèles", devTest: "Tester", devOn: "Utiliser ma clé perso", devDel: "Supprimer la clé", devDelQ: "Supprimer la clé perso ? Le bot revient au modèle public.", devOk: ms => "OK · " + ms + " s", devFail: "Échec", useTitle: "Usage clé", useCalls: "appels", useFails: "échecs", useEmpty: "Aucun usage cette semaine", useNote: "Uniquement ta clé perso, 7 derniers jours.", useBtn: "Usage de ma clé",
       winMin: "Réduire en petite fenêtre (continuer à utiliser l’appli)", winMax: "Plein écran", wipeBtn: "Supprimer toutes mes données", wipeQ1: "Supprimer tout ce que nous avons sur toi ? Tes conversations, ta mémoire et ton compte seront effacés, de façon irréversible.", wipeQ2: "Sûr ? Ensuite, c’est comme si tu n’avais jamais ouvert le chat.", wipeOk: "Continuer", wipeOk2: "Tout supprimer", wiped: "Toutes tes données ont été supprimées", memDelAll: "Supprimer toute la mémoire", memDelAllQ: "Supprimer tout ce dont je me souviens ? Cette action est irréversible.", memLeft: "Quitté", memDelOne: "Supprimer", memCount: n => n === 1 ? "1 élément" : n + " éléments",
       pv: "Aperçu", pvLoad: "Ouverture du document", pvPages: n => (n === 1 ? "1 page" : n + " pages"), pvPage: "Page", pvSlide: "Diapo", pvAsk: "Demander à Uri à propos du document", pvAskMsg: n => "Que dit « " + n + " » ? Résume-le brièvement.",
-      pvNo: "Ce fichier ne peut pas être affiché ici. Vous pouvez le télécharger.", pvBad: "La page ne s'est pas chargée. Touchez pour réessayer.", pvCtx: (n, p) => "Question sur : " + n + " · page " + p, pvPhDoc: n => "Poser une question sur « " + n + " »…", pvFind: "Rechercher dans le document", pvFindPh: "Rechercher dans le document…", pvNone: "Aucun résultat", pvZin: "Agrandir", pvZout: "Réduire", pvGo: "Aller à la page", pvPh: "Poser une question sur le document…",
+      pvNo: "Ce fichier ne peut pas être affiché ici. Vous pouvez le télécharger.", pvBad: "La page ne s'est pas chargée. Touchez pour réessayer.", pvCtx: (n, p) => "Question sur : " + n + " · page " + p, pvTag: (n, p) => n + " · " + p, pvQuick: "Questions rapides sur le document", pvPhDoc: n => "Poser une question sur « " + n + " »…", pvFind: "Rechercher dans le document", pvFindPh: "Rechercher dans le document…", pvNone: "Aucun résultat", pvZin: "Agrandir", pvZout: "Réduire", pvGo: "Aller à la page", pvPh: "Poser une question sur le document…",
       pvC: (n, p, many) => [{ l: "Résumer", t: "Résume « " + n + " » brièvement." }].concat(many ? [{ l: "Expliquer la page " + p, t: "Explique ce que dit la page " + p + " de « " + n + " »." }] : [], [{ l: "Points clés", t: "Quels sont les points clés de « " + n + " » ?" }, { l: "Questions d'entraînement", t: "Donne-moi quelques questions d'entraînement sur « " + n + " » pour vérifier que j'ai compris." }]),
       fileHint: "Touchez pour télécharger",dlDone: "Téléchargé", dlProg: (p, a, b) => p + " % · " + a + " sur " + b,
     },
@@ -608,9 +608,10 @@ html[dir=rtl] .aiM.ai{align-self:flex-end;flex-direction:row-reverse}
 .aiRz{display:none}
 .aiP.aiWin{left:var(--aiwx,24px);top:var(--aiwy,24px);right:auto;bottom:auto;width:var(--aiww,400px);height:var(--aiwh,640px)!important;transform:none!important;z-index:60;
   border-radius:18px;border:1px solid color-mix(in srgb,var(--accent) 38%,var(--line));box-shadow:0 26px 70px -14px #000d,0 0 0 1px #0005}
-.aiP.aiWin .aiHd{cursor:grab;user-select:none;-webkit-user-select:none}.aiP.aiWin .aiHd:active{cursor:grabbing}
+.aiP.aiWin .aiHd{cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none}.aiP.aiWin .aiHd:active{cursor:grabbing}
 .aiP.aiWin .aiRz{display:block;position:absolute;right:0;bottom:0;width:22px;height:22px;z-index:50;cursor:nwse-resize;touch-action:none;
   background:linear-gradient(135deg,transparent 52%,color-mix(in srgb,var(--muted) 70%,transparent) 52% 60%,transparent 60% 72%,color-mix(in srgb,var(--muted) 70%,transparent) 72% 80%,transparent 80%)}
+@media (pointer:coarse){.aiP.aiWin .aiRz{width:44px;height:44px}}
 .aiP:has(.aiDemo) [data-a="win"]{display:none}
 .aiHb[data-a="win"][hidden]{display:none}
 /* ---- the WIDE designs (a computer, an iPad): not the phone cards stretched, but each display laid out for a big screen. They apply by the chat's own width, so the small floating window gets the phone design. */
@@ -1109,15 +1110,24 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
 .aiP.aiDesk.aiVwOn .aiVw{grid-row:1 / 3}
 .aiP.aiVwOn .aiVa,.aiP.aiVwOn .aiVf{display:none}                     /* beside the chat there is ONE question box (the chat's), and the quick questions sit in the bar above it */
 .aiP.aiVwOn .aiNt{display:none}.aiP.aiVwOn .aiVn{bottom:14px}
-.aiP.aiDesk.aiVwOn .aiIn textarea{min-height:50px;font-size:17px}
-.aiDc{display:flex;align-items:center;gap:10px;margin:0 auto 8px;max-width:1100px}
+.aiP.aiDesk.aiVwOn .aiIn textarea{min-height:40px;font-size:16.5px;padding:8px 6px}
+.aiP.aiVwOn>.aiFt{position:relative;padding-top:6px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+.aiP.aiVwOn .aiIn{padding:4px 6px 4px 10px;align-items:center}
+.aiDc{position:absolute;z-index:6;bottom:calc(100% - 6px);inset-inline:max(12px,calc((100% - 720px) / 2));display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:10px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:0 16px 40px -10px #000a}
 .aiDc[hidden]{display:none}
-.aiDcI{flex:0 1 auto;min-width:0;max-width:44%;display:flex;align-items:center;gap:6px;padding:4px 6px 4px 12px;border-radius:99px;background:var(--accent-soft);color:var(--accent-t,var(--accent));font-size:13px;font-weight:700}
-.aiDc .aiVc{flex:1 1 0;min-width:0}
-.aiDc span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.aiDcI button{flex:none;width:24px;height:24px;padding:0;border:0;border-radius:50%;background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer}.aiDcI button:hover{background:color-mix(in srgb,var(--accent) 18%,transparent)}
-.aiDcI svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
-.aiP.aiDesk .aiVh{padding-top:12px}.aiP.aiDesk .aiVb{padding:18px}.aiP.aiDesk .aiVp{max-width:1000px;cursor:zoom-in}
+.aiDc .aiVc{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;overflow:visible}
+.aiDcI{flex:0 1 auto;min-width:0;max-width:36%;display:flex;align-items:center;gap:6px;height:32px;padding:0 4px 0 11px;border-radius:99px;background:var(--accent-soft);color:var(--accent-t,var(--accent));font-size:12.5px;font-weight:700}
+.aiDcI i{display:grid;flex:none}.aiDcI i svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.aiDcI span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.aiDcI button{flex:none;width:22px;height:22px;padding:0;border:0;border-radius:50%;background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer}.aiDcI button:hover{background:color-mix(in srgb,var(--accent) 18%,transparent)}
+.aiDcI button svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.aiDq{flex:none;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--accent-t,var(--accent));display:grid;place-items:center;cursor:pointer}
+.aiDq:hover,.aiDq:focus-visible{background:var(--accent-soft);outline:0}.aiDq svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.aiP.aiDesk .aiVh{padding-top:12px}
+.aiP.aiWide .aiHd{padding-top:6px;padding-bottom:6px}.aiP.aiWide .aiHb{width:38px;height:38px}
+.aiP.aiDesk .aiTt .aiTl{display:flex;align-items:baseline;gap:10px;min-width:0}.aiP.aiDesk .aiTt .aiTl small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aiP.aiVwOn .aiVh{padding:5px 8px}.aiP.aiVwOn .aiVh .aiHb{width:36px;height:36px}
+.aiP.aiVwOn .aiVt{flex-direction:row;align-items:baseline;gap:10px}.aiP.aiVwOn .aiVt b{flex:0 1 auto;font-size:14.5px}.aiP.aiVwOn .aiVt small{flex:none}.aiP.aiDesk .aiVb{padding:18px}.aiP.aiDesk .aiVp{max-width:1000px;cursor:zoom-in}
 .aiP.aiDesk .aiVx{font-size:calc(15.5px*var(--vz,1));max-width:820px}
 /* menu, dialog */
 .aiMnBg,.aiDlg{animation:aiFadeIn .17s ease-out}
@@ -2587,14 +2597,22 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
     if (restore && from && from.isConnected) { try { from.focus({ preventScroll: true }); } catch (e) {} }
   }
   // a computer: while a document is open there is ONE question box (the chat's, wide, under both) and what is typed in it is about the document; this line says so
+  const I_SPARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3l1.9 5.6L18.5 10.5l-5.6 1.9L11 18l-1.9-5.6L3.5 10.5l5.6-1.9z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z"/></svg>';
   function docCtx(name, page) {
-    const dc = panel.querySelector(".aiDc"), inp = panel.querySelector(".aiIn textarea"); if (!dc || !inp) return;
-    if (!name) { dc.hidden = true; dc.innerHTML = ""; inp.placeholder = tx("ph"); return; }
-    if (dc.hidden || !dc.firstChild) {
-      dc.hidden = false; dc.innerHTML = '<div class="aiDcI"><span></span><button type="button"></button></div>';
-      const b = dc.querySelector("button"); b.innerHTML = I_X; b.setAttribute("aria-label", tx("close")); b.title = tx("close"); b.onclick = () => closePreview(true);
+    const inn = panel.querySelector(".aiIn"), inp = inn && inn.querySelector("textarea"), dc = panel.querySelector(".aiDc"); if (!inn || !inp || !dc) return;
+    let tag = inn.querySelector(".aiDcI"), dq = inn.querySelector(".aiDq");
+    if (!name) { if (tag) tag.remove(); if (dq) dq.remove(); dc.hidden = true; dc.innerHTML = ""; inp.placeholder = tx("ph"); return; }
+    if (!tag) {                                   // one row: [asking about: file · page  x] [question] [quick questions] [send]
+      tag = document.createElement("div"); tag.className = "aiDcI"; tag.innerHTML = "<i></i><span></span><button type=\"button\"></button>";
+      tag.querySelector("i").innerHTML = I_EYE;
+      const b = tag.querySelector("button"); b.innerHTML = I_X; b.setAttribute("aria-label", tx("close")); b.title = tx("close"); b.onclick = () => closePreview(true);
+      inn.insertBefore(tag, inp);
+      dq = document.createElement("button"); dq.type = "button"; dq.className = "aiDq"; dq.innerHTML = I_SPARK; dq.setAttribute("aria-label", tx("pvQuick")); dq.title = tx("pvQuick");
+      dq.onclick = e => { e.stopPropagation(); dc.hidden = !dc.hidden; };
+      inn.insertBefore(dq, inn.querySelector(".aiSd"));
+      if (!panel._dcl) { panel._dcl = 1; panel.addEventListener("pointerdown", e => { const d = panel.querySelector(".aiDc"); if (d && !d.hidden && !e.target.closest(".aiDc,.aiDq")) d.hidden = true; }); }
     }
-    dc.querySelector("span").textContent = tx("pvCtx", name, page);
+    tag.querySelector("span").textContent = tx("pvTag", name, page); tag.title = tx("pvCtx", name, page);
     inp.placeholder = tx("pvPhDoc", name);
   }
   const openPreview = pv => {
@@ -2653,7 +2671,7 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
       const ask = text => {
         text = String(text || "").trim(); if (!text) return;
         if (!desk) closePreview(false);                                                       // on a phone the answer is in the chat behind the window; on a computer it appears beside it
-        send(text, { f: ref, n: name, p: calcCur() }); if (desk) { ain.value = ""; }
+        send(text, { f: ref, n: name, p: calcCur() }); if (desk) { ain.value = ""; const d = panel.querySelector(".aiDc"); if (d) d.hidden = true; }
       };
       chips.addEventListener("click", e => { const b = e.target.closest("button"); if (b) ask(b.dataset.t); });
       asend.onclick = () => ask(ain.value); ain.onkeydown = e => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); ask(ain.value); } };
@@ -2717,7 +2735,7 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
       // the page indicator (go to a page by typing it), the questions bar and find-in-document
       pin.value = "1"; pout.textContent = "/ " + els.length; if (els.length > 1) pill.hidden = false;
       renderChips(); foot.hidden = false;
-      if (desk) { const dc = panel.querySelector(".aiDc"); if (dc) dc.appendChild(chips); }       // the quick questions move to the bar above the chat's own question box
+      if (desk) { const dc = panel.querySelector(".aiDc"); if (dc) { dc.appendChild(chips); dc.hidden = true; } }       // the quick questions wait behind the sparkle button of the question box
       requestAnimationFrame(() => { if (vw === mine) vw.style.setProperty("--vfh", foot.offsetHeight + "px"); });       // the page indicator floats just above the questions bar
       sbtn.hidden = false;
       let sT = 0, sSeq = 0;
@@ -2995,7 +3013,7 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
   const I_WIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><rect x="12" y="12" width="7" height="5.5" rx="1.2"/></svg>';
   const I_MAX = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>';
   let winMode = false, winGeo = null, fabRect = null;
-  const winOK = () => matchMedia("(min-width:900px) and (hover:hover) and (pointer:fine)").matches && innerHeight >= 520;
+  const winOK = () => matchMedia("(min-width:700px)").matches && innerHeight >= 520;                  // a computer and a tablet (an iPad has no hover and a coarse pointer, and used to be left out)
   const winWanted = () => { try { return !!LS.get("aiWin", 0) && winOK() && demoSeen(); } catch (e) { return false; } };
   function winDefault() {
     const w = 400, h = Math.min(700, innerHeight - 56), fr = fabRect;
@@ -3018,6 +3036,7 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
     b.innerHTML = winMode ? I_MAX : I_WIN; const l = tx(winMode ? "winMax" : "winMin"); b.setAttribute("aria-label", l); b.title = l;
   }
   function enterWinState() {                  // the window look, without touching history or the page lock
+    closePreview(false);                      // a document open beside the chat would not fit in the small window
     winMode = true; panel.classList.add("aiWin"); panel.classList.remove("aiWide", "aiDesk"); panel.setAttribute("aria-modal", "false"); applyWinGeo();
     document.documentElement.classList.remove("aiOn"); unlockPage(); updateWinBtn();
   }
