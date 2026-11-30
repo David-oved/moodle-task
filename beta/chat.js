@@ -2008,7 +2008,9 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
   /* ------------------------------------------------------------ server access */
   class AiErr extends Error { constructor(kind) { super(kind); this.kind = kind; } }
 
-  const api = () => String(LS.get("aiApi", API_DEFAULT) || API_DEFAULT).replace(/\/+$/, "");
+  // a server address saved for testing counts only on a local page: on the real site a forgotten one (a test server that is no longer running) made every message fail on that one device
+  const localPage = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === "file:";
+  const api = () => String((localPage && LS.get("aiApi", API_DEFAULT)) || API_DEFAULT).replace(/\/+$/, "");
   // השרת בחינם נרדם אחרי חוסר פעילות; פינג שקט כשהאפליקציה נפתחת מעיר אותו לפני שהסטודנט מקליד את השאלה הראשונה
   let warmed = 0;
   function warmUp() {
