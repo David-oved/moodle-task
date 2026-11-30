@@ -894,50 +894,7 @@ html[dir=rtl] .aiSd .aiSendI{transform:scaleX(-1)}
 /* the opening animation is three parts chosen in the admin app: how the face ENTERS (data-entry), what it DOES (the expressions are swapped in by the script), what floats AROUND it (.aiAmb) */
 .aiFace .aiHeart{fill:#ff5c8a}
 .aiSplTx.aiHi2{color:#fff;font-size:20px;font-weight:800;line-height:1.35;text-shadow:0 2px 14px #0009;max-width:86%}
-.aiFaceBig.aiNod > svg:first-child{transform-origin:50% 80%;animation:aiNodAn .95s ease-in-out}
-@keyframes aiNodAn{0%,100%{transform:none}22%{transform:translateY(7%) rotate(3deg) scale(1.03,.95)}48%{transform:none}72%{transform:translateY(7%) rotate(-3deg) scale(1.03,.95)}}
-.aiSplash[data-entry=spin] .aiFaceBig{animation:aiEnSpin .95s .32s cubic-bezier(.2,.9,.3,1.1) both,aiBreathe 3.2s 1.3s ease-in-out infinite}
-.aiSplash[data-entry=drop] .aiFaceBig{animation:aiEnDrop 1.05s .32s ease-in both,aiBreathe 3.2s 1.4s ease-in-out infinite}
-.aiSplash[data-entry=slide] .aiFaceBig{animation:aiEnSlide .85s .32s cubic-bezier(.2,.9,.3,1) both,aiBreathe 3.2s 1.2s ease-in-out infinite}
-.aiSplash[data-entry=flip] .aiFaceBig{animation:aiEnFlip .95s .32s ease-out both,aiBreathe 3.2s 1.3s ease-in-out infinite}
-.aiSplash[data-entry=zoom] .aiFaceBig{animation:aiEnZoom .8s .32s ease-out both,aiBreathe 3.2s 1.2s ease-in-out infinite}
-.aiSplash[data-entry=stretch] .aiFaceBig{animation:aiEnStretch 1s .32s ease-out both,aiBreathe 3.2s 1.4s ease-in-out infinite}
-.aiSplash[data-entry=swing] .aiFaceBig{transform-origin:50% -25%;animation:aiEnSwing 1.25s .32s ease-in-out both,aiBreathe 3.2s 1.6s ease-in-out infinite}
-.aiSplash[data-entry=rise] .aiFaceBig{animation:aiEnRise 1s .32s ease-out both,aiBreathe 3.2s 1.4s ease-in-out infinite}
-.aiSplash[data-entry=shake] .aiFaceBig{animation:aiEnShake .9s .32s ease-out both,aiBreathe 3.2s 1.3s ease-in-out infinite}
-@keyframes aiEnSpin{0%{opacity:0;transform:rotate(-540deg) scale(.15)}60%{opacity:1;transform:rotate(14deg) scale(1.12)}100%{opacity:1;transform:none}}
-@keyframes aiEnDrop{0%{opacity:0;transform:translateY(-55vh)}45%{opacity:1;transform:translateY(0) scale(1.1,.86)}62%{transform:translateY(-12%) scale(.96,1.05)}80%{transform:translateY(0) scale(1.03,.97)}100%{opacity:1;transform:none}}
-@keyframes aiEnSlide{0%{opacity:0;transform:translateY(45vh) scale(.8)}70%{opacity:1;transform:translateY(-4%) scale(1.04)}100%{opacity:1;transform:none}}
-@keyframes aiEnFlip{0%{opacity:0;transform:perspective(600px) rotateY(180deg) scale(.5)}60%{opacity:1;transform:perspective(600px) rotateY(-12deg) scale(1.08)}100%{opacity:1;transform:none}}
-@keyframes aiEnZoom{0%{opacity:0;transform:scale(2.6);filter:blur(16px)}100%{opacity:1;transform:none;filter:drop-shadow(0 0 26px color-mix(in srgb,var(--accent) 65%,transparent))}}
-@keyframes aiEnStretch{0%{opacity:0;transform:scale(.3,1.7)}35%{opacity:1;transform:scale(1.35,.65)}55%{transform:scale(.88,1.14)}75%{transform:scale(1.06,.95)}100%{opacity:1;transform:none}}
-@keyframes aiEnSwing{0%{opacity:0;transform:rotate(-38deg)}30%{opacity:1;transform:rotate(26deg)}55%{transform:rotate(-14deg)}78%{transform:rotate(6deg)}100%{opacity:1;transform:none}}
-@keyframes aiEnRise{0%{opacity:0;transform:translateY(32px) scale(.7)}100%{opacity:1;transform:none}}
-@keyframes aiEnShake{0%{opacity:0;transform:translateX(-18px) scale(.8)}15%{opacity:1;transform:translateX(16px)}30%{transform:translateX(-12px)}45%{transform:translateX(9px)}60%{transform:translateX(-6px)}75%{transform:translateX(3px)}100%{opacity:1;transform:none}}
 .aiAmb{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.aiPt{position:absolute;display:block;pointer-events:none}
-.aiPt svg{width:100%;height:100%;display:block}
-.aiPtSp{left:50%;top:46%;width:7px;height:7px;margin:-3px;border-radius:50%;background:#fff;box-shadow:0 0 10px var(--accent);opacity:0;animation:aiAmbSp 1.2s var(--dl) ease-out forwards}
-@keyframes aiAmbSp{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.2)}}
-.aiPtRing{left:50%;top:46%;width:150px;height:150px;margin:-75px;border-radius:50%;border:2px solid color-mix(in srgb,var(--accent) 80%,#fff);opacity:0;animation:aiAmbRing 2s var(--dl) ease-out 2 both}
-@keyframes aiAmbRing{0%{opacity:.8;transform:scale(.6)}100%{opacity:0;transform:scale(2.6)}}
-.aiPtOrb{left:50%;top:46%;width:var(--sz);height:var(--sz);margin:calc(var(--sz) / -2);border-radius:50%;background:#fff;box-shadow:0 0 12px var(--accent);animation:aiAmbOrb var(--du) var(--dl) linear infinite}
-@keyframes aiAmbOrb{from{transform:rotate(0) translateX(var(--rd))}to{transform:rotate(360deg) translateX(var(--rd))}}
-.aiPtCf{top:-16px;width:8px;height:14px;background:var(--c);border-radius:2px;opacity:0;animation:aiAmbFall var(--du) var(--dl) ease-in forwards}
-@keyframes aiAmbFall{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:1;transform:translate(var(--sw),calc(var(--fh,700px) + 50px)) rotate(var(--rt,0deg))}}
-.aiPtTw{width:var(--sz);height:var(--sz);opacity:0;animation:aiAmbTw var(--du) var(--dl) ease-in-out 2 both}
-.aiPtTw svg{fill:#fffbe0}
-@keyframes aiAmbTw{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
-.aiPtSn{top:-12px;width:var(--sz);height:var(--sz);border-radius:50%;background:#fff;box-shadow:0 0 6px #fff;opacity:0;animation:aiAmbFall var(--du) var(--dl) linear forwards}
-.aiPtLf{top:-30px;width:var(--sz);height:var(--sz);animation:aiAmbFall var(--du) var(--dl) ease-in-out forwards}
-.aiPtLf svg{fill:var(--c);stroke:#00000030;stroke-width:.4}
-.aiPtHr{bottom:-34px;width:var(--sz);height:var(--sz);opacity:0;animation:aiAmbRise var(--du) var(--dl) ease-out forwards}
-.aiPtHr svg{fill:var(--c)}
-.aiPtBb{bottom:-44px;width:var(--sz);height:var(--sz);border-radius:50%;border:1.5px solid #ffffffb0;background:radial-gradient(circle at 30% 30%,#ffffff55,transparent 60%);opacity:0;animation:aiAmbRise var(--du) var(--dl) ease-in forwards}
-@keyframes aiAmbRise{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:.95}100%{opacity:0;transform:translate(var(--sw),calc(var(--fh,700px) * -1 - 50px)) scale(1.1)}}
-.aiPtRy{left:50%;top:46%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--accent) 38%,transparent) 0 8deg,transparent 8deg 22deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 55%);mask:radial-gradient(circle,#000 0,transparent 55%);opacity:0;animation:aiAmbRay 8s linear infinite,aiAmbRayIn 1s ease-out forwards}
-@keyframes aiAmbRay{to{transform:rotate(360deg)}}
-@keyframes aiAmbRayIn{to{opacity:.9}}
 .aiSplash.aiOut{animation:aiSplOut .34s ease-in forwards}
 .aiSplash.aiOut .aiSpl{animation:aiSplZoom .34s ease-in forwards}
 @keyframes aiSplOut{to{opacity:0}}
@@ -1232,12 +1189,10 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
      The opening animation is three parts that combine freely: how the face ENTERS, what the face DOES (wink, smile...), and what floats AROUND it (confetti, snow...).
      Every part is known here, so choosing among them, the colours, the texts and the dates need no app update. A NEW entry, face or ambient is the only thing that does. */
   const uls = { get(k, d) { try { return typeof LS !== "undefined" ? LS.get(k, d) : d; } catch (e) { return d; } }, set(k, v) { try { if (typeof LS !== "undefined") LS.set(k, v); } catch (e) {} } };
-  const URI_ENTRIES = ["pop", "spin", "drop", "slide", "flip", "zoom", "stretch", "swing", "rise", "shake"];
-  const URI_FACES = ["wink", "winkl", "double", "smile", "wow", "think", "nod", "sleepy", "love"];
-  const URI_AMBS = ["none", "sparkle", "rings", "orbit", "confetti", "stars", "snow", "leaves", "hearts", "bubbles", "rays"];
+  const URI_ENTRIES = ["pop"], URI_FACES = ["wink"], URI_AMBS = ["none"];       // one opening animation for now (the classic one); more are added here later
   const URI_DEF = {
     v: 3, body: "#ffffff", spark: true, tag: "AI", outfit: { hat: "", face: "", neck: "" }, themes: [],
-    intro: { enabled: true, mode: "fixed", fixed: "pop-wink-sparkle", pool: [], bg: "", min: 1.6, text: { he: [], en: [], fr: [] } },
+    intro: { enabled: true, mode: "fixed", fixed: "pop-wink-none", pool: [], bg: "", min: 1.6, text: { he: [], en: [], fr: [] } },
   };
   const uriAnimOk = id => { const p = String(id || "").split("-"); return p.length === 3 && URI_ENTRIES.includes(p[0]) && URI_FACES.includes(p[1]) && URI_AMBS.includes(p[2]); };
   const uriMerge = c => {
@@ -1352,47 +1307,18 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
     return { id, entry, face, amb, bg: uriHex(I.bg), min: Math.max(1200, Math.min(6000, (Number(I.min) || 1.6) * 1000)), text: uriPick(own.length ? own : lines(I.text)) || "", enabled: I.enabled !== false };
   }
   // what the face does, and when (ms after the start): each step swaps in the face of that expression
-  const URI_FACE_PLAN = {
-    wink: [[950, "wink"], [1850, "happy"]], winkl: [[950, "winkl"], [1850, "happy"]], double: [[850, "wink"], [1150, "happy"], [1400, "wink"], [2150, "happy"]],
-    smile: [[850, "smile"]], wow: [[850, "wow"], [2000, "happy"]], think: [[850, "think"], [2100, "happy"]], nod: [[850, "smile"]],
-    sleepy: [[300, "sleepy"], [1250, "happy"]], love: [[850, "love"]],
-  };
-  const uriAmbHTML = {
-    star: '<svg viewBox="0 0 10 10"><path d="M5 0l1.2 3.8L10 5 6.2 6.2 5 10 3.8 6.2 0 5l3.8-1.2z"/></svg>',
-    heart: '<svg viewBox="0 0 10 10"><path d="M5 9C1 6.3.2 4 1.6 2.6 2.7 1.6 4.3 2 5 3.3 5.7 2 7.3 1.6 8.4 2.6 9.8 4 9 6.3 5 9z"/></svg>',
-    leaf: '<svg viewBox="0 0 10 10"><path d="M1 9C1 4 4 1 9 1c0 5-3 8-8 8zM1 9l5-5"/></svg>',
-  };
-  // what floats around the face: particles with their own random numbers, removed after a while
-  function uriAmbient(host, kind, faceEl) {
-    if (!host || !kind || kind === "none") return;
-    host.className = "aiAmb aiAmb-" + kind; host.innerHTML = ""; host.style.setProperty("--fh", (host.offsetHeight || 700) + "px");
-    const r = n => Math.random() * n, add = (cls, css, html) => { const e = document.createElement("i"); e.className = "aiPt " + cls; e.style.cssText = css; if (html) e.innerHTML = html; host.appendChild(e); return e; };
-    const palette = ["#ff6fa5", "#ffd166", "#6ee7b7", "#7cc4ff", "#c4a1ff", "#ff9f6e"];
-    if (kind === "sparkle") for (let k = 0; k < 16; k++) { const a = Math.PI * 2 * k / 16 + r(.4), d = 90 + r(90); add("aiPtSp", "--dx:" + Math.cos(a) * d + "px;--dy:" + Math.sin(a) * d + "px;--dl:" + (r(.25)).toFixed(2) + "s"); }
-    else if (kind === "rings") for (let k = 0; k < 3; k++) add("aiPtRing", "--dl:" + (k * .55).toFixed(2) + "s");
-    else if (kind === "orbit") for (let k = 0; k < 3; k++) add("aiPtOrb", "--dl:" + (-k * 1.1).toFixed(2) + "s;--rd:" + (86 + k * 22) + "px;--du:" + (3.6 + k * 1.1).toFixed(1) + "s;--sz:" + (7 - k * 1.5) + "px");
-    else if (kind === "confetti") for (let k = 0; k < 44; k++) add("aiPtCf", "left:" + r(100).toFixed(1) + "%;--c:" + palette[k % palette.length] + ";--dl:" + r(1.1).toFixed(2) + "s;--du:" + (2.2 + r(1.6)).toFixed(2) + "s;--rt:" + (360 + r(540)).toFixed(0) + "deg;--sw:" + (r(60) - 30).toFixed(0) + "px");
-    else if (kind === "stars") for (let k = 0; k < 26; k++) add("aiPtTw", "left:" + r(100).toFixed(1) + "%;top:" + r(100).toFixed(1) + "%;--sz:" + (6 + r(10)).toFixed(0) + "px;--dl:" + r(1.6).toFixed(2) + "s;--du:" + (1.4 + r(1.4)).toFixed(2) + "s", uriAmbHTML.star);
-    else if (kind === "snow") for (let k = 0; k < 40; k++) add("aiPtSn", "left:" + r(100).toFixed(1) + "%;--sz:" + (3 + r(6)).toFixed(1) + "px;--dl:" + r(2).toFixed(2) + "s;--du:" + (3 + r(2.6)).toFixed(2) + "s;--sw:" + (r(40) - 20).toFixed(0) + "px");
-    else if (kind === "leaves") for (let k = 0; k < 18; k++) add("aiPtLf", "left:" + r(100).toFixed(1) + "%;--c:" + ["#e8590c", "#f08c00", "#c92a2a", "#e67700"][k % 4] + ";--sz:" + (14 + r(10)).toFixed(0) + "px;--dl:" + r(1.6).toFixed(2) + "s;--du:" + (3 + r(2)).toFixed(2) + "s;--rt:" + (180 + r(360)).toFixed(0) + "deg;--sw:" + (r(90) - 45).toFixed(0) + "px", uriAmbHTML.leaf);
-    else if (kind === "hearts") for (let k = 0; k < 16; k++) add("aiPtHr", "left:" + (6 + r(88)).toFixed(1) + "%;--c:" + ["#ff5c8a", "#ff8fab", "#ff477e"][k % 3] + ";--sz:" + (12 + r(16)).toFixed(0) + "px;--dl:" + r(1.5).toFixed(2) + "s;--du:" + (2.4 + r(1.6)).toFixed(2) + "s;--sw:" + (r(50) - 25).toFixed(0) + "px", uriAmbHTML.heart);
-    else if (kind === "bubbles") for (let k = 0; k < 22; k++) add("aiPtBb", "left:" + r(100).toFixed(1) + "%;--sz:" + (8 + r(22)).toFixed(0) + "px;--dl:" + r(2).toFixed(2) + "s;--du:" + (2.8 + r(2)).toFixed(2) + "s;--sw:" + (r(50) - 25).toFixed(0) + "px");
-    else if (kind === "rays") add("aiPtRy", "");
-    setTimeout(() => { if (host.className.indexOf("aiAmb-" + kind) > -1) host.innerHTML = ""; }, 9000);
-  }
+  const URI_FACE_PLAN = { wink: [[950, "wink"], [1850, "happy"]] };
   // plays a plan on a splash element (the real one in the chat, or the admin's preview): entry, the face's expressions, what floats around it, the line of text
   function uriIntroRun(sp, plan, at, setText, cfg) {
     sp.dataset.entry = plan.entry; sp.dataset.face = plan.face;
     if (plan.bg) sp.style.setProperty("--aibg", plan.bg); else sp.style.removeProperty("--aibg");
-    const fb = sp.querySelector(".aiFaceBig"), amb = sp.querySelector(".aiAmb");
+    const fb = sp.querySelector(".aiFaceBig");
     const swap = mood => {
       const cur = fb && fb.querySelector("svg.aiFace:not(.aiDeadFace)"); if (!cur) return;
       const t = document.createElement("template"); t.innerHTML = uriSVG(cfg || URI_CFG, { mood, kind: "intro" }); if (t.content.firstChild) cur.replaceWith(t.content.firstChild);
     };
     swap("happy");
     (URI_FACE_PLAN[plan.face] || []).forEach(([ms, mood]) => at(ms, () => swap(mood)));
-    if (plan.face === "nod") { at(1000, () => { fb && fb.classList.add("aiNod"); }); at(1900, () => { fb && fb.classList.remove("aiNod"); }); }
-    at(700, () => uriAmbient(amb, plan.amb, fb));
     if (plan.text) at(900, () => setText(plan.text, true));
     const last = (URI_FACE_PLAN[plan.face] || []).reduce((m, s) => Math.max(m, s[0]), 0);
     return Math.max(plan.min, last + 650);                                  // how long the animation must stay, so its last expression is always seen
