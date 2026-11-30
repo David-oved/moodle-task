@@ -891,6 +891,7 @@ html[dir=rtl] .aiSd .aiSendI{transform:scaleX(-1)}
 .aiSplash .aiEye,.aiSplash .aiSmile{transform-box:fill-box;transform-origin:center}
 .aiSplash .aiEye{animation:aiBlink 3.6s 1.5s infinite}
 .aiSplash.aiWink .aiEyeR{animation:aiWinkEye .66s ease-in-out both}
+html body .aiSplash.aiWink .aiFace[data-blink] .aiEyes .aiEye.aiEyeR{animation:aiWinkEye .66s ease-in-out both}      /* (the face's own blink rule is more specific: without this the wink eye never closed and the wink looked like a small proud smile) */
 .aiSplash.aiWink .aiSmile{animation:aiWinkSmile .66s ease-in-out both}
 .aiSplash.aiWink .aiFaceBig svg{transform-origin:50% 60%;animation:aiTilt .66s ease-in-out both}
 html .aiSplash.aiWink .aiSpark{animation:aiPop .66s ease-out both}
