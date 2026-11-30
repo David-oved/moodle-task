@@ -1015,8 +1015,8 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
 .aiM.me{max-width:min(88%,560px)}.aiM.me .aiB{max-width:100%}
 .aiP.aiWide .aiM.me{max-width:min(72%,680px)}.aiP.aiWide .aiM.me .aiB{max-width:100%}
 .aiP:not(.aiWide) .aiM.ai{max-width:min(96%,606px)}.aiP:not(.aiWide) .aiM.ai .aiB{max-width:100%}
-/* an answer made of cards has no bubble around it (a frame inside a frame): the cards are the answer */
-.aiM.ai .aiB:has(.aiUi){background:none;border:0;box-shadow:none;padding:0;border-radius:0}
+/* an answer made only of cards has no bubble around it (a frame inside a frame): the cards are the answer */
+.aiM.ai .aiB:has(> .aiUi .aiBk):not(:has(> p, > ul, > ol, > pre)){background:none;border:0;box-shadow:none;padding:0;border-radius:0}      /* only an answer that is nothing but cards (the quick-reply buttons are not a card, and text keeps its bubble) */
 /* ---- a document: the eye button beside the download card, and the preview window */
 .aiFw{display:flex;align-items:stretch;gap:8px;width:100%;max-width:370px;margin:9px 0 2px}
 .aiFw .aiFile{flex:1;min-width:0;width:auto;max-width:none;margin:0}
