@@ -1044,6 +1044,13 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
 .aiP.aiCompact:not(.aiWide) .aiIn textarea{min-height:38px;padding:8px 10px}
 .aiP:not(.aiWide) .aiSd{width:40px;height:40px;background:linear-gradient(145deg,var(--accent),color-mix(in srgb,var(--accent) 72%,#7b5cff));box-shadow:0 4px 12px -4px color-mix(in srgb,var(--accent) 60%,transparent)}
 .aiP:not(.aiWide) .aiNt{font-size:11px;opacity:.85;padding-top:5px}
+/* ---- the bubbles. The width cap sits on the message ROW (its container has a definite width), never as a % of a row that shrinks to its text:
+   that cycle made the bubble narrower than its own text ("שלום" broke into "שלו" / "ם", two words went on two lines) */
+.aiM.me{max-width:min(88%,560px)}.aiM.me .aiB{max-width:100%}
+.aiP.aiWide .aiM.me{max-width:min(72%,680px)}.aiP.aiWide .aiM.me .aiB{max-width:100%}
+.aiP:not(.aiWide) .aiM.ai{max-width:min(96%,606px)}.aiP:not(.aiWide) .aiM.ai .aiB{max-width:100%}
+/* an answer made of cards has no bubble around it (a frame inside a frame): the cards are the answer */
+.aiM.ai .aiB:has(.aiUi){background:none;border:0;box-shadow:none;padding:0;border-radius:0}
 /* ---- a document: the eye button beside the download card, and the preview window */
 .aiFw{display:flex;align-items:stretch;gap:8px;width:100%;max-width:370px;margin:9px 0 2px}
 .aiFw .aiFile{flex:1;min-width:0;width:auto;max-width:none;margin:0}
