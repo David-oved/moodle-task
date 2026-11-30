@@ -39,7 +39,9 @@
       devT: "למפתחים: מפתח AI אישי", devNote: "אופציה למפתחים: הבוט יענה בעזרת מפתח ה-API שלך (Google, OpenAI, Grok או Groq) במקום המודל הציבורי. הקריאות מחויבות בחשבון שלך אצל הספק. המפתח נשמר מוצפן אצלנו ולא מוצג שוב.", devNone: "אין מפתח אישי: הבוט משתמש במודל הציבורי.", devSaved: m => "מפתח שמור: " + m, devPh: "הדבק מפתח API", devSave: "שמור מפתח", devList: "טען מודלים", devTest: "בדוק", devOn: "השתמש במפתח האישי שלי", devDel: "מחק את המפתח", devDelQ: "למחוק את המפתח האישי? הבוט יחזור למודל הציבורי.", devOk: ms => "עובד · " + ms + " שניות", devFail: "נכשל", useTitle: "שימוש במפתח", useCalls: "קריאות", useFails: "נכשלו", useEmpty: "עדיין אין שימוש בשבוע האחרון", useNote: "רק על המפתח האישי שלך, 7 הימים האחרונים. אצל הספק תראה את החיוב המלא.", useBtn: "השימוש במפתח שלי",
       winMin: "הקטן לחלון קטן (אפשר להמשיך להשתמש באפליקציה)", winMax: "הגדל למסך מלא", wipeBtn: "מחק את כל המידע שלי", wipeQ1: "למחוק את כל מה שיש עליך אצלנו? השיחות, הזיכרון והחשבון שלך יימחקו, ואי אפשר לשחזר.", wipeQ2: "בטוח? אחרי המחיקה זה כאילו מעולם לא פתחת את הצ'אט.", wipeOk: "המשך", wipeOk2: "מחק הכול", wiped: "כל המידע שלך נמחק", memDelAll: "מחק את כל הזיכרון", memDelAllQ: "למחוק את כל מה שאני זוכר עליך? אי אפשר לשחזר.", memLeft: "עזבת", memDelOne: "מחק", memCount: n => n === 1 ? "דבר אחד" : n + " דברים",
       pv: "תצוגה מקדימה", pvLoad: "פותח את המסמך", pvPages: n => (n === 1 ? "עמוד אחד" : n + " עמודים"), pvPage: "עמוד", pvSlide: "שקף", pvAsk: "שאל את אורי על המסמך", pvAskMsg: n => "מה כתוב ב\"" + n + "\"? סכם לי אותו בקצרה.",
-      pvNo: "אי אפשר להציג את הקובץ הזה כאן. אפשר להוריד אותו.", pvBad: "העמוד לא נטען. הקש לנסות שוב.", pvCtx: (n, p) => "שואל על: " + n + " · עמוד " + p, pvTag: (n, p) => n + " · " + p, pvQuick: "שאלות מהירות על המסמך", pvPhDoc: n => "שאל על \"" + n + "\"…", pvFind: "חיפוש במסמך", pvFindPh: "חפש במסמך…", pvNone: "לא נמצא", pvZin: "הגדל", pvZout: "הקטן", pvGo: "מעבר לעמוד", pvPh: "שאל על המסמך…",
+      pvNo: "אי אפשר להציג את הקובץ הזה כאן. אפשר להוריד אותו.", pvBad: "העמוד לא נטען. הקש לנסות שוב.", jkUri: "אורי", jkReveal: "מה הפאנץ'?", jkTss: "טס!", jkHa: ["חה", "חחח", "הה", "חי", "חחחח", "הי"], jkEggT: "מצאת את ביצת הפסחא של אורי!", jkSecT: "הבדיחה הסודית",
+      jkSecret: ["למה אורי תמיד מנצח במחבואים? כי אף אחד לא מוצא אותו ב-localhost.", "מה אורי אמר ל-Moodle ביום ההגשה? \"תן לי עוד דקה.\" Moodle: \"23:59:59.\"", "אורי מסכם את הסמסטר: לא משנה כמה באגים יש, העיקר שיש פיצ'רים (והרבה קפה)."],
+      pvCtx: (n, p) => "שואל על: " + n + " · עמוד " + p, pvTag: (n, p) => n + " · " + p, pvQuick: "שאלות מהירות על המסמך", pvPhDoc: n => "שאל על \"" + n + "\"…", pvFind: "חיפוש במסמך", pvFindPh: "חפש במסמך…", pvNone: "לא נמצא", pvZin: "הגדל", pvZout: "הקטן", pvGo: "מעבר לעמוד", pvPh: "שאל על המסמך…",
       pvC: (n, p, many) => [{ l: "סכם", t: "סכם לי את \"" + n + "\" בקצרה." }].concat(many ? [{ l: "הסבר עמוד " + p, t: "הסבר לי מה כתוב בעמוד " + p + " ב\"" + n + "\"." }] : [], [{ l: "נקודות מפתח", t: "מה הנקודות החשובות ב\"" + n + "\"?" }, { l: "שאלות לתרגול", t: "תן לי כמה שאלות לתרגול על \"" + n + "\" כדי לבדוק שהבנתי." }]),
       fileHint: "הקש להורדה",dlDone: "הורד", dlProg: (p, a, b) => p + "% · " + a + " מתוך " + b,
     },
@@ -69,7 +71,9 @@
       devT: "For developers: personal AI key", devNote: "Developer option: the bot answers with your own API key (Google, OpenAI, Grok or Groq) instead of the public model. Calls are billed to your account with the provider. The key is stored encrypted and never shown again.", devNone: "No personal key: the bot uses the public model.", devSaved: m => "Saved key: " + m, devPh: "Paste an API key", devSave: "Save key", devList: "Load models", devTest: "Test", devOn: "Use my personal key", devDel: "Delete the key", devDelQ: "Delete the personal key? The bot returns to the public model.", devOk: ms => "Works · " + ms + " s", devFail: "Failed", useTitle: "Key usage", useCalls: "calls", useFails: "failed", useEmpty: "No usage in the last week", useNote: "Only your personal key, last 7 days. The full bill is with the provider.", useBtn: "My key usage",
       winMin: "Shrink to a small window (keep using the app)", winMax: "Make full screen", wipeBtn: "Delete all my data", wipeQ1: "Delete everything we hold about you? Your chats, memory and account will be erased and this can’t be undone.", wipeQ2: "Are you sure? Afterwards it is as if you never opened the chat.", wipeOk: "Continue", wipeOk2: "Delete everything", wiped: "All your data was deleted", memDelAll: "Delete all memory", memDelAllQ: "Delete everything I remember about you? This can’t be undone.", memLeft: "Left", memDelOne: "Delete", memCount: n => n === 1 ? "1 item" : n + " items",
       pv: "Preview", pvLoad: "Opening the document", pvPages: n => (n === 1 ? "1 page" : n + " pages"), pvPage: "Page", pvSlide: "Slide", pvAsk: "Ask Uri about this document", pvAskMsg: n => "What does \"" + n + "\" say? Please summarize it briefly.",
-      pvNo: "This file cannot be shown here. You can download it.", pvBad: "The page did not load. Tap to try again.", pvCtx: (n, p) => "Asking about: " + n + " · page " + p, pvTag: (n, p) => n + " · " + p, pvQuick: "Quick questions about the document", pvPhDoc: n => "Ask about \"" + n + "\"…", pvFind: "Find in document", pvFindPh: "Find in the document…", pvNone: "Nothing found", pvZin: "Zoom in", pvZout: "Zoom out", pvGo: "Go to page", pvPh: "Ask about the document…",
+      pvNo: "This file cannot be shown here. You can download it.", pvBad: "The page did not load. Tap to try again.", jkUri: "Uri", jkReveal: "What's the punchline?", jkTss: "Ba-dum-tss!", jkHa: ["ha", "haha", "hee", "lol", "hahaha", "hehe"], jkEggT: "You found Uri's Easter egg!", jkSecT: "The secret joke",
+      jkSecret: ["Why does Uri always win at hide and seek? Nobody can find him on localhost.", "What did Uri tell Moodle on deadline day? \"Give me one more minute.\" Moodle: \"23:59:59.\"", "Uri sums up the semester: it doesn't matter how many bugs there are, as long as there are features (and a lot of coffee)."],
+      pvCtx: (n, p) => "Asking about: " + n + " · page " + p, pvTag: (n, p) => n + " · " + p, pvQuick: "Quick questions about the document", pvPhDoc: n => "Ask about \"" + n + "\"…", pvFind: "Find in document", pvFindPh: "Find in the document…", pvNone: "Nothing found", pvZin: "Zoom in", pvZout: "Zoom out", pvGo: "Go to page", pvPh: "Ask about the document…",
       pvC: (n, p, many) => [{ l: "Summarize", t: "Summarize \"" + n + "\" briefly." }].concat(many ? [{ l: "Explain page " + p, t: "Explain what page " + p + " of \"" + n + "\" says." }] : [], [{ l: "Key points", t: "What are the key points of \"" + n + "\"?" }, { l: "Practice questions", t: "Give me a few practice questions on \"" + n + "\" to check that I understood." }]),
       fileHint: "Tap to download",dlDone: "Downloaded", dlProg: (p, a, b) => p + "% · " + a + " of " + b,
     },
@@ -99,7 +103,9 @@
       devT: "Pour les développeurs : clé IA perso", devNote: "Option développeur : le bot répond avec ta propre clé API (Google, OpenAI, Grok ou Groq) au lieu du modèle public. Les appels sont facturés chez le fournisseur. La clé est chiffrée et jamais ré-affichée.", devNone: "Pas de clé perso : le bot utilise le modèle public.", devSaved: m => "Clé enregistrée : " + m, devPh: "Colle une clé API", devSave: "Enregistrer", devList: "Charger les modèles", devTest: "Tester", devOn: "Utiliser ma clé perso", devDel: "Supprimer la clé", devDelQ: "Supprimer la clé perso ? Le bot revient au modèle public.", devOk: ms => "OK · " + ms + " s", devFail: "Échec", useTitle: "Usage clé", useCalls: "appels", useFails: "échecs", useEmpty: "Aucun usage cette semaine", useNote: "Uniquement ta clé perso, 7 derniers jours.", useBtn: "Usage de ma clé",
       winMin: "Réduire en petite fenêtre (continuer à utiliser l’appli)", winMax: "Plein écran", wipeBtn: "Supprimer toutes mes données", wipeQ1: "Supprimer tout ce que nous avons sur toi ? Tes conversations, ta mémoire et ton compte seront effacés, de façon irréversible.", wipeQ2: "Sûr ? Ensuite, c’est comme si tu n’avais jamais ouvert le chat.", wipeOk: "Continuer", wipeOk2: "Tout supprimer", wiped: "Toutes tes données ont été supprimées", memDelAll: "Supprimer toute la mémoire", memDelAllQ: "Supprimer tout ce dont je me souviens ? Cette action est irréversible.", memLeft: "Quitté", memDelOne: "Supprimer", memCount: n => n === 1 ? "1 élément" : n + " éléments",
       pv: "Aperçu", pvLoad: "Ouverture du document", pvPages: n => (n === 1 ? "1 page" : n + " pages"), pvPage: "Page", pvSlide: "Diapo", pvAsk: "Demander à Uri à propos du document", pvAskMsg: n => "Que dit « " + n + " » ? Résume-le brièvement.",
-      pvNo: "Ce fichier ne peut pas être affiché ici. Vous pouvez le télécharger.", pvBad: "La page ne s'est pas chargée. Touchez pour réessayer.", pvCtx: (n, p) => "Question sur : " + n + " · page " + p, pvTag: (n, p) => n + " · " + p, pvQuick: "Questions rapides sur le document", pvPhDoc: n => "Poser une question sur « " + n + " »…", pvFind: "Rechercher dans le document", pvFindPh: "Rechercher dans le document…", pvNone: "Aucun résultat", pvZin: "Agrandir", pvZout: "Réduire", pvGo: "Aller à la page", pvPh: "Poser une question sur le document…",
+      pvNo: "Ce fichier ne peut pas être affiché ici. Vous pouvez le télécharger.", pvBad: "La page ne s'est pas chargée. Touchez pour réessayer.", jkUri: "Uri", jkReveal: "C'est quoi la chute ?", jkTss: "Ba-dum-tss !", jkHa: ["ha", "haha", "hi", "mdr", "hahaha", "hihi"], jkEggT: "Tu as trouvé l'œuf de Pâques d'Uri !", jkSecT: "La blague secrète",
+      jkSecret: ["Pourquoi Uri gagne toujours à cache-cache ? Personne ne le trouve sur localhost.", "Qu'a dit Uri à Moodle le jour du rendu ? « Encore une minute. » Moodle : « 23:59:59. »", "Uri résume le semestre : peu importe le nombre de bugs, tant qu'il y a des fonctionnalités (et beaucoup de café)."],
+      pvCtx: (n, p) => "Question sur : " + n + " · page " + p, pvTag: (n, p) => n + " · " + p, pvQuick: "Questions rapides sur le document", pvPhDoc: n => "Poser une question sur « " + n + " »…", pvFind: "Rechercher dans le document", pvFindPh: "Rechercher dans le document…", pvNone: "Aucun résultat", pvZin: "Agrandir", pvZout: "Réduire", pvGo: "Aller à la page", pvPh: "Poser une question sur le document…",
       pvC: (n, p, many) => [{ l: "Résumer", t: "Résume « " + n + " » brièvement." }].concat(many ? [{ l: "Expliquer la page " + p, t: "Explique ce que dit la page " + p + " de « " + n + " »." }] : [], [{ l: "Points clés", t: "Quels sont les points clés de « " + n + " » ?" }, { l: "Questions d'entraînement", t: "Donne-moi quelques questions d'entraînement sur « " + n + " » pour vérifier que j'ai compris." }]),
       fileHint: "Touchez pour télécharger",dlDone: "Téléchargé", dlProg: (p, a, b) => p + " % · " + a + " sur " + b,
     },
@@ -1016,6 +1022,83 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
 .aiP.aiWide .aiM.me{max-width:min(72%,680px)}.aiP.aiWide .aiM.me .aiB{max-width:100%}
 .aiP:not(.aiWide) .aiM.ai{max-width:min(96%,606px)}.aiP:not(.aiWide) .aiM.ai .aiB{max-width:100%}
 /* an answer made only of cards has no bubble around it (a frame inside a frame): the cards are the answer */
+/* ---- jokes: Uri laughs. One timeline per card (--p is when the punchline lands); only transform and opacity move; a card outside the screen is paused */
+.aiJk{position:relative;overflow:hidden;padding:0;border-radius:20px;background:linear-gradient(160deg,color-mix(in srgb,var(--bc) 15%,var(--card)),var(--card) 72%);border:1px solid color-mix(in srgb,var(--bc) 34%,var(--line));cursor:pointer;-webkit-tap-highlight-color:transparent}
+.aiJkW{position:relative;padding:14px 14px 12px;min-height:96px}
+.aiJk:not(.on) *,.aiJk:not(.on) *::before,.aiJk:not(.on) *::after{animation-play-state:paused!important}
+.aiJkS{position:relative;font-weight:800;font-size:16.5px;line-height:1.45;animation:jkIn .45s ease-out both}
+.aiJkP{position:relative;margin-top:10px;font-weight:900;font-size:21px;line-height:1.35;color:var(--bc);opacity:0;animation:jkPop .6s var(--p,2s) cubic-bezier(.3,1.4,.5,1) both}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){.aiJkP{background:linear-gradient(120deg,var(--bc),color-mix(in srgb,var(--bc) 38%,#ff6fa5));-webkit-background-clip:text;background-clip:text;color:transparent}}
+.aiJkRow{display:flex;align-items:center;gap:12px;margin-top:10px;min-height:68px}
+.aiJkUri{position:relative;display:inline-block;flex:none;width:66px;height:66px;cursor:pointer;touch-action:manipulation}
+.aiJkUri svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.aiJkUri svg:first-child{animation:jkGone .12s var(--p,2s) forwards}
+.aiJkUri svg:last-child{opacity:0;animation:jkOn .01s var(--p,2s) both,jkShake .5s calc(var(--p,2s) + .1s) ease-in-out infinite;transform-origin:50% 70%}
+.aiJkUri.aiJkBounce{animation:jkBounce .5s ease-out}
+.aiFace .aiLaugh{fill:var(--uri-eye,color-mix(in srgb,var(--accent) 78%,#000))}.aiFace .aiTongue2{fill:#ff8fab}.aiFace .aiLidL{stroke-width:2.2}
+.aiFace .aiTear{fill:#7cc4ff;transform-box:fill-box;transform-origin:50% 0;animation:jkTear 1s ease-in infinite}.aiFace .aiTearR{animation-delay:.35s}
+.aiJkDr{display:flex;gap:6px;align-items:flex-end;animation:jkGone .15s var(--p,2s) forwards}
+.aiJkDr i{width:9px;height:9px;border-radius:50%;background:var(--bc);animation:jkDot .9s ease-in-out infinite}.aiJkDr i:nth-child(2){animation-delay:.15s}.aiJkDr i:nth-child(3){animation-delay:.3s}
+.aiJkB{margin-inline-start:auto;padding:7px 14px;border-radius:99px;border:1.5px solid var(--bc);background:transparent;color:var(--bc);font:inherit;font-size:13px;font-weight:750;cursor:pointer;animation:jkGone .2s var(--p,2s) forwards}
+.aiJkBu{position:absolute;inset-inline-start:50%;top:56%;width:0;height:0;pointer-events:none}
+.aiJkBu i{position:absolute;left:-6px;top:-6px;width:12px;height:12px;opacity:0;animation:jkBurst .9s var(--p,2s) ease-out both}
+.aiJkBu i svg{width:100%;height:100%;fill:#ffd166;display:block}.aiJkBu i:nth-child(3n+2) svg{fill:var(--bc)}.aiJkBu i:nth-child(3n) svg{fill:#ff6fa5}
+/* stage */
+.aiJk-stage{background:radial-gradient(120% 90% at 50% 0,#43307f 0,#171229 72%);color:#fff;border-color:#ffffff24}
+.aiJk-stage .aiJkW{padding:16px 17% 14px;text-align:center}
+.aiJk-stage .aiJkP{color:#ffd166;background:none;-webkit-text-fill-color:currentColor;text-shadow:0 2px 14px #0008}
+.aiJkCl,.aiJkCr{position:absolute;top:0;bottom:0;width:15%;background:repeating-linear-gradient(90deg,#c0143f 0 9px,#8f0e2f 9px 18px)}
+.aiJkCl{left:0;clip-path:polygon(0 0,100% 0,52% 100%,0 100%)}.aiJkCr{right:0;clip-path:polygon(0 0,100% 0,100% 100%,48% 100%)}
+.aiJkSp{position:absolute;left:18%;right:18%;top:0;bottom:0;background:linear-gradient(#ffffff3d,#ffffff00 85%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);animation:jkSpot .8s ease-out both;pointer-events:none}
+.aiJkSt{position:relative;display:flex;justify-content:center;margin-top:8px}
+.aiJk-stage .aiJkUri{width:78px;height:78px}
+.aiJkTss{position:absolute;inset-inline-end:2%;top:-6px;font-weight:900;font-size:17px;color:#fff;background:#e0457f;border-radius:10px;padding:2px 10px;transform-origin:center;opacity:0;animation:jkTss 1.2s var(--p,2s) ease-out both}
+/* laugh */
+.aiJk-laugh .aiJkW{display:flex;align-items:center;gap:12px}
+.aiJk-laugh .aiJkUri{width:84px;height:84px}
+.aiJk-laugh .aiJkTxt{flex:1;min-width:0}
+.aiJkHa{position:absolute;inset-inline-start:6px;top:4px;bottom:6px;width:92px;pointer-events:none}
+.aiJkHa i{position:absolute;bottom:34px;font-style:normal;font-weight:900;font-size:15px;color:var(--bc);opacity:0;animation:jkRise 1.9s calc(var(--p,1.3s) + var(--hd,0s)) ease-out infinite}
+/* knock: a dialogue */
+.aiJkK{display:flex;flex-direction:column;gap:7px}
+.aiJkMsg{max-width:84%;padding:8px 12px;border-radius:16px;font-size:15px;line-height:1.4;background:var(--card);border:1px solid var(--line);opacity:0;animation:jkPop .45s var(--d,0s) cubic-bezier(.3,1.4,.5,1) both}
+.aiJkMsg b{display:block;font-size:11.5px;color:var(--muted);font-weight:750}
+.aiJkMsg.a{align-self:flex-start;border-end-start-radius:5px}.aiJkMsg.b{align-self:flex-end;background:color-mix(in srgb,var(--bc) 18%,var(--card));border-end-end-radius:5px}
+.aiJkMsg.last{font-weight:850;border-color:var(--bc)}
+.aiJk-knock .aiJkUri{position:absolute;inset-inline-end:10px;bottom:8px;width:52px;height:52px}
+.aiJk-knock .aiJkW{padding-bottom:62px}
+/* rofl */
+.aiJkFl{position:relative;display:flex;align-items:center;gap:6px;margin-top:6px;min-height:92px}
+.aiJk-rofl .aiJkUri{width:76px;height:76px;animation:jkRoll 1.2s .3s cubic-bezier(.2,.7,.3,1) both}
+.aiJk-rofl .aiJkUri svg:last-child{animation:jkOn .01s var(--p,1.7s) both,jkRock .55s calc(var(--p,1.7s) + .1s) ease-in-out infinite}
+.aiJkP.sign{margin:0;flex:1;padding:8px 12px;border-radius:14px;background:color-mix(in srgb,var(--bc) 14%,var(--card));-webkit-text-fill-color:currentColor;color:var(--bc);transform-origin:20% 60%}
+.aiJkGnd{position:absolute;inset-inline:14px;bottom:10px;height:3px;border-radius:3px;background:color-mix(in srgb,var(--bc) 30%,transparent)}
+/* the Easter egg: the card goes rainbow, Uri spins, and a secret joke appears */
+.aiJkEgg{animation:jkRainbow 2.4s linear infinite;border-color:#ff6fa5}
+.aiJkEgg .aiJkUri{animation:jkSpin 1s ease-in-out 2}
+.aiJkSec{position:relative;margin-top:12px;padding:10px 12px;border-radius:14px;border:1.5px dashed var(--bc);background:color-mix(in srgb,var(--bc) 10%,transparent);display:flex;flex-direction:column;gap:3px;animation:jkIn .5s ease-out both}
+.aiJkSec b{font-size:12.5px;color:var(--bc)}.aiJkSec span{font-size:15px;font-weight:700;line-height:1.45}
+/* a joke seen before (or no motion): finished and still */
+.aiJkDone *,.aiJkDone *::before,.aiJkDone *::after{animation:none!important}
+.aiJkDone .aiJkP,.aiJkDone .aiJkMsg{opacity:1}
+.aiJkDone .aiJkUri svg:first-child{opacity:0}.aiJkDone .aiJkUri svg:last-child{opacity:1}
+.aiJkDone .aiJkDr,.aiJkDone .aiJkB,.aiJkDone .aiJkBu,.aiJkDone .aiJkTss,.aiJkDone .aiJkHa{display:none}
+@keyframes jkIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes jkPop{0%{opacity:0;transform:scale(.55) rotate(-4deg)}60%{opacity:1;transform:scale(1.1) rotate(2deg)}100%{opacity:1;transform:none}}
+@keyframes jkGone{to{opacity:0;visibility:hidden}}
+@keyframes jkOn{from{opacity:0}to{opacity:1}}
+@keyframes jkShake{0%,100%{transform:translate(0,0) rotate(0)}15%{transform:translate(-2px,-3px) rotate(-7deg)}35%{transform:translate(2px,1px) rotate(6deg)}55%{transform:translate(-2px,-2px) rotate(-5deg)}75%{transform:translate(2px,0) rotate(5deg)}}
+@keyframes jkDot{0%,80%,100%{transform:translateY(0);opacity:.35}40%{transform:translateY(-7px);opacity:1}}
+@keyframes jkRise{0%{opacity:0;transform:translateY(0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translateY(-84px) scale(1.2)}}
+@keyframes jkBurst{0%{opacity:1;transform:translate(0,0) scale(.4)}100%{opacity:0;transform:translate(var(--bx),var(--by)) scale(1.15)}}
+@keyframes jkRoll{from{transform:translateX(-130%) rotate(-540deg)}to{transform:none}}
+@keyframes jkRock{0%,100%{transform:rotate(-12deg) translateY(0)}50%{transform:rotate(12deg) translateY(-3px)}}
+@keyframes jkSpot{from{opacity:0}to{opacity:1}}
+@keyframes jkTss{0%{opacity:0;transform:scale(.4) rotate(-12deg)}22%{opacity:1;transform:scale(1.25) rotate(6deg)}70%{opacity:1;transform:scale(1) rotate(-3deg)}100%{opacity:0;transform:scale(1.1) translateY(-8px)}}
+@keyframes jkTear{0%{opacity:0;transform:translateY(-1px) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translateY(5px) scale(1)}}
+@keyframes jkBounce{0%{transform:scale(1)}30%{transform:scale(1.25) rotate(-8deg)}60%{transform:scale(.92) rotate(6deg)}100%{transform:scale(1)}}
+@keyframes jkSpin{to{transform:rotate(720deg) scale(1.1)}}
+@keyframes jkRainbow{to{filter:hue-rotate(360deg)}}
 .aiM.ai .aiB:has(> .aiUi .aiBk):not(:has(> p, > ul, > ol, > pre)){background:none;border:0;box-shadow:none;padding:0;border-radius:0}      /* only an answer that is nothing but cards (the quick-reply buttons are not a card, and text keeps its bubble) */
 /* ---- a document: the eye button beside the download card, and the preview window */
 .aiFw{display:flex;align-items:stretch;gap:8px;width:100%;max-width:370px;margin:9px 0 2px}
@@ -1227,7 +1310,8 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
     const heart = x => '<path class="aiHeart" d="M' + x + ' 21.9c-3.5-2.5-4.9-4.4-2.6-6 1.1-.7 2.3-.2 2.6.9.3-1.1 1.5-1.6 2.6-.9 2.3 1.6.9 3.5-2.6 6z"/>';
     const st = mood === "think" ? ' style="--ex:1.1px;--ey:-1.1px"' : "", w = mood === "wow" ? 1.12 : 1;
     let l, r;
-    if (mood === "wink") { l = ell(14.8, "aiEyeL", 1); r = arc(25.2); }
+    if (mood === "laugh" || mood === "lol") { const cr = x => '<path class="aiLid aiLidL" d="M' + (x - 2.9) + ' 20.4q2.9-5.2 5.8 0"/>'; l = cr(14.6); r = cr(25.4); }
+    else if (mood === "wink") { l = ell(14.8, "aiEyeL", 1); r = arc(25.2); }
     else if (mood === "winkl") { l = arc(14.8); r = ell(25.2, "aiEyeR", 1); }
     else if (mood === "smile") { l = arc(14.8); r = arc(25.2); }
     else if (mood === "love") { l = heart(14.8); r = heart(25.2); }
@@ -1236,6 +1320,7 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
     return '<g class="aiEyes"' + st + ">" + l + r + "</g>";
   }
   function uriMouth(mood) {
+    if (mood === "laugh" || mood === "lol") return '<path class="aiLaugh" d="M12.6 23.4q7.4 1 14.8 0q-.4 8.8-7.4 8.8t-7.4-8.8z"/><ellipse class="aiTongue2" cx="20" cy="29.9" rx="3.3" ry="1.8"/>';
     if (mood === "wow") return '<ellipse class="aiMouthF" cx="20" cy="26.3" rx="1.9" ry="2.5"/>';
     if (mood === "think") return '<path class="aiSmile" d="M16.2 26.2q1.9-1.6 3.8 0t3.8 0"/>';
     if (mood === "wink" || mood === "winkl" || mood === "smile" || mood === "love") return '<path class="aiSmile" d="M14.4 24q5.6 5.2 11.2 0"/>';
@@ -1254,11 +1339,11 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
     const c = uriMerge(cfg), opt = o || {}, mood = opt.mood || "happy", out = opt.outfit || uriOutfit(c), dead = !!opt.dead, th = uriTheme(c);
     const acc = k => (k && URI_ACC[k] ? URI_ACC[k](c) : "");
     const st = "--uri-body:" + (uriHex(th && th.body) || uriHex(c.body) || "#ffffff") + ";--bd:" + ((Math.random() * 3.5 + 0.6).toFixed(1)) + "s";
-    let x = '<svg class="aiFace' + (dead ? " aiDeadFace" : "") + '" viewBox="0 0 40 40" aria-hidden="true" focusable="false" data-uri="' + (opt.kind || "main") + '"' + (dead ? "" : " data-blink") + ' style="' + st + '">';
+    let x = '<svg class="aiFace' + (dead ? " aiDeadFace" : "") + '" viewBox="0 0 40 40" aria-hidden="true" focusable="false" data-uri="' + (opt.kind || "main") + '"' + (dead || mood === "laugh" || mood === "lol" ? "" : " data-blink") + ' style="' + st + '">';
     x += '<path class="aiBub" d="' + URI_BUBBLE + '"/>';
     if (dead) {
       x += '<path class="aiX" d="M12.4 16.4l4.8 4.8M17.2 16.4l-4.8 4.8M22.8 16.4l4.8 4.8M27.6 16.4l-4.8 4.8"/><path class="aiMouth" d="M14.6 26.2q1.6-2.4 3.2 0t3.2 0 3.2 0"/><path class="aiTongue" d="M22.2 26.4v2.2a1.5 1.5 0 0 0 3 0v-2.2z"/>';
-    } else x += uriEyes(mood) + uriMouth(mood);
+    } else x += uriEyes(mood) + uriMouth(mood) + (mood === "lol" ? '<path class="aiTear aiTearL" d="M10.6 22.2q-2.3 3.2 0 4.4 2.3-1.2 0-4.4z"/><path class="aiTear aiTearR" d="M29.4 22.2q-2.3 3.2 0 4.4 2.3-1.2 0-4.4z"/>' : "");
     x += acc(out.face) + acc(out.neck) + acc(out.hat);
     if (!dead && c.spark) x += '<path class="aiSpark" d="M33.5 1.5l1.5 3.9 3.9 1.5-3.9 1.5-1.5 3.9-1.5-3.9-3.9-1.5 3.9-1.5z"/>';
     return x + "</svg>";
@@ -1418,6 +1503,60 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
       c.querySelectorAll("button").forEach(btn => { const k = qkKey(btn.dataset.qk || btn.textContent); if (!k || seen.has(k)) btn.remove(); else seen.add(k); });
       if (!c.querySelector("button")) c.remove();
     });
+    jokeInit(root);
+  }
+  /* ------------------------------------------------------------ jokes: Uri laughs. Five styles (the bot picks by the joke), all CSS animations on one timeline (transform and opacity only):
+     reveal (drums, then the punchline pops), stage (spotlight and curtains, a rimshot), laugh (Uri cracks up, ha-ha floats up), knock (a dialogue, line by line), rofl (Uri rolls on the floor).
+     A card plays when it is on screen (and stops when it is not); a joke that was already seen is shown finished and still; a tap on the card jumps to the punchline; five quick taps on Uri: an Easter egg. */
+  const JK_SEEN = new Set((() => { try { const a = LS.get("aiJkSeen", []); return Array.isArray(a) ? a : []; } catch (e) { return []; } })());
+  const jkRemember = id => { if (!id || JK_SEEN.has(id)) return; JK_SEEN.add(id); try { LS.set("aiJkSeen", [...JK_SEEN].slice(-80)); } catch (e) {} };
+  const jkId = t => { let h = 5381; for (let i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
+  const JK_STAR = '<svg viewBox="0 0 10 10"><path d="M5 0l1.2 3.8L10 5 6.2 6.2 5 10 3.8 6.2 0 5l3.8-1.2z"/></svg>';
+  const jkBurst = () => { let h = ""; for (let i = 0; i < 10; i++) { const a = Math.PI * 2 * i / 10, d = 44 + (i % 3) * 14; h += '<i style="--bx:' + Math.round(Math.cos(a) * d) + "px;--by:" + Math.round(Math.sin(a) * d) + 'px">' + JK_STAR + "</i>"; } return '<span class="aiJkBu" aria-hidden="true">' + h + "</span>"; };
+  const jkFaces = () => '<span class="aiJkUri" role="img" aria-label="' + esc2(tx("jkUri")) + '">' + uriSVG(URI_CFG, { mood: "happy", kind: "joke" }) + uriSVG(URI_CFG, { mood: "lol", kind: "joke" }) + "</span>";
+  function jokeHTML(b) {
+    const st = ["reveal", "stage", "laugh", "knock", "rofl"].includes(b.s) ? b.s : "reveal", lines = Array.isArray(b.it) ? b.it : [];
+    const setup = esc2(b.ti || ""), punch = esc2(b.tx || ""), id = jkId((b.ti || "") + "|" + (b.tx || "") + "|" + lines.map(l => l.l).join("|"));
+    let p = { reveal: 2.1, stage: 2.4, laugh: 1.3, knock: 0.4 + lines.length * 1.15, rofl: 1.7 }[st], inner = "";
+    if (st === "reveal") inner = '<div class="aiJkS" dir="auto">' + setup + '</div><div class="aiJkRow">' + jkFaces() + '<span class="aiJkDr" aria-hidden="true"><i></i><i></i><i></i></span><button type="button" class="aiJkB">' + esc2(tx("jkReveal")) + '</button></div><div class="aiJkP" dir="auto">' + punch + "</div>" + jkBurst();
+    else if (st === "stage") inner = '<i class="aiJkCl"></i><i class="aiJkCr"></i><i class="aiJkSp"></i><div class="aiJkS" dir="auto">' + setup + '</div><div class="aiJkP" dir="auto">' + punch + '</div><div class="aiJkSt">' + jkFaces() + '<span class="aiJkTss" aria-hidden="true">' + esc2(tx("jkTss")) + "</span></div>" + jkBurst();
+    else if (st === "laugh") { const ha = tx("jkHa"); inner = jkFaces() + '<div class="aiJkTxt"><div class="aiJkS" dir="auto">' + setup + '</div><div class="aiJkP" dir="auto">' + punch + '</div></div><span class="aiJkHa" aria-hidden="true">' + ha.map((w, i) => '<i style="left:' + (4 + i * 14) + "%;--hd:" + (i * 0.37).toFixed(2) + 's">' + esc2(w) + "</i>").join("") + "</span>"; }
+    else if (st === "knock") inner = '<div class="aiJkK">' + lines.map((m, i) => '<div class="aiJkMsg ' + (i % 2 ? "b" : "a") + (i === lines.length - 1 ? " last" : "") + '" style="--d:' + (0.2 + i * 1.15).toFixed(2) + 's">' + (m.w ? "<b>" + esc2(m.w) + "</b>" : "") + "<span>" + esc2(m.l) + "</span></div>").join("") + "</div>" + jkFaces();
+    else inner = '<div class="aiJkS" dir="auto">' + setup + '</div><div class="aiJkFl">' + jkFaces() + '<div class="aiJkP sign" dir="auto">' + punch + "</div></div><i class=\"aiJkGnd\"></i>" + jkBurst();
+    return uiBk(b, "aiJk aiJk-" + st, '<div class="aiJkW" data-jk="' + id + '" style="--p:' + p.toFixed(2) + 's">' + inner + "</div>", false);
+  }
+  const jkReduced = () => document.body.classList.contains("calm") || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const jkIO = typeof IntersectionObserver === "function" ? new IntersectionObserver(es => es.forEach(en => { if (!en.target.isConnected) { jkIO.unobserve(en.target); return; } en.target.classList.toggle("on", en.isIntersecting && en.intersectionRatio >= 0.35); }), { threshold: [0, 0.35, 0.7] }) : null;
+  function jokeInit(root) {
+    if (!root || !root.querySelectorAll) return;
+    root.querySelectorAll(".aiJk").forEach(c => {
+      if (c._ji) return; c._ji = 1;
+      const w = c.querySelector("[data-jk]"), id = w ? w.dataset.jk : "";
+      if (jkReduced() || JK_SEEN.has(id)) { c.classList.add("aiJkDone"); return; }                          // seen before (or no motion): shown finished and still
+      const end = c.querySelector(".aiJkP") || c.querySelector(".aiJkMsg.last");
+      if (end) end.addEventListener("animationend", ev => { if (/^jk(Pop|In)$/.test(ev.animationName)) jkRemember(id); }, { once: false });
+      if (jkIO) jkIO.observe(c); else c.classList.add("on");
+    });
+  }
+  function jokeSkip(c) {                                                  // a tap: straight to the punchline
+    if (!c || c.classList.contains("aiJkDone")) return;
+    try { c.getAnimations({ subtree: true }).forEach(a => { try { const t = a.effect && a.effect.getComputedTiming(); if (t && t.iterations !== Infinity) a.finish(); } catch (e) {} }); } catch (e) {}
+    const w = c.querySelector("[data-jk]"); if (w) jkRemember(w.dataset.jk);
+  }
+  function jokeTap(face) {                                                // five quick taps on Uri: the Easter egg
+    const c = face.closest(".aiJk"); if (!c) return;
+    face.classList.remove("aiJkBounce"); void face.offsetWidth; face.classList.add("aiJkBounce");
+    const now = Date.now(); c._tp = (c._tp || []).filter(t => now - t < 3000); c._tp.push(now);
+    if (c._tp.length >= 5) { c._tp = []; jokeEgg(c); }
+  }
+  function jokeEgg(c) {
+    if (c.classList.contains("aiJkEgg")) return;
+    jokeSkip(c); c.classList.remove("aiJkDone"); c.classList.add("aiJkEgg", "on");
+    const list = tx("jkSecret"), sec = document.createElement("div"); sec.className = "aiJkSec"; sec.setAttribute("dir", "auto");
+    sec.innerHTML = "<b>" + esc2(tx("jkSecT")) + "</b><span>" + esc2(list[Math.floor(Math.random() * list.length)] || "") + "</span>" + jkBurst();
+    (c.querySelector(".aiJkW") || c).appendChild(sec);
+    try { LS.set("aiEgg", (+LS.get("aiEgg", 0) || 0) + 1); } catch (e) {}
+    try { if (typeof toast === "function") toast(tx("jkEggT"), 3200); } catch (e) {}
   }
   function pollHTML(kind, body) {
     const parts = body.split("|").map(x => x.trim()).filter(Boolean);
@@ -1780,6 +1919,7 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
         const L = ul(), addr = esc2(b.tx);
         return uiBk(b, "aiLoc", '<div class="aiLocH">' + uiIc(b.ic || "pin") + "<div><b>" + esc2(b.ti || b.tx) + "</b>" + (b.su ? "<small>" + esc2(b.su) + "</small>" : "") + (b.ti ? "<small>" + addr + "</small>" : "") + '</div></div><div class="aiLocA"><button type="button" class="aiAc" data-act="waze" data-v="' + addr + '">' + uiIc("nav") + "<span><i>" + esc2(L.waze) + '</i></span></button><button type="button" class="aiAc" data-act="maps" data-v="' + addr + '">' + uiIc("pin") + "<span><i>" + esc2(L.maps) + '</i></span></button><button type="button" class="aiAcC" data-act="copy" data-v="' + addr + '" aria-label="' + esc2(L.copy) + '">' + uiIc("copy") + "</button></div>", false);
       }
+      case "joke": return jokeHTML(b);
       case "quote": return uiBk(b, "aiQt " + (b.s || "quote"), (b.s === "definition" ? "<b>" + esc2(b.su || b.ti || "") + "</b><p>" + esc2(b.tx) + "</p>" : "<p>" + esc2(b.tx) + "</p>" + (b.su || b.ti ? "<small>" + esc2(b.su || b.ti) + "</small>" : "")), false);
       case "summary": return uiBk(b, "aiSm " + (b.s || "card"), (b.ti ? "<b>" + (b.ic ? uiIc(b.ic) : "") + esc2(b.ti) + "</b>" : "") + (b.tx ? "<p>" + esc2(b.tx) + "</p>" : "") + (it.length ? "<ul>" + it.map(x => "<li>" + esc2(x.l) + (x.d ? "<small>" + esc2(x.d) + "</small>" : "") + "</li>").join("") + "</ul>" : ""), false);
       case "heading": return uiBk(b, "aiHg " + (b.s || "plain"), (b.ic ? uiIc(b.ic) : "") + "<div><b>" + esc2(b.ti) + "</b>" + (b.tx ? "<small>" + esc2(b.tx) + "</small>" : "") + "</div>", false);
@@ -1822,7 +1962,7 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
     setTimeout(() => { try { document.querySelectorAll(".aiUi.fresh").forEach(x => x.classList.remove("fresh")); } catch (e) {} }, 2200);
     return '<div class="aiUi fresh">' + blocks.map(uiBlock).join("") + "</div>";
   };
-  const uiPlain = blocks => blocks.map(b => (b.ti ? b.ti + ":\n" : "") + (b.tx || "") + (b.it || []).map(it => "- " + (it.n || it.l || "") + (it.c ? " (" + it.c + ")" : "") + (it.t ? " " + new Date(it.t * 1000).toLocaleString(dlt().loc) : "") + (it.v ? ": " + it.v : "")).join("\n")).join("\n\n");
+  const uiPlain = blocks => blocks.map(b => (b.ti ? b.ti + ":\n" : "") + (b.tx || "") + (b.it || []).map(it => "- " + (it.n || (it.w ? it.w + ": " : "") + (it.l || "")) + (it.c ? " (" + it.c + ")" : "") + (it.t ? " " + new Date(it.t * 1000).toLocaleString(dlt().loc) : "") + (it.v ? ": " + it.v : "")).join("\n")).join("\n\n");
   // the countdowns tick by themselves
   setInterval(() => {
     try { document.querySelectorAll(".aiUi [data-due]").forEach(el => { const v = dlRel(+el.dataset.due, el.dataset.long === "1"); if (el.textContent !== v) el.textContent = v; }); } catch (e) {}
@@ -3129,6 +3269,8 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
       }
       const u = e.target.closest("[data-undo]"); if (u) { undoMem(u.dataset.undo); return; }
       const mc = e.target.closest(".aiMemChip"); if (mc && !mc.classList.contains("undone")) { openMemory(); return; }
+      const jf = e.target.closest(".aiJkUri"); if (jf) { jokeTap(jf); return; }
+      const jc = e.target.closest(".aiJk"); if (jc && !e.target.closest(".aiJkSec")) { jokeSkip(jc); return; }
       const pvb = e.target.closest(".aiFv"); if (pvb) { openPreview(pvb); return; }
       const cite = e.target.closest(".aiCite"); if (cite) { openDoc({ ref: cite.dataset.ref, name: cite.dataset.name, page: +cite.dataset.p, from: cite }); return; }
       const f = e.target.closest(".aiFile"); if (f) { downloadFile(f); return; }
@@ -3818,7 +3960,7 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
     _uriCfg() { return URI_CFG; },
     _show(list) { build(); panel.hidden = false; panel.classList.add("on"); document.documentElement.classList.add("aiOn"); msgs = list || []; applyTexts(); renderMsgs(); fit(true); },     // for tests only: the real chat window with these messages
     _rail(list) { railList = list || []; drawRail(); },
-    _preview(src) { build(); return md(src); },                // for the admin app's design gallery: the same drawing code the students get
+    _preview(src) { build(); return md(src); }, _jokes(root) { jokeInit(root); },                // for the admin app's design gallery: the same drawing code the students get
     _demo() { return demoGate(); },                      // for tests only: render a message text the way the chat does
   };
 })();

@@ -72,6 +72,7 @@ function frameFor(html, width, noZoom) {
   const M = document.createElement("div"); M.className = "aiM ai";
   const av = document.createElement("div"); av.className = "aiAv"; const B = document.createElement("div"); B.className = "aiB"; B.dir = "auto"; B.innerHTML = html;
   M.appendChild(av); M.appendChild(B); Ms.appendChild(M); P.appendChild(Ms); box.appendChild(P);
+  try { window.AIChat._jokes && window.AIChat._jokes(B); } catch (e) {}                 // a joke card plays when it is on screen
   return box;
 }
 
