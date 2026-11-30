@@ -890,7 +890,15 @@ html[dir=rtl] .aiSd .aiSendI{transform:scaleX(-1)}
 /* the face's life: both eyes blink now and then; the wink closes the right eye and lifts the smile, with a little tilt and a twinkle */
 .aiSplash .aiEye,.aiSplash .aiSmile{transform-box:fill-box;transform-origin:center}
 .aiSplash .aiEye{animation:aiBlink 3.6s 1.5s infinite}
+.aiSplash.aiWink .aiEyeR{animation:aiWinkEye .66s ease-in-out both}
+.aiSplash.aiWink .aiSmile{animation:aiWinkSmile .66s ease-in-out both}
+.aiSplash.aiWink .aiFaceBig svg{transform-origin:50% 60%;animation:aiTilt .66s ease-in-out both}
+html .aiSplash.aiWink .aiSpark{animation:aiPop .66s ease-out both}
 @keyframes aiBlink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes aiWinkEye{0%{transform:scaleY(1)}30%,72%{transform:scaleY(.1) translateY(.5px)}100%{transform:scaleY(1)}}
+@keyframes aiWinkSmile{0%{transform:none}30%,72%{transform:scale(1.18,1.14) translateY(-.4px)}100%{transform:none}}
+@keyframes aiTilt{0%,100%{transform:rotate(0)}32%,70%{transform:rotate(-5deg)}}
+@keyframes aiPop{0%{transform:scale(1) rotate(0)}40%{transform:scale(1.9) rotate(25deg)}100%{transform:scale(1) rotate(0)}}
 /* the opening animation is three parts chosen in the admin app: how the face ENTERS (data-entry), what it DOES (the expressions are swapped in by the script), what floats AROUND it (.aiAmb) */
 .aiFace .aiHeart{fill:#ff5c8a}
 .aiSplTx.aiHi2{color:#fff;font-size:20px;font-weight:800;line-height:1.35;text-shadow:0 2px 14px #0009;max-width:86%}
@@ -1192,7 +1200,7 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
   const URI_ENTRIES = ["pop"], URI_FACES = ["wink"], URI_AMBS = ["none"];       // one opening animation for now (the classic one); more are added here later
   const URI_DEF = {
     v: 3, body: "#ffffff", spark: true, tag: "AI", outfit: { hat: "", face: "", neck: "" }, themes: [],
-    intro: { enabled: true, mode: "fixed", fixed: "pop-wink-none", pool: [], bg: "", min: 1.6, text: { he: [], en: [], fr: [] } },
+    intro: { enabled: true, mode: "fixed", fixed: "pop-wink-none", pool: [], bg: "", min: 1.35, text: { he: [], en: [], fr: [] } },
   };
   const uriAnimOk = id => { const p = String(id || "").split("-"); return p.length === 3 && URI_ENTRIES.includes(p[0]) && URI_FACES.includes(p[1]) && URI_AMBS.includes(p[2]); };
   const uriMerge = c => {
@@ -1304,24 +1312,17 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
     const [entry, face, amb] = id.split("-");
     const lines = t => { const l = t && (t[lg] && t[lg].length ? t[lg] : t.he); return Array.isArray(l) ? l.filter(Boolean) : []; };
     const own = th ? lines(th.text) : [];
-    return { id, entry, face, amb, bg: uriHex(I.bg), min: Math.max(1200, Math.min(6000, (Number(I.min) || 1.6) * 1000)), text: uriPick(own.length ? own : lines(I.text)) || "", enabled: I.enabled !== false };
+    return { id, entry, face, amb, bg: uriHex(I.bg), min: Math.max(1200, Math.min(6000, (Number(I.min) || 1.35) * 1000)), text: uriPick(own.length ? own : lines(I.text)) || "", enabled: I.enabled !== false };
   }
-  // what the face does, and when (ms after the start): each step swaps in the face of that expression
-  const URI_FACE_PLAN = { wink: [[950, "wink"], [1850, "happy"]] };
-  // plays a plan on a splash element (the real one in the chat, or the admin's preview): entry, the face's expressions, what floats around it, the line of text
+  // plays a plan on a splash element (the real one in the chat, or the admin's preview): the classic wink (CSS: the right eye closes, the smile lifts, a small tilt, the star pops)
+  // at 0.98 s for 0.7 s, and the line of text. More animations are added here later: a new entry / face / ambient is a case here and its CSS.
   function uriIntroRun(sp, plan, at, setText, cfg) {
     sp.dataset.entry = plan.entry; sp.dataset.face = plan.face;
     if (plan.bg) sp.style.setProperty("--aibg", plan.bg); else sp.style.removeProperty("--aibg");
-    const fb = sp.querySelector(".aiFaceBig");
-    const swap = mood => {
-      const cur = fb && fb.querySelector("svg.aiFace:not(.aiDeadFace)"); if (!cur) return;
-      const t = document.createElement("template"); t.innerHTML = uriSVG(cfg || URI_CFG, { mood, kind: "intro" }); if (t.content.firstChild) cur.replaceWith(t.content.firstChild);
-    };
-    swap("happy");
-    (URI_FACE_PLAN[plan.face] || []).forEach(([ms, mood]) => at(ms, () => swap(mood)));
+    sp.classList.remove("aiWink");
+    at(980, () => sp.classList.add("aiWink")); at(980 + 700, () => sp.classList.remove("aiWink"));
     if (plan.text) at(900, () => setText(plan.text, true));
-    const last = (URI_FACE_PLAN[plan.face] || []).reduce((m, s) => Math.max(m, s[0]), 0);
-    return Math.max(plan.min, last + 650);                                  // how long the animation must stay, so its last expression is always seen
+    return plan.min;                                                        // how long the animation stays: the wink is still on when the screen fades into the chat
   }
   const I_X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   const I_HIST = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>';
