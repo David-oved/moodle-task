@@ -19,7 +19,7 @@
       s1: "מה המטלות הפתוחות שלי?", s2: "מה המועדים הקרובים שלי?", s3: "איך הציונים שלי בקורסים?",
       ph: "כתוב שאלה…", send: "שלח", stop: "עצור", close: "סגור", more: "עוד", hist: "שיחות קודמות", newc: "שיחה חדשה", back: "חזרה לשיחה",
       note: "AI עלול לטעות. כדאי לוודא פרטים חשובים ב-Moodle.", histEmpty: "עדיין אין שיחות קודמות", histNone: "שיחה ללא כותרת",
-      connecting: "מתחבר…", wake: "השרת מתעורר, זה יכול לקחת עד דקה…", retry: "נסה שוב", cut: "(התשובה נקטעה)",
+      connecting: "מתחבר…", queue: n => `הבוט עמוס כרגע, אתה במקום ${n} בתור`, busyRetry: n => `הבוט עמוס כרגע, מנסה שוב בעוד ${n} שניות`, wake: "השרת מתעורר, זה יכול לקחת עד דקה…", retry: "נסה שוב", cut: "(התשובה נקטעה)",
       errNet: "אין חיבור לשרת כרגע. נסה שוב בעוד רגע.", errMoodle: "החיבור ל-Moodle פג. התחבר מחדש בהגדרות ונסה שוב.",
       errRate: "יותר מדי הודעות בזמן קצר. נסה שוב בעוד רגע.", errGen: "משהו השתבש. נסה שוב.", errLoad: "לא הצלחתי לטעון את השיחה.",
       copy: "העתק", copied: "הועתק", share: "שתף", selectTxt: "בחר טקסט", reuse: "ערוך ושלח שוב", msgMenu: "אפשרויות להודעה",
@@ -51,7 +51,7 @@
       s1: "What are my open assignments?", s2: "What are my upcoming deadlines?", s3: "How are my grades in my courses?",
       ph: "Type a question…", send: "Send", stop: "Stop", close: "Close", more: "More", hist: "Earlier chats", newc: "New chat", back: "Back to the chat",
       note: "AI can make mistakes. Check important details in Moodle.", histEmpty: "No earlier chats yet", histNone: "Untitled chat",
-      connecting: "Connecting…", wake: "The server is waking up, this can take up to a minute…", retry: "Try again", cut: "(the answer was cut off)",
+      connecting: "Connecting…", queue: n => `Uri is busy right now, you are number ${n} in line`, busyRetry: n => `Uri is busy right now, trying again in ${n} s`, wake: "The server is waking up, this can take up to a minute…", retry: "Try again", cut: "(the answer was cut off)",
       errNet: "Can’t reach the server right now. Try again in a moment.", errMoodle: "The Moodle connection expired. Reconnect in Settings and try again.",
       errRate: "Too many messages in a short time. Try again in a moment.", errGen: "Something went wrong. Try again.", errLoad: "Couldn’t load the chat.",
       copy: "Copy", copied: "Copied", share: "Share", selectTxt: "Select text", reuse: "Edit and resend", msgMenu: "Message options",
@@ -83,7 +83,7 @@
       s1: "Quels sont mes devoirs en cours ?", s2: "Quelles sont mes prochaines échéances ?", s3: "Comment sont mes notes dans mes cours ?",
       ph: "Écrivez une question…", send: "Envoyer", stop: "Arrêter", close: "Fermer", more: "Plus", hist: "Conversations précédentes", newc: "Nouvelle conversation", back: "Retour à la conversation",
       note: "L’IA peut se tromper. Vérifiez les détails importants dans Moodle.", histEmpty: "Aucune conversation précédente", histNone: "Conversation sans titre",
-      connecting: "Connexion…", wake: "Le serveur se réveille, cela peut prendre jusqu’à une minute…", retry: "Réessayer", cut: "(la réponse a été coupée)",
+      connecting: "Connexion…", queue: n => `Uri est très sollicité, tu es numéro ${n} dans la file`, busyRetry: n => `Uri est très sollicité, nouvel essai dans ${n} s`, wake: "Le serveur se réveille, cela peut prendre jusqu’à une minute…", retry: "Réessayer", cut: "(la réponse a été coupée)",
       errNet: "Impossible de joindre le serveur pour le moment. Réessayez dans un instant.", errMoodle: "La connexion à Moodle a expiré. Reconnectez-vous dans les réglages et réessayez.",
       errRate: "Trop de messages en peu de temps. Réessayez dans un instant.", errGen: "Une erreur s’est produite. Réessayez.", errLoad: "Impossible de charger la conversation.",
       copy: "Copier", copied: "Copié", share: "Partager", selectTxt: "Sélectionner le texte", reuse: "Modifier et renvoyer", msgMenu: "Options du message",
@@ -2118,6 +2118,7 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
   function onStreamEvent(ai, e) {
     if (!e) return;
     if (e.s === "mem") { (ai.mem = ai.mem || []).push(e); return; }                              // the note under the answer says it
+    if (e.s === "queue") { ai.stepQ = []; clearTimeout(ai.stepTm); ai.stepTm = 0; ai.status = tx("queue", e.n); paintAct(ai); return; }       // the line to the model is long: the student's place
     if (e.s === "kb") { setActivity(ai, tx("stKb")); return; }
     if (e.s === "moodle") { setActivity(ai, tx("stMoodle")); return; }
     if (e.s === "kbdone") { if (e.t) setActivity(ai, tx("stFound", e.t)); return; }
@@ -2911,12 +2912,29 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
         if (!r.ok) throw new AiErr(errKind(r));
         conv = (await r.json()).id; LS.set("aiConv", conv);
       }
-      let res = await call("/api/chat/stream/v2", { method: "POST", ctl: myCtl, timeout: 95000, body: { conversation_id: conv, question: text, moodle_token: M.token || null, status: true, ctx: ctx || undefined, lang: lang() } });
+      // the server answers 429 (with the seconds to wait) when too many students write at once: say so, count down and try again by itself, a few times
+      const busyWait = secs => new Promise((ok, no) => {
+        let n = secs;
+        const tick = () => {
+          if (myCtl.signal.aborted) { no(new DOMException("Aborted", "AbortError")); return; }
+          if (n <= 0) { ok(); return; }
+          clearTimeout(wake); ai.stepQ = []; clearTimeout(ai.stepTm); ai.stepTm = 0; ai.status = tx("busyRetry", n); paintAct(ai); n--; setTimeout(tick, 1000);
+        };
+        tick();
+      });
+      const chatCall = async () => {
+        for (let k = 0; ; k++) {
+          const r = await call("/api/chat/stream/v2", { method: "POST", ctl: myCtl, timeout: 95000, body: { conversation_id: conv, question: text, moodle_token: M.token || null, status: true, ctx: ctx || undefined, lang: lang() } });
+          if (r.status !== 429 || k >= 4) return r;
+          await busyWait(Math.max(2, Math.min(30, parseInt(r.headers.get("Retry-After"), 10) || 6)));
+        }
+      };
+      let res = await chatCall();
       if (res.status === 404) {                // the conversation is gone on the server: start a new one and send again
         const r = await call("/api/conversations", { method: "POST" });
         if (!r.ok) throw new AiErr(errKind(r));
         conv = (await r.json()).id; LS.set("aiConv", conv);
-        res = await call("/api/chat/stream/v2", { method: "POST", ctl: myCtl, timeout: 95000, body: { conversation_id: conv, question: text, moodle_token: M.token || null, status: true, ctx: ctx || undefined, lang: lang() } });
+        res = await chatCall();
       }
       if (!res.ok) throw new AiErr(errKind(res));
       clearTimeout(wake); setStatus();
