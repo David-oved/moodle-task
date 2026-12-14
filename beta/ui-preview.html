@@ -113,6 +113,14 @@ addEventListener("message", e => {
     if (!document.getElementById("uIntro")) renderUri(e.data.cfg || {}, e.data.labels || {}); else playIntro(e.data.cfg || {}, String(e.data.id || ""));
     return;
   }
+  if (e.data.t === "scene" && window.AIChat && window.AIChat._scene) {      // one of the waiting scenes, on top of the preview, drawn with the settings being edited
+    window.AIChat._preview(""); window.AIChat._uriCfg(e.data.cfg || {});
+    let box = document.getElementById("uScene");
+    if (!box) { box = document.createElement("div"); box.id = "uScene"; box.className = "uStage"; out.insertBefore(box, out.firstChild); }
+    box.innerHTML = window.AIChat._scene(String(e.data.id || ""), String(e.data.label || "").slice(0, 60));
+    box.scrollIntoView({ block: "nearest" }); setTimeout(sendH, 60);
+    return;
+  }
   if (e.data.t !== "render" || !Array.isArray(e.data.items) || !window.AIChat) return;
   const widths = e.data.width === "all" ? [320, 390, 768, 1280] : [Math.max(280, Math.min(1920, Number(e.data.width) || 390))];
   out.innerHTML = "";
