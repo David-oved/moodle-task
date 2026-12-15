@@ -32,19 +32,36 @@ export const alive = () => !!R && !lost;
 
 /* ---- the new Uri: a real 3D character (uri.glb: a soft body with his speech-bubble head, a face made of separate parts, and a few animations).
    It is loaded once; every little canvas gets its own clone. If the file cannot be loaded, the procedural Uri below is drawn instead. */
-let G = null, gP = null;
-export function ready() {
-  if (!gP) gP = new Promise(res => {
-    try { new GLTFLoader().load(new URL("./uri.glb", import.meta.url).href, g => { try { G = gSetup(g); } catch (e) { G = null; } res(); }, undefined, () => res()); } catch (e) { res(); }
+let G = null, gP = null, gId = "";
+// A character = a .glb + an optional manifest (chars/<id>.json). The face parts keep these names (EyeL/R, EyeShineL/R, EyeHappyL/R, EyeBlinkL/R, CheekL/R,
+// MouthSmile/Small/Flat/O/Laugh, MouthTongue, UriSpark); the arms are named in the manifest ("arms": [[upper, lower, hand] of the character's right, of the left]).
+const DEF = { glb: "./uri.glb", k: 0, shoulderY: 1.64, idle: "Idle", walk: "Walk", arms: [["UpperArmR", "LowerArmR", "FistR"], ["UpperArmL", "LowerArmL", "FistL"]] };
+export function ready(id) {
+  id = /^[a-z0-9_-]{1,24}$/.test(id || "") ? id : "uri";
+  if (gP && gId === id) return gP;
+  gId = id; G = null;
+  return gP = new Promise(res => {
+    const load = m => { try { new GLTFLoader().load(new URL(m.glb, import.meta.url).href, g => { try { G = gSetup(g, m); } catch (e) { G = null; } res(); }, undefined, () => res()); } catch (e) { res(); } };
+    if (id === "uri") return load(DEF);
+    fetch(new URL("./chars/" + id + ".json", import.meta.url).href).then(r => r.ok ? r.json() : Promise.reject(new Error("no manifest")))
+      .then(j => load(Object.assign({}, DEF, j, { glb: "./chars/" + String(j.glb || id + ".glb").replace(/[^\w.\-]/g, "") })))
+      .catch(() => { gP = null; gId = ""; ready("uri").then(res); });
   });
-  return gP;
 }
-const GK = 1.16;                                                  // the model is 3.1 tall, the flat scenes' Uri about 3.8: scale him so his shoulders are where the old ones were
-function gSetup(g) {
-  const idle = g.animations.find(a => /Idle$/.test(a.name)), walk = g.animations.find(a => /Walk$/.test(a.name));
+let GK = 1.16;                                                    // the scale that puts his shoulders where the flat scenes' Uri has them
+function gSetup(g, m) {
+  const clip = re => g.animations.find(a => new RegExp(re + "$").test(a.name));
+  const idle = clip(m.idle), walk = clip(m.walk);
   if (!idle) throw new Error("no idle");
-  return { scene: g.scene, idle, walk };
+  g.scene.updateMatrixWorld(true);
+  const ub = g.scene.getObjectByName(m.arms[0][0]), w = new THREE.Vector3(); if (ub) ub.getWorldPosition(w);
+  GK = m.k || (ub && w.y > .1 ? m.shoulderY / w.y : 1.16);
+  return { scene: g.scene, idle, walk, m };
 }
+const GEST = {                                                    // [left hand, right hand] in the scene's units (x to the right, y up from the feet)
+  none: [[-1.25, 1.05, .5], [1.25, 1.05, .5]], wave: [[-1.25, 1.05, .5], [1.5, 2.9, .4]], cheer: [[-1.2, 3.3, .4], [1.2, 3.3, .4]],
+  present: [[-1.8, 1.7, .8], [1.8, 1.7, .8]], think: [[-1.25, 1.05, .5], [.5, 2.1, .95]], point: [[-1.25, 1.05, .5], [2.0, 2.05, .8]], hold: [[-.8, 1.4, 1.0], [.8, 1.4, 1.0]],
+};
 const FACES = {
   happy: ["EyeL", "EyeR", "EyeShineL", "EyeShineR", "MouthSmile", "CheekL", "CheekR"],
   smile: ["EyeL", "EyeR", "EyeShineL", "EyeShineR", "MouthSmall", "CheekL", "CheekR"],
@@ -80,11 +97,13 @@ function buildG(accent, spark) {
   if (head) rmap.setFromMatrix4(new THREE.Matrix4().copy(head.matrixWorld).invert());
   EYES.forEach(n => { if (part[n]) base[n] = part[n].position.clone(); });
   const bone = n => model.getObjectByName(n);
-  const arms = ["R", "L"].map((sd, i) => {                       // [0] is the arm on the viewer's left (the character's right)
-    const up = bone("UpperArm" + sd), lo = bone("LowerArm" + sd), fi = bone("Fist" + sd), pw = new THREE.Vector3(), lw = new THREE.Vector3(), fw = new THREE.Vector3();
+  let arms = G.m.arms.map((nm, i) => {                           // [0] is the arm on the viewer's left (the character's right)
+    const up = bone(nm[0]), lo = bone(nm[1]), fi = bone(nm[2]), pw = new THREE.Vector3(), lw = new THREE.Vector3(), fw = new THREE.Vector3();
+    if (!up || !lo || !fi) return null;
     up.getWorldPosition(pw); lo.getWorldPosition(lw); fi.getWorldPosition(fw);
     return { up, lo, fi, L1: pw.distanceTo(lw), L2: lw.distanceTo(fw), restLo: lo.position.clone(), restFi: fi.position.clone(), s: i ? 1 : -1 };
   });
+  if (arms.some(a => !a)) arms = null;                           // a character without arms to move is still drawn (the animation moves them)
   root.userData = { g: true, upper: root, holder, mixer, idle, walk, part, base, rmap, arms, mats, spark: sp };
   return root;
 }
@@ -118,7 +137,9 @@ function poseG(o, t, now) {
   }
   // the animation: he breathes; he takes a few steps when he arrives
   const dt = Math.min(.06, Math.max(0, (now - (o.gNow || now)) / 1000)); o.gNow = now;
-  const walking = !!u.walk && o.wx && t < .62 && !o.still;
+  const demo = o.kind === "demo", dd = o.cv.dataset;
+  if (demo) mood = dd.mood || "happy";
+  const walking = !!u.walk && ((o.wx && t < .62 && !o.still) || (demo && dd.walk === "1"));
   if (u.walk) { const w = walking ? 1 : 0; o.gW = (o.gW || 0) + (w - (o.gW || 0)) * Math.min(1, dt * 12); u.walk.setEffectiveWeight(o.gW); u.idle.setEffectiveWeight(1 - o.gW); }
   u.mixer.update(o.gFirst ? dt : .0001); o.gFirst = true;
   m.position.y = lol ? Math.abs(Math.sin(t * 9)) * .12 : 0;
@@ -132,6 +153,7 @@ function poseG(o, t, now) {
   if (o.gFace !== face) { o.gFace = face; const on = FACES[face]; FACE_ALL.forEach(n => { if (part[n]) part[n].visible = on.includes(n); }); }
   // the eyes drift around (towards the screen when he is telling a joke)
   let lx = joke ? 0 : Math.sin(t * .8) * .55 + Math.sin(t * 2.1) * .12, ly = joke ? 0 : Math.sin(t * .53) * .22;
+  if (demo && dd.lx !== undefined && dd.lx !== "") { lx = +dd.lx || 0; ly = +dd.ly || 0; }
   if (mood === "think") { lx = .7; ly = .75; }
   if (o.gLook === undefined) o.gLook = [0, 0];
   o.gLook[0] += (lx - o.gLook[0]) * Math.min(1, dt * 6); o.gLook[1] += (ly - o.gLook[1]) * Math.min(1, dt * 6);
@@ -139,7 +161,12 @@ function poseG(o, t, now) {
   EYES.forEach(n => { if (part[n] && u.base[n]) part[n].position.copy(u.base[n]).add(wv); });
   // the hands
   let L, Rt;
-  if (joke) {
+  if (demo) {
+    const gs = GEST[dd.gest] || GEST.none, w = dd.gest === "wave" ? Math.sin(t * 9) : 0, c = dd.gest === "cheer" ? Math.sin(t * 7) * .15 : 0, br = Math.sin(t * 2.2) * .04;
+    const tg = [V(gs[0][0] + (dd.gest === "cheer" ? 0 : 0), gs[0][1] + c + br, gs[0][2]), V(gs[1][0] + w * .2, gs[1][1] + w * .22 + c + br, gs[1][2])];
+    if (!o.gT) o.gT = tg.map(v => v.clone());
+    const k = Math.min(1, dt * 11); o.gT[0].lerp(tg[0], k); o.gT[1].lerp(tg[1], k); L = o.gT[0]; Rt = o.gT[1];
+  } else if (joke) {
     if (lol) { L = V(-.8, 1.4 + Math.sin(t * 9) * .05, 1.0); Rt = V(.8, 1.4 + Math.sin(t * 9 + 1) * .05, 1.0); }
     else { L = V(-1.9, 1.5 + Math.sin(t * 2.2) * .15, .4); Rt = V(1.7 + Math.sin(t * 2.6) * .2, 2.1 + Math.sin(t * 2.6) * .25, .5); }
   } else {
@@ -147,7 +174,7 @@ function poseG(o, t, now) {
     L = V((o.hx + dx) / S, -(o.hy + dy) / S, .55); Rt = V(22 / S, 14 / S + Math.sin(t * 2.4) * .05, .45);
   }
   m.updateMatrixWorld(true);
-  ikArm(u.arms[0], L); ikArm(u.arms[1], Rt);
+  if (u.arms) { ikArm(u.arms[0], L); ikArm(u.arms[1], Rt); }
 }
 
 

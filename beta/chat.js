@@ -504,6 +504,23 @@ html[dir=rtl] .aiM.ai{align-self:flex-end;flex-direction:row-reverse}
   filter:drop-shadow(0 6px 16px color-mix(in srgb,var(--accent) 65%,transparent));pointer-events:none}
 .aiDmMi{width:100%;height:100%;transform-origin:50% 80%;animation:aiDmIdle 3.6s ease-in-out infinite}
 .aiDmMi svg{width:100%;height:100%;display:block;overflow:visible}
+.aiDmMi canvas.u3{width:100%;height:100%;display:block;pointer-events:none}
+.aiDmDoc{position:absolute;left:50%;top:calc(var(--caph,64px) + 16px);width:min(88%,430px);transform:translateX(-50%) translateY(16px) scale(.96);opacity:0;z-index:1;border-radius:18px;background:var(--card,#fff);color:var(--text,#1b1f2a);box-shadow:0 22px 56px -14px #000c,0 0 0 1px #ffffff1f;overflow:hidden;transition:opacity .45s ease,transform .5s cubic-bezier(.2,.9,.3,1);pointer-events:none}
+.aiDmDoc.on{opacity:1;transform:translateX(-50%)}
+.aiDmDoc .h{display:flex;align-items:center;gap:9px;padding:11px 14px;border-bottom:1px solid var(--line,#0002);font-size:14px;font-weight:760}
+.aiDmDoc .h svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.aiDmDoc .h b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.aiDmDoc .h em{font-style:normal;font-size:12px;font-weight:700;color:var(--muted,#667)}
+.aiDmDoc .fd{display:flex;align-items:center;gap:8px;margin:10px 14px 0;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line,#0003);font-size:13.5px;color:var(--muted,#667);min-height:20px}
+.aiDmDoc .fd.on{border-color:var(--accent);color:var(--text,#1b1f2a)}.aiDmDoc .fd svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.aiDmDoc .pg{padding:14px 16px 6px;display:grid;gap:9px}
+.aiDmDoc .ln{height:8px;border-radius:4px;background:color-mix(in srgb,var(--text,#1b1f2a) 13%,transparent);transition:background .3s,box-shadow .3s}
+.aiDmDoc .ln.hl{background:#ffd24a;box-shadow:0 0 0 4px #ffd24a55}
+.aiDmDoc .qk{display:flex;gap:7px;flex-wrap:wrap;padding:6px 14px 12px}
+.aiDmDoc .qk span{padding:7px 12px;border-radius:99px;border:1.5px solid color-mix(in srgb,var(--accent) 50%,transparent);color:var(--accent-t,var(--accent));font-size:13px;font-weight:720;transition:background .25s,color .25s,transform .2s}
+.aiDmDoc .qk span.on{background:var(--accent);color:var(--on-accent,#fff);transform:scale(.94)}
+.aiDmDoc .an{margin:0 14px 14px;padding:11px 13px;border-radius:13px;background:color-mix(in srgb,var(--accent) 13%,var(--card,#fff));font-size:14px;line-height:1.5;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s;overflow:hidden;max-height:0}
+.aiDmDoc .an.on{opacity:1;transform:none;max-height:120px}
+
 @keyframes aiDmIdle{0%,100%{transform:translate(0,0) rotate(-2deg)}30%{transform:translate(6px,-7px) rotate(3deg)}65%{transform:translate(-6px,-3px) rotate(-3deg)}}
 .aiDmS{position:absolute;left:0;right:0;top:0;height:var(--caph,64px);z-index:2;box-sizing:border-box;display:flex;align-items:center;gap:11px;padding:max(10px,env(safe-area-inset-top)) 14px 12px 14px;color:#fff;font-size:16px;font-weight:700;line-height:1.3;pointer-events:none;text-align:start;overflow:hidden;opacity:0;transition:opacity .3s ease;
   background:linear-gradient(110deg,#6d5df6,#a259ff 38%,#ff5fa2 70%,#6d5df6);background-size:260% 100%;animation:aiDmBg 7s linear infinite;box-shadow:0 10px 34px -8px #7b5cffcc,0 0 0 1px #ffffff2e inset}
@@ -530,6 +547,7 @@ html[dir=rtl] .aiM.ai{align-self:flex-end;flex-direction:row-reverse}
 .aiDemo.hero .aiDmSt b{display:block;margin-bottom:4px;font-size:25px;font-weight:850;color:#fff}
 .aiDmSt i{font-style:normal;display:inline-block;opacity:0;animation:aiDmWord .4s var(--wd) cubic-bezier(.2,.9,.3,1) both}
 @keyframes aiDmWord{from{opacity:0;transform:translateY(8px);filter:blur(4px)}to{opacity:1;transform:none;filter:blur(0)}}
+.aiDmMi.u3m{animation:none}
 .aiDmMi.jump{animation:aiDmJump .75s cubic-bezier(.3,1.6,.5,1)}
 .aiDmMi.wig{animation:aiDmWig .8s ease-in-out}
 .aiDmMi.spin{animation:aiDmSpin .9s cubic-bezier(.3,1.2,.4,1)}
@@ -1406,7 +1424,7 @@ html[dir=rtl] .aiJkBub::before{left:auto;right:-6.5px;border-width:1.5px 1.5px 0
     try {
       const r = await fetch(api() + "/api/mascot", { cache: "no-store" }); if (!r.ok) return;
       const c = uriMerge(await r.json()); uls.set("uriCfg", c);
-      if (JSON.stringify(c) !== JSON.stringify(URI_CFG)) { URI_CFG = c; uriRefresh(); u3Load(); }
+      if (JSON.stringify(c) !== JSON.stringify(URI_CFG)) { URI_CFG = c; uriRefresh(); u3Load(); if (U3 && U3.ready) U3.ready(u3Char()); }
     } catch (e) {} finally { uriFetching = false; }
   }
   function uriLive() {
@@ -1547,9 +1565,10 @@ html[dir=rtl] .aiJkBub::before{left:auto;right:-6.5px;border-width:1.5px 1.5px 0
   const u3Want = () => ((URI_CFG && URI_CFG.scenes) || {}).look !== "classic" && !U3fail && !jkReduced();
   function u3Load() {
     if (U3p || U3fail || !u3Want()) return U3p;
-    U3p = import("./uri3d.js").then(async m => { if (m.init()) { if (m.ready) await m.ready(); U3 = m; u3Watch(); } else U3fail = true; }).catch(() => { U3fail = true; });
+    U3p = import("./uri3d.js").then(async m => { if (m.init()) { if (m.ready) await m.ready(u3Char()); U3 = m; u3Watch(); } else U3fail = true; }).catch(() => { U3fail = true; });
     return U3p;
   }
+  const u3Char = () => ((URI_CFG && URI_CFG.scenes) || {}).char || "uri";               // which character (admin setting; a file in chars/), "uri" by default
   const u3On = () => !!U3 && U3.alive() && u3Want();
   function u3Scan(n) {
     if (!U3 || !n || n.nodeType !== 1) return;
@@ -4090,7 +4109,8 @@ html[dir=rtl] .aiJkBub::before{left:auto;right:-6.5px;border-width:1.5px 1.5px 0
   // Every part of the walk-through lasts exactly the same time (DEMO_PART). A button in the chat header plays it again.
   // =============================================================================================
   let demoOn = false, demoTok = 0;
-  const DEMO_PART = 8000;
+  const DEMO_PART = 6400;
+  let demoPlays = 0;
   const demoSeen = () => { try { return !!LS.get("aiDemoSeen", ""); } catch (e) { return true; } };
   const demoUi = bl => { const bytes = new TextEncoder().encode(JSON.stringify({ b: bl })); let bin = ""; bytes.forEach(c => { bin += String.fromCharCode(c); }); return "[[ui:" + btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "") + "]]"; };
   const demoData = () => {
@@ -4098,21 +4118,25 @@ html[dir=rtl] .aiJkBub::before{left:auto;right:-6.5px;border-width:1.5px 1.5px 0
     const he = {
       gateT: "אורי מתחיל הסבר קצר", gateS: "כדי להתחיל לשוחח איתי צריך לצפות בהסבר קצר, זה לוקח כדקה.",
       now: "מתחילים את ההסבר", later: "בפעם אחרת", go: "יאללה, מתחילים", exit: "יציאה", replay: "הסבר מאורי (סרטון)",
-      hi: "היי, אני אורי! בדקה אראה לך איך הכול עובד. זו הדגמה, אף שאלה לא נשלחת באמת.",
-      s1: "כותבים לי שאלה, בדיוק כמו לחבר", s1b: "ושולחים. אני עונה תוך רגע, עם כפתורים ללחיצה",
-      s2: "אני מכיר את כל המידע על המרכז האקדמי לב, לא רק את Moodle", s2b: "מעונות, שכר לימוד, שעות, אנשי קשר, לוח שנה ומפות. הכול מהאתר הרשמי",
-      s3: "וגם את האישי שלך מ-Moodle: מטלות, ציונים וקבצים", s3b: "איחורים באדום, וספירה לאחור לכל מועד (זו דוגמה)",
-      s4: "צריך לדבר עם מישהו? אני נותן את הפרטים", s4b: "חיוג, מייל, וואטסאפ או העתקה, בלחיצה אחת",
-      s5: "ועוד טריק: לחיצה ארוכה", s5b: "על מטלה, קורס או הודעה, ואני פותח תפריט: לשאול עליה, לקבל קבצים או להעתיק",
-      s6: "במחשב אני גם חלון צף", s6b: "מקטינים אותי לחלון, מזיזים אותו על המסך ומשנים לו גודל. האפליקציה נשארת פתוחה מאחורי, ואפשר לעבוד איתה ואיתי במקביל",
-      heart: "ואם משהו לא ברור, תגידו לי. אני לומד מכם ומשתפר כל הזמן, כי אכפת לי שיהיה לכם קל.",
+      hi: "היי, אני אורי! בדקה אראה לך הכול. זו הדגמה, שום שאלה לא נשלחת באמת.",
+      s1: "כותבים לי כמו לחבר", s1b: "ואני עונה בכרטיסים עם כפתורים",
+      s2: "הכול על המרכז לב, ובכל שפה", s2b: "שואלים בכל שפה, ואני עונה באותה שפה",
+      s3: "ואת האישי שלך מ-Moodle", s3b: "מטלות, ציונים ומועדים, איחורים באדום",
+      s4: "אני גם קורא את קבצי הקורסים", s4b: "מחפשים בקובץ, ואני מסכם או מסביר עמוד",
+      s5: "צריך לדבר עם מישהו?", s5b: "חיוג, מייל, וואטסאפ או העתקה, בלחיצה אחת",
+      s6: "וגם: לחיצה ארוכה", s6b: "פותחת תפריט: לשאול, קבצים, להעתיק או לשתף",
+      s7: "בזמן שאני חושב, אני לא משעמם", s7b: "ואם תבקשו, אספר גם בדיחה",
+      s8: "במחשב אני גם חלון צף", s8b: "גוררים, משנים גודל, ובסרגל הצד חוזרים לשיחות",
+      heart: "אני זוכר מה שסיפרתם לי, ואפשר למחוק הכול בכל רגע. אני לומד ומשתפר כל הזמן.",
       bye: "זהו! אני אורי, ואני כאן בשבילך. שאלו אותי כל דבר.",
-      q1: "איך מגיעים לקמפוס לב?", q2: "כמה עולה חדר במעונות?", q3: "מה המטלות שלי השבוע?", q4: "איך מדברים עם מזכירות תלמידים?",
+      q1: "איך מגיעים לקמפוס לב?", q2: "How much is a dorm room?", q3: "מה המטלות שלי השבוע?", q4: "איך מדברים עם מזכירות תלמידים?",
+      scT: "מחפש בקבצי הקורס", jTi: "למה הסטודנט הביא סולם למבחן?", jTx: "כי שמעו שהוא ברמה גבוהה.",
+      dName: "מבוא לאלגוריתמים.pdf", dPg: "עמוד 3", dFind: "מיון מהיר", dQ: ["סכם", "הסבר עמוד 3", "נקודות מפתח"], dAns: "בקצרה: המסמך מסביר מיון מהיר, את זמן הריצה שלו ודוגמה צעד אחר צעד בעמוד 3.",
       a1: [{ k: "location", s: "card", ti: "קמפוס לב", su: "גבעת מרדכי, ירושלים", tx: "קמפוס לב, גבעת מרדכי, ירושלים", co: "green" },
         { k: "tags", s: "chips", ti: "קווי אוטובוס", co: "blue", ic: "bus", it: [{ l: "5" }, { l: "6" }, { l: "9" }, { l: "39" }] },
         { k: "banner", s: "bar", tone: "tip", co: "purple", tx: "סטודנטים נכנסים בשער הדרומי, מכיוון בית וגן" }],
-      a2: [{ k: "price", s: "tags", ti: "מעונות רווקים בלב, לשנה", co: "orange", ic: "money", it: [{ l: "החל מ", v: "8,100 ש\"ח" }, { l: "עד", v: "14,300 ש\"ח" }] },
-        { k: "tags", s: "chips", ti: "ועוד על המרכז", co: "teal", it: [{ l: "שכר לימוד", ic: "book" }, { l: "שעות", ic: "clock" }, { l: "אנשי קשר", ic: "user" }, { l: "לוח שנה", ic: "calendar" }, { l: "מפות", ic: "pin" }] }],
+      a2: [{ k: "price", s: "tags", ti: "Single dorms at Lev, per year", co: "orange", ic: "money", it: [{ l: "From", v: "8,100 NIS" }, { l: "Up to", v: "14,300 NIS" }] },
+        { k: "tags", s: "chips", ti: "And more about the college", co: "teal", it: [{ l: "Tuition", ic: "book" }, { l: "Hours", ic: "clock" }, { l: "Contacts", ic: "user" }, { l: "Calendar", ic: "calendar" }, { l: "Maps", ic: "pin" }] }],
       a3: [{ k: "deadlines", s: "tickets", ti: "", it: [{ n: "תרגיל בית 4", c: "מתמטיקה בדידה", t: now - 2 * H }, { n: "דוח מעבדה", c: "פיזיקה", t: now + 5 * H }, { n: "הגשת פרויקט", c: "מבוא למדעי המחשב", t: now + 3 * 86400 }] }],
       a4: [{ k: "contact", s: "card", ti: "מזכירות תלמידים", su: "קמפוס לב", co: "blue", ic: "user", it: [{ t: "phone", v: "02-675-1009", l: "" }, { t: "email", v: "maztal@jct.ac.il", l: "" }] },
         { k: "hours", s: "compact", ti: "שעות קבלה", co: "blue", it: [{ d: "א', ג'", h: "13:00-16:30", l: "" }, { d: "ב', ד', ה'", h: "13:00-15:00", l: "" }] }],
@@ -4120,27 +4144,36 @@ html[dir=rtl] .aiJkBub::before{left:auto;right:-6.5px;border-width:1.5px 1.5px 0
     const en = {
       gateT: "Uri is starting a short walk-through", gateS: "To start chatting with me you need to watch a short walk-through first, it takes about a minute.",
       now: "Start the walk-through", later: "Another time", go: "Let's start", exit: "Exit", replay: "Watch Uri's walk-through",
-      hi: "Hi, I'm Uri! In a minute I'll show you how everything works. This is a demo, no question is really sent.",
-      s1: "You write me a question, just like to a friend", s1b: "and send it. I answer in a moment, with buttons you can tap",
-      s2: "I know all the information about the Lev Academic Center, not only Moodle", s2b: "Dorms, tuition, hours, contacts, calendar and maps. All from the official site",
-      s3: "And your personal data from Moodle too: tasks, grades and files", s3b: "Late items in red, and a countdown for every deadline (this is an example)",
-      s4: "Need to talk to someone? I give you the details", s4b: "Call, email, WhatsApp or copy, with one tap",
-      s5: "One more trick: a long press", s5b: "on a task, a course or a message, and I open a menu: ask about it, get its files or copy",
-      s6: "On a computer I'm also a floating window", s6b: "Shrink me into a window, drag it around the screen and resize it. The app stays open behind me, so you can use both at once",
-      heart: "And if something is unclear, tell me. I learn from you and keep getting better, because I care that it is easy for you.",
+      hi: "Hi, I'm Uri! In a minute I'll show you everything. This is a demo, no question is really sent.",
+      s1: "You write to me like to a friend", s1b: "and I answer in a moment, with nice cards and buttons",
+      s2: "Everything about Lev, in any language", s2b: "Ask in any language, I answer in the same one",
+      s3: "And your personal data from Moodle", s3b: "Tasks, grades, deadlines, late ones in red",
+      s4: "I also read your course files", s4b: "Search a file, I summarize or explain a page",
+      s5: "Need to talk to someone?", s5b: "Call, email, WhatsApp or copy, with one tap",
+      s6: "Also: a long press", s6b: "opens a menu: ask, files, copy, share",
+      s7: "While I think, I'm never boring", s7b: "and if you ask, I'll tell you a joke too",
+      s8: "On a computer I'm also a floating window", s8b: "Drag, resize, earlier chats in the side rail",
+      heart: "I remember what you told me, and you can delete everything at any moment. And if something is unclear, tell me: I keep learning and getting better.",
       bye: "That's it! I'm Uri and I'm here for you. Ask me anything.",
-      q1: "How do I get to the Lev campus?", q2: "How much is a dorm room?", q3: "What are my tasks this week?", q4: "How do I contact the students' secretariat?",
+      q1: "How do I get to the Lev campus?", q2: "Combien coûte une chambre en résidence ?", q3: "What are my tasks this week?", q4: "How do I contact the students' secretariat?",
+      scT: "Searching the course files", jTi: "Why did the student bring a ladder to the exam?", jTx: "Because they heard it was high-level.",
+      dName: "Intro to Algorithms.pdf", dPg: "Page 3", dFind: "quicksort", dQ: ["Summarize", "Explain page 3", "Key points"], dAns: "In short: the document explains quicksort, its running time and a step-by-step example on page 3.",
       a1: [{ k: "location", s: "card", ti: "Lev campus", su: "Givat Mordechai, Jerusalem", tx: "Lev campus, Givat Mordechai, Jerusalem", co: "green" },
         { k: "tags", s: "chips", ti: "Bus lines", co: "blue", ic: "bus", it: [{ l: "5" }, { l: "6" }, { l: "9" }, { l: "39" }] },
         { k: "banner", s: "bar", tone: "tip", co: "purple", tx: "Students enter through the south gate, from the Beit Vegan side" }],
-      a2: [{ k: "price", s: "tags", ti: "Single dorms at Lev, per year", co: "orange", ic: "money", it: [{ l: "From", v: "8,100 NIS" }, { l: "Up to", v: "14,300 NIS" }] },
-        { k: "tags", s: "chips", ti: "And more about the college", co: "teal", it: [{ l: "Tuition", ic: "book" }, { l: "Hours", ic: "clock" }, { l: "Contacts", ic: "user" }, { l: "Calendar", ic: "calendar" }, { l: "Maps", ic: "pin" }] }],
+      a2: [{ k: "price", s: "tags", ti: "Résidences célibataires à Lev, par an", co: "orange", ic: "money", it: [{ l: "À partir de", v: "8 100 NIS" }, { l: "Jusqu'à", v: "14 300 NIS" }] },
+        { k: "tags", s: "chips", ti: "Et plus sur le collège", co: "teal", it: [{ l: "Scolarité", ic: "book" }, { l: "Horaires", ic: "clock" }, { l: "Contacts", ic: "user" }, { l: "Calendrier", ic: "calendar" }, { l: "Cartes", ic: "pin" }] }],
       a3: [{ k: "deadlines", s: "tickets", ti: "", it: [{ n: "Homework 4", c: "Discrete Math", t: now - 2 * H }, { n: "Lab report", c: "Physics", t: now + 5 * H }, { n: "Project submission", c: "Intro to CS", t: now + 3 * 86400 }] }],
       a4: [{ k: "contact", s: "card", ti: "Students' secretariat", su: "Lev campus", co: "blue", ic: "user", it: [{ t: "phone", v: "02-675-1009", l: "" }, { t: "email", v: "maztal@jct.ac.il", l: "" }] },
         { k: "hours", s: "compact", ti: "Reception hours", co: "blue", it: [{ d: "Sun, Tue", h: "13:00-16:30", l: "" }, { d: "Mon, Wed, Thu", h: "13:00-15:00", l: "" }] }],
     };
     return lang() === "he" ? he : en;
   };
+
+  // Uri on the tour's stage: the 3D character when the 3D look is on (one of the app's little canvases, moved by data-* that the tour changes), else the flat face
+  const demoMascot = () => u3On() ? '<canvas class="u3" data-kind="demo" data-mood="happy" data-gest="none" data-w="54" data-h="54" data-g="3"></canvas>' : FACE;
+  // the character is loaded on demand: when the tour starts before it came, wait for it a moment (the flat Uri is the answer if it does not come)
+  const demoU3 = async () => { try { if (u3Want()) await Promise.race([u3Load(), new Promise(r => setTimeout(r, 2800))]); } catch (e) {} };
 
   function demoStop(restore) {
     if (!panel) return;
@@ -4157,7 +4190,7 @@ html[dir=rtl] .aiJkBub::before{left:auto;right:-6.5px;border-width:1.5px 1.5px 0
   // builds the black stage with Uri on it; used both for the first-time gate and for the replay
   function demoStage(L, withGate) {
     const ov = document.createElement("div"); ov.className = "aiDemo hero" + (withGate ? " gate must" : "");
-    ov.innerHTML = '<div class="aiDmGlow"></div><button type="button" class="aiDmX" aria-label="' + esc2(L.exit) + '"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="aiDmM"><div class="aiDmMi">' + FACE + '</div></div><div class="aiDmS"><span class="aiDmSa">' + FACE + '</span><span class="aiDmSt"></span><span class="aiDmSn"></span><i class="aiDmPb"></i></div>' +
+    ov.innerHTML = '<div class="aiDmGlow"></div><button type="button" class="aiDmX" aria-label="' + esc2(L.exit) + '"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="aiDmM"><div class="aiDmMi">' + demoMascot() + '</div></div><div class="aiDmS"><span class="aiDmSa">' + FACE + '</span><span class="aiDmSt"></span><span class="aiDmSn"></span><i class="aiDmPb"></i></div>' +
       (withGate ? '<div class="aiDmBtns"><button type="button" class="aiDmNow">' + esc2(L.now) + "</button></div>" : "");
     panel.appendChild(ov);
     try { const hd = panel.querySelector(".aiHd"); if (hd) { const cs = getComputedStyle(hd); const hh = Math.round(hd.getBoundingClientRect().bottom - panel.getBoundingClientRect().top); if (hh > 24) ov.style.setProperty("--caph", hh + "px"); ov.style.setProperty("--capbg", cs.backgroundImage && cs.backgroundImage !== "none" ? cs.backgroundImage : cs.backgroundColor); } } catch (e) {}
@@ -4165,7 +4198,8 @@ html[dir=rtl] .aiJkBub::before{left:auto;right:-6.5px;border-width:1.5px 1.5px 0
   }
 
   // resolves true when the student finished the demo, false when he left (the chat then closes and the demo is offered again next time)
-  function demoGate() {
+  async function demoGate() {
+    await demoU3();
     return new Promise(res => {
       const L = demoData();
       demoOn = true; const tok = ++demoTok;
@@ -4185,6 +4219,7 @@ html[dir=rtl] .aiJkBub::before{left:auto;right:-6.5px;border-width:1.5px 1.5px 0
   async function demoReplay() {
     if (!panel || demoOn || busy || closing) return;
     if (winMode) setWin(false, false);                          // the walk-through is a full-screen thing
+    await demoU3();
     const L = demoData();
     demoOn = true; const tok = ++demoTok;
     const ov = demoStage(L, false), api = demoApi(ov, L, tok);
@@ -4196,6 +4231,8 @@ html[dir=rtl] .aiJkBub::before{left:auto;right:-6.5px;border-width:1.5px 1.5px 0
   // Uri's body language: where it stands, what it says, how it moves, and emotional bursts
   function demoApi(ov, L, tok) {
     const M = ov.querySelector(".aiDmM"), Mi = ov.querySelector(".aiDmMi"), S = ov.querySelector(".aiDmS"), St = S.querySelector(".aiDmSt"), Sn = S.querySelector(".aiDmSn"), Pb = S.querySelector(".aiDmPb");
+    const cvEl = () => M.querySelector("canvas.u3"), GM = { wave: ["wave", 1900], jump: ["cheer", 1000], wig: ["present", 1500], spin: ["cheer", 1100], flip: ["present", 1100], shake: ["none", 0] };
+    let gT = 0, wT = 0, mT = 0;
     Mi.addEventListener("animationend", () => { if (Mi.className !== "aiDmMi") Mi.className = "aiDmMi"; });
     const api = {
       dw: t => new Promise((ok, no) => setTimeout(() => (demoOn && demoTok === tok) ? ok() : no(new Error("demo-stop")), t)),
@@ -4205,12 +4242,20 @@ html[dir=rtl] .aiJkBub::before{left:auto;right:-6.5px;border-width:1.5px 1.5px 0
         const pw = panel.clientWidth || innerWidth, wide = pw >= 700, k = wide ? Math.min(1, 900 / pw) : 1, ds = wide ? Math.min(1.55, 1 + (pw - 600) / 1200) : 1;          // a wide screen: Uri stays near the conversation column and is bigger
         M.style.setProperty("--mx", 50 + (x - 50) * k); M.style.setProperty("--my", y); M.style.setProperty("--ms", Math.round(size * ds) + "px");
         S.style.top = hero ? "calc(" + y + "% + " + (size / 2 + 20) + "px)" : "";
+        const c = cvEl(); if (c) { c.dataset.walk = "1"; c.dataset.lx = x < 40 ? ".8" : x > 60 ? "-.8" : "0"; c.dataset.ly = "0"; clearTimeout(wT); wT = setTimeout(() => { c.dataset.walk = "0"; }, 1100); }
       },
       say(t, html) {
         St.innerHTML = html ? "<span>" + t + "</span>" : "<span>" + String(t).split(" ").map((w, k) => '<i style="--wd:' + (k * 0.05).toFixed(2) + 's">' + esc2(w) + "</i>").join(" ") + "</span>";
         S.classList.remove("on"); void S.offsetWidth; S.classList.add("on");
       },
-      act(n) { Mi.className = "aiDmMi"; void Mi.offsetWidth; Mi.className = "aiDmMi " + n; },
+      // how he feels and what his hands do (3D Uri only): mood = happy | smile | think | wow | sleepy | laugh; gesture = none | wave | cheer | present | think | point | hold
+      mood(m, ms) { const c = cvEl(); if (!c) return; c.dataset.mood = m; clearTimeout(mT); if (ms) mT = setTimeout(() => { c.dataset.mood = "happy"; }, ms); },
+      gest(g, ms) { const c = cvEl(); if (!c) return; c.dataset.gest = g; clearTimeout(gT); if (ms) gT = setTimeout(() => { c.dataset.gest = "none"; }, ms); },
+      act(n) {
+        const c = cvEl(), g = GM[n];
+        if (c) { Mi.className = "aiDmMi u3m"; if (g) api.gest(g[0], g[1]); if (n === "shake") api.mood("wow", 800); return; }     // the 3D Uri moves his own body; the flat one is moved by CSS
+        Mi.className = "aiDmMi"; void Mi.offsetWidth; Mi.className = "aiDmMi " + n;
+      },
       step(n, total) { Sn.textContent = n + "/" + total; Pb.classList.remove("run"); void Pb.offsetWidth; Pb.style.setProperty("--pd", (DEMO_PART / 1000) + "s"); Pb.classList.add("run"); },
       burst(kind) {
         const r = M.getBoundingClientRect(), P = panel.getBoundingClientRect(), cx = r.left + r.width / 2 - P.left, cy = r.top + r.height / 2 - P.top;
@@ -4229,78 +4274,102 @@ html[dir=rtl] .aiJkBub::before{left:auto;right:-6.5px;border-width:1.5px 1.5px 0
   }
 
   async function demoRun(L, tok, ov, api, onExit) {
-    const { dw, place, say, act, burst, step } = api;
+    const { dw, place, say, act, burst, step, mood, gest } = api;
     ov.querySelector(".aiDmX").onclick = () => { demoStop(false); onExit(); };
     const type = async text => {
       const wrap = input.closest(".aiIn"); input.readOnly = true; if (wrap) wrap.classList.add("aiDmFocus");
-      for (let i = 1; i <= text.length; i++) { input.value = text.slice(0, i); input.dispatchEvent(new Event("input")); await dw(40); }
-      await dw(380); sendBtn.classList.add("aiDmPress"); await dw(240); sendBtn.classList.remove("aiDmPress");
+      for (let i = 1; i <= text.length; i++) { input.value = text.slice(0, i); input.dispatchEvent(new Event("input")); await dw(36); }
+      await dw(320); sendBtn.classList.add("aiDmPress"); await dw(220); sendBtn.classList.remove("aiDmPress");
       if (wrap) wrap.classList.remove("aiDmFocus"); input.value = ""; input.dispatchEvent(new Event("input"));
       const u = bubble("user", text); u.row.classList.add("aiIn"); ms.appendChild(u.row); scrollEnd(true);
     };
     const answer = async blocks => {
       const a = bubble("assistant", "", { pending: true }); a.row.classList.add("aiIn", "aiPend"); ms.appendChild(a.row); scrollEnd(true);
-      await dw(550);
+      await dw(500);
       a.row.classList.remove("aiPend"); a.b.innerHTML = md(demoUi(blocks)); a.b.classList.remove("aiFill"); void a.b.offsetWidth; a.b.classList.add("aiFill");
       try { ms.scrollTo({ top: Math.max(0, a.row.offsetTop - 10), behavior: "smooth" }); } catch (e) { ms.scrollTop = a.row.offsetTop; }
       return a;
     };
+    const tap = (el, cls) => { if (!el) return; const r = el.getBoundingClientRect(), P = panel.getBoundingClientRect(), t = document.createElement("i"); t.className = "aiDmTap" + (cls ? " " + cls : ""); t.style.left = (r.left + r.width / 2 - P.left) + "px"; t.style.top = (r.top + r.height / 2 - P.top) + "px"; panel.appendChild(t); setTimeout(() => t.remove(), 1200); };
     // every part lasts exactly DEMO_PART: the scene runs, then waits for whatever time is left
     let partNo = 0;
-    const total = winOK() ? 9 : 8;                                  // a computer also gets the part about the floating window
+    const total = winOK() ? 11 : 10;                                // a computer also gets the part about the floating window
     const part = async fn => { const t0 = Date.now(); step(++partNo, total); await fn(); await dw(Math.max(0, DEMO_PART - (Date.now() - t0))); };
     try {
       ms.innerHTML = ""; ms.style.paddingBottom = "190px";
-      // part 1: hello (big, in the middle, on the black stage)
-      await part(async () => { act("wave"); burst("stars"); say(L.hi); await dw(1200); });
+      // 1: hello (big, in the middle, on the black stage)
+      await part(async () => { act("wave"); mood("happy"); burst("stars"); say(L.hi); await dw(1200); });
       ov.classList.remove("hero"); ov.querySelector(".aiDmS").style.top = "";
-      // part 2: write and send; Uri stands by the input and then runs up to the answer
+      // 2: write and send; Uri stands by the input and then runs up to the answer
       await part(async () => {
-        place(18, 72, 70); act("jump"); say(L.s1); await dw(1700);
-        await type(L.q1); act("jump"); const a = await answer(L.a1); place(82, 20, 66); say(L.s1b); act("wig");
+        place(18, 72, 70); act("jump"); say(L.s1); await dw(1300);
+        await type(L.q1); act("jump"); const a = await answer(L.a1); place(82, 20, 66); gest("point", 2200); say(L.s1b); act("wig");
       });
-      // part 3: everything about the college
+      // 3: everything about the college, in any language (the question is in another language and so is the answer)
       await part(async () => {
-        place(20, 26, 70); act("flip"); say(L.s2); await dw(1900);
-        await type(L.q2); place(82, 76, 66); await answer(L.a2); say(L.s2b); act("jump");
+        place(20, 26, 70); act("flip"); say(L.s2); await dw(1500);
+        await type(L.q2); place(82, 76, 66); mood("wow", 1400); await answer(L.a2); say(L.s2b); act("jump");
       });
-      // part 4: the personal Moodle data
+      // 4: the personal Moodle data
       await part(async () => {
-        place(82, 76, 70); act("jump"); say(L.s3); await dw(1900);
+        place(82, 76, 70); act("jump"); say(L.s3); await dw(1500);
         await type(L.q3); place(18, 24, 66); await answer(L.a3); say(L.s3b); act("wig");
       });
-      // part 5: contacts with one-tap actions
+      // 5: reading the course files: a preview opens, a search, a quick question and the answer
       await part(async () => {
-        place(16, 74, 70); act("shake"); say(L.s4); await dw(1500);
-        await type(L.q4); const c4 = await answer(L.a4); place(84, 26, 66); say(L.s4b); act("jump"); await dw(1300);
-        const btn = c4.b.querySelector(".aiAc");
-        if (btn) { const r = btn.getBoundingClientRect(), P = panel.getBoundingClientRect(); const t = document.createElement("i"); t.className = "aiDmTap"; t.style.left = (r.left + r.width / 2 - P.left) + "px"; t.style.top = (r.top + r.height / 2 - P.top) + "px"; panel.appendChild(t); setTimeout(() => t.remove(), 1200); }
+        place(84, 80, 66); mood("think"); gest("think", 1800); say(L.s4);
+        const d = document.createElement("div"); d.className = "aiDmDoc";
+        d.innerHTML = '<div class="h">' + I_EYE + "<b dir=\"auto\">" + esc2(L.dName) + "</b><em>" + esc2(L.dPg) + '</em></div><div class="fd"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span dir="auto"></span></div>' +
+          '<div class="pg"><i class="ln" style="width:92%"></i><i class="ln" style="width:78%"></i><i class="ln hl" style="width:64%"></i><i class="ln" style="width:88%"></i><i class="ln" style="width:70%"></i></div>' +
+          '<div class="qk">' + L.dQ.map(q => "<span>" + esc2(q) + "</span>").join("") + '</div><div class="an" dir="auto">' + esc2(L.dAns) + "</div>";
+        ov.appendChild(d); await dw(120); d.classList.add("on");
+        const fd = d.querySelector(".fd"), ft = fd.querySelector("span"), hl = d.querySelector(".ln.hl"); hl.classList.remove("hl");
+        await dw(900); fd.classList.add("on"); for (let i = 1; i <= L.dFind.length; i++) { ft.textContent = L.dFind.slice(0, i); await dw(70); }
+        await dw(250); hl.classList.add("hl"); await dw(700);
+        const chip = d.querySelector(".qk span"); tap(chip); chip.classList.add("on"); await dw(350); mood("happy"); d.querySelector(".an").classList.add("on"); gest("present", 1500); await dw(2300);
+        d.classList.remove("on"); await dw(380); d.remove();
       });
-      // part 6: long press on a task
+      // 6: contacts with one-tap actions
+      await part(async () => {
+        place(16, 74, 70); act("shake"); say(L.s5); await dw(1300);
+        await type(L.q4); const c4 = await answer(L.a4); place(86, 85, 62); say(L.s5b); act("jump"); await dw(1200);
+        tap(c4.b.querySelector(".aiAc"));
+      });
+      // 7: long press on a task
       await part(async () => {
         const card = ms.querySelector(".aiTk");
-        place(84, 80, 70); act("spin"); say(L.s5);
+        place(84, 80, 70); act("spin"); say(L.s6);
         if (card) {
-          card.scrollIntoView({ block: "center", behavior: "smooth" }); await dw(1700);
+          card.scrollIntoView({ block: "center", behavior: "smooth" }); await dw(1500);
           const r = card.getBoundingClientRect(), P = panel.getBoundingClientRect(), x = r.left + r.width * 0.3, y = r.top + r.height / 2;
           const t = document.createElement("i"); t.className = "aiDmTap hold"; t.style.left = (x - P.left) + "px"; t.style.top = (y - P.top) + "px"; panel.appendChild(t);
-          await dw(900); t.remove(); openItemMenu(card, x, y); say(L.s5b); act("wig"); await dw(3600); closeMenu();
+          await dw(800); t.remove(); openItemMenu(card, x, y); say(L.s6b); act("wig"); await dw(3300); closeMenu();
         }
       });
-      // (computers) the floating window: a small picture of the screen, the chat window appears, is dragged across it and resized
+      // 8: while he thinks he plays (a real waiting scene on the real stage), and a joke when asked
+      await part(async () => {
+        place(84, 22, 66); mood("happy"); act("jump"); say(L.s7);
+        const a = bubble("assistant", "", { pending: true }); a.row.classList.add("aiIn"); ms.appendChild(a.row);
+        a.b.innerHTML = '<div class="aiStage">' + sceneHTML("search", L.scT) + "</div>"; scrollEnd(true);
+        await dw(2400); say(L.s7b);
+        a.b.innerHTML = md(demoUi([{ k: "joke", s: "reveal", ti: L.jTi + "\u200b".repeat(1 + (demoPlays++ % 40)), tx: L.jTx, co: "purple" }])); scrollEnd(true);
+        try { jokeInit(a.b); } catch (e) {}
+        mood("laugh", 2600); gest("cheer", 1600);
+      });
+      // 9 (computers): the floating window: a small picture of the screen, the chat window appears, is dragged across it and resized
       if (winOK()) await part(async () => {
-        place(88, 80, 64); act("jump"); say(L.s6);
+        place(88, 80, 64); act("jump"); say(L.s8);
         const sc = document.createElement("div"); sc.className = "aiDmDesk";
         sc.innerHTML = '<div class="sb"><i></i><i></i><i></i><i></i><i></i></div><div class="tp"></div><div class="cd" style="left:4%;top:16%;width:36%;height:22%"></div><div class="cd" style="left:44%;top:16%;width:36%;height:22%"></div>' +
           '<div class="cd" style="left:4%;top:44%;width:76%;height:18%"></div><div class="cd" style="left:4%;top:68%;width:36%;height:22%"></div><div class="cd" style="left:44%;top:68%;width:36%;height:22%"></div>' +
           '<div class="w"><div class="wh"></div><div class="wb"><i></i><i></i><i></i><i></i></div></div><svg class="cur" viewBox="0 0 20 24"><path d="M2 1l15 12-7 1 4 8-3 1-4-8-5 5z" fill="#fff" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/></svg>';
         ov.appendChild(sc);
-        await dw(2800); say(L.s6b); act("wig"); await dw(3600); sc.remove();
+        await dw(2200); gest("point", 1800); await dw(3400); sc.remove();
       });
-      // part 7: the emotional one - Uri comes close, the screen dims, hearts float up
-      await part(async () => { ms.style.paddingBottom = ""; ov.classList.add("dim"); place(50, 46, 112); act("jump"); say(L.heart); await dw(900); burst("hearts"); await dw(2200); burst("hearts"); });
-      // part 8: goodbye
-      await part(async () => { ov.classList.remove("dim"); place(50, 34, 124, true); act("spin"); say(L.bye); await dw(1000); burst("mix"); });
+      // the emotional one: Uri comes close, the screen dims, hearts float up
+      await part(async () => { ms.style.paddingBottom = ""; ov.classList.add("dim"); place(50, 40, 112, true); mood("smile"); gest("present", 3000); say(L.heart); await dw(900); burst("hearts"); await dw(2200); burst("hearts"); });
+      // goodbye
+      await part(async () => { ov.classList.remove("dim"); place(50, 34, 124, true); mood("happy"); act("wave"); say(L.bye); await dw(1000); burst("mix"); });
       const go = document.createElement("button"); go.type = "button"; go.className = "aiDmGo"; go.textContent = L.go; ov.appendChild(go);
       await new Promise((ok, no) => { go.onclick = ok; const iv = setInterval(() => { if (!(demoOn && demoTok === tok)) { clearInterval(iv); no(new Error("demo-stop")); } }, 300); });
       return true;
@@ -4319,7 +4388,7 @@ html[dir=rtl] .aiJkBub::before{left:auto;right:-6.5px;border-width:1.5px 1.5px 0
     _fit() { fit(true); },
     _md(src) { return md(src); },
     _uri(cfg, o) { return uriSVG(cfg, o); }, _uriLook(cfg) { uriApplyLook(cfg); }, _introPlan(cfg) { return uriIntroPlan(cfg); }, _introPreview(host, cfg, id) { return introPreview(host, cfg, id); },                    // for the admin app's preview: draw Uri from the given settings
-    _uriCfg(cfg) { if (cfg) { URI_CFG = uriMerge(cfg); u3Load(); } return URI_CFG; },
+    _uriCfg(cfg) { if (cfg) { URI_CFG = uriMerge(cfg); u3Load(); if (U3 && U3.ready) U3.ready(u3Char()); } return URI_CFG; },
     _show(list) { build(); panel.hidden = false; panel.classList.add("on"); document.documentElement.classList.add("aiOn"); msgs = list || []; applyTexts(); renderMsgs(); fit(true); },     // for tests only: the real chat window with these messages
     _rail(list) { railList = list || []; drawRail(); },
     _scene(id, status) { build(); return sceneHTML(id, status); }, _sceneIds() { return Object.keys(SC_DRAW); },
