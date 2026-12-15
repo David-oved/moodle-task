@@ -1022,57 +1022,53 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
 .aiP.aiWide .aiM.me{max-width:min(72%,680px)}.aiP.aiWide .aiM.me .aiB{max-width:100%}
 .aiP:not(.aiWide) .aiM.ai{max-width:min(96%,606px)}.aiP:not(.aiWide) .aiM.ai .aiB{max-width:100%}
 /* an answer made only of cards has no bubble around it (a frame inside a frame): the cards are the answer */
-/* ---- jokes: Uri laughs. One timeline per card (--p is when the punchline lands); only transform and opacity move; a card outside the screen is paused */
-.aiJk{position:relative;overflow:hidden;padding:0;border-radius:20px;background:linear-gradient(160deg,color-mix(in srgb,var(--bc) 15%,var(--card)),var(--card) 72%);border:1px solid color-mix(in srgb,var(--bc) 34%,var(--line));cursor:pointer;-webkit-tap-highlight-color:transparent}
-.aiJkW{position:relative;padding:14px 14px 12px;min-height:96px}
+/* ---- jokes: Uri tells them. One timeline per card (--p is when the punchline lands); only transform and opacity move; a card outside the screen is paused */
+.aiJk{position:relative;overflow:hidden;padding:0;border-radius:20px;background:linear-gradient(165deg,color-mix(in srgb,var(--bc) 14%,var(--card)),var(--card) 68%);border:1px solid color-mix(in srgb,var(--bc) 30%,var(--line));cursor:pointer;-webkit-tap-highlight-color:transparent}
+.aiJkW{position:relative;padding:15px 15px 12px;font-family:system-ui,-apple-system,"Segoe UI","Heebo",Arial,sans-serif}
 .aiJk:not(.on) *,.aiJk:not(.on) *::before,.aiJk:not(.on) *::after{animation-play-state:paused!important}
-.aiJkS{position:relative;font-weight:800;font-size:16.5px;line-height:1.45;animation:jkIn .45s ease-out both}
-.aiJkP{position:relative;margin-top:10px;font-weight:900;font-size:21px;line-height:1.35;color:var(--bc);opacity:0;animation:jkPop .6s var(--p,2s) cubic-bezier(.3,1.4,.5,1) both}
-@supports ((-webkit-background-clip:text) or (background-clip:text)){.aiJkP{background:linear-gradient(120deg,var(--bc),color-mix(in srgb,var(--bc) 38%,#ff6fa5));-webkit-background-clip:text;background-clip:text;color:transparent}}
-.aiJkRow{display:flex;align-items:center;gap:12px;margin-top:10px;min-height:68px}
-.aiJkUri{position:relative;display:inline-block;flex:none;width:66px;height:66px;cursor:pointer;touch-action:manipulation}
-.aiJkUri svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.aiJkUri svg:first-child{animation:jkGone .12s var(--p,2s) forwards}
-.aiJkUri svg:last-child{opacity:0;animation:jkOn .01s var(--p,2s) both,jkShake .5s calc(var(--p,2s) + .1s) ease-in-out infinite;transform-origin:50% 70%}
+.aiJkS{position:relative;z-index:1;font-weight:700;font-size:16.5px;line-height:1.5;animation:jkIn .45s ease-out both}
+.aiJkTell{position:relative;z-index:1;display:flex;align-items:flex-end;gap:13px;margin-top:12px}
+.aiJkUri{position:relative;display:block;flex:none;width:84px;height:75px;cursor:pointer;touch-action:manipulation}
+.aiJkUri>svg{display:block;width:100%;height:100%;overflow:visible;direction:ltr}
+.aiJkUri .jkBody{fill:var(--accent)}.aiJkUri .jkSh{fill:#000;opacity:.16}
+.aiJkUri .jkLeg{fill:color-mix(in srgb,var(--accent) 80%,#000)}
+.aiJkUri .jkArm{fill:none;stroke:var(--accent);stroke-width:4.6;stroke-linecap:round}
+.aiJkUri .jkHand{fill:color-mix(in srgb,var(--accent) 70%,#fff);stroke:var(--accent);stroke-width:1.4}
+.aiJkUri .jkF1{animation:jkGone .12s var(--p,2s) forwards}
+.aiJkUri .jkF2{opacity:0;animation:jkOn .01s var(--p,2s) both}
+.aiJkUri .jkMe{transform-box:view-box;transform-origin:0 0;animation:jkLaugh .6s calc(var(--p,2s) + .1s) ease-in-out infinite}
+.aiJkUri .jkArmL,.aiJkUri .jkArmR{animation:jkClap .3s var(--p,2s) ease-in-out infinite alternate}
 .aiJkUri.aiJkBounce{animation:jkBounce .5s ease-out}
-.aiFace .aiLaugh{fill:var(--uri-eye,color-mix(in srgb,var(--accent) 78%,#000))}.aiFace .aiTongue2{fill:#ff8fab}.aiFace .aiLidL{stroke-width:2.2}
-.aiFace .aiTear{fill:#7cc4ff;transform-box:fill-box;transform-origin:50% 0;animation:jkTear 1s ease-in infinite}.aiFace .aiTearR{animation-delay:.35s}
-.aiJkDr{display:flex;gap:6px;align-items:flex-end;animation:jkGone .15s var(--p,2s) forwards}
-.aiJkDr i{width:9px;height:9px;border-radius:50%;background:var(--bc);animation:jkDot .9s ease-in-out infinite}.aiJkDr i:nth-child(2){animation-delay:.15s}.aiJkDr i:nth-child(3){animation-delay:.3s}
-.aiJkB{margin-inline-start:auto;padding:7px 14px;border-radius:99px;border:1.5px solid var(--bc);background:transparent;color:var(--bc);font:inherit;font-size:13px;font-weight:750;cursor:pointer;animation:jkGone .2s var(--p,2s) forwards}
-.aiJkBu{position:absolute;inset-inline-start:50%;top:56%;width:0;height:0;pointer-events:none}
+.aiJkBub{--bbg:var(--card);--bbr:color-mix(in srgb,var(--bc) 48%,var(--line));position:relative;flex:1;min-width:0;min-height:48px;margin-bottom:16px;padding:11px 14px;display:flex;align-items:center;border-radius:18px;background:var(--bbg);border:1.5px solid var(--bbr)}
+.aiJkBub::before{content:"";position:absolute;left:-6.5px;bottom:13px;width:11px;height:11px;background:var(--bbg);border:solid var(--bbr);border-width:0 0 1.5px 1.5px;transform:rotate(45deg)}
+html[dir=rtl] .aiJkBub::before{left:auto;right:-6.5px;border-width:1.5px 1.5px 0 0}
+.aiJkP{position:relative;width:100%;font-weight:700;font-size:18px;line-height:1.4;color:var(--text);opacity:0;animation:jkPop .55s var(--p,2s) cubic-bezier(.3,1.4,.5,1) both}
+.aiJkDr{position:absolute;inset:0;display:flex;gap:6px;align-items:center;justify-content:center;animation:jkGone .15s var(--p,2s) forwards}
+.aiJkDr i{width:8px;height:8px;border-radius:50%;background:var(--bc);animation:jkDot .9s ease-in-out infinite}.aiJkDr i:nth-child(2){animation-delay:.15s}.aiJkDr i:nth-child(3){animation-delay:.3s}
+.aiJkBu{position:absolute;inset-inline-start:58px;bottom:44px;width:0;height:0;pointer-events:none}
 .aiJkBu i{position:absolute;left:-6px;top:-6px;width:12px;height:12px;opacity:0;animation:jkBurst .9s var(--p,2s) ease-out both}
 .aiJkBu i svg{width:100%;height:100%;fill:#ffd166;display:block}.aiJkBu i:nth-child(3n+2) svg{fill:var(--bc)}.aiJkBu i:nth-child(3n) svg{fill:#ff6fa5}
+.aiFace .aiLaugh{fill:var(--uri-eye,color-mix(in srgb,var(--accent) 78%,#000))}.aiFace .aiTongue2{fill:#ff8fab}.aiFace .aiLidL{stroke-width:2.2}
+.aiFace .aiTear{fill:#7cc4ff;transform-box:fill-box;transform-origin:50% 0;animation:jkTear 1s ease-in infinite}.aiFace .aiTearR{animation-delay:.35s}
 /* stage */
-.aiJk-stage{background:radial-gradient(120% 90% at 50% 0,#43307f 0,#171229 72%);color:#fff;border-color:#ffffff24}
-.aiJk-stage .aiJkW{padding:16px 17% 14px;text-align:center}
-.aiJk-stage .aiJkP{color:#ffd166;background:none;-webkit-text-fill-color:currentColor;text-shadow:0 2px 14px #0008}
-.aiJkCl,.aiJkCr{position:absolute;top:0;bottom:0;width:15%;background:repeating-linear-gradient(90deg,#c0143f 0 9px,#8f0e2f 9px 18px)}
-.aiJkCl{left:0;clip-path:polygon(0 0,100% 0,52% 100%,0 100%)}.aiJkCr{right:0;clip-path:polygon(0 0,100% 0,100% 100%,48% 100%)}
-.aiJkSp{position:absolute;left:18%;right:18%;top:0;bottom:0;background:linear-gradient(#ffffff3d,#ffffff00 85%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);animation:jkSpot .8s ease-out both;pointer-events:none}
-.aiJkSt{position:relative;display:flex;justify-content:center;margin-top:8px}
-.aiJk-stage .aiJkUri{width:78px;height:78px}
-.aiJkTss{position:absolute;inset-inline-end:2%;top:-6px;font-weight:900;font-size:17px;color:#fff;background:#e0457f;border-radius:10px;padding:2px 10px;transform-origin:center;opacity:0;animation:jkTss 1.2s var(--p,2s) ease-out both}
+.aiJk-stage{background:radial-gradient(130% 110% at 50% 0,#4a3690 0,#1a1433 74%);color:#fff;border-color:#ffffff24}
+.aiJk-stage .aiJkS{text-align:center}
+.aiJk-stage .aiJkBub{--bbg:#fff;--bbr:#ffd166}.aiJk-stage .aiJkP{color:#1d2433}
+.aiJkSp{position:absolute;inset-inline-start:-8px;top:0;bottom:0;width:128px;background:linear-gradient(#ffffff38,#ffffff08);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);animation:jkSpot .8s ease-out both;pointer-events:none}
+.aiJkTss{position:absolute;inset-inline-end:2px;bottom:-2px;font-weight:700;font-size:13px;color:#fff;background:#e0457f;border-radius:9px;padding:1px 9px;opacity:0;animation:jkTss 1.2s var(--p,2s) ease-out both}
 /* laugh */
-.aiJk-laugh .aiJkW{display:flex;align-items:center;gap:12px}
-.aiJk-laugh .aiJkUri{width:84px;height:84px}
-.aiJk-laugh .aiJkTxt{flex:1;min-width:0}
-.aiJkHa{position:absolute;inset-inline-start:6px;top:4px;bottom:6px;width:92px;pointer-events:none}
-.aiJkHa i{position:absolute;bottom:34px;font-style:normal;font-weight:900;font-size:15px;color:var(--bc);opacity:0;animation:jkRise 1.9s calc(var(--p,1.3s) + var(--hd,0s)) ease-out infinite}
+.aiJk-laugh .aiJkTell{margin-top:28px}
+.aiJkHa{position:absolute;inset-inline-start:2px;bottom:70px;width:86px;height:0;pointer-events:none}
+.aiJkHa i{position:absolute;bottom:0;font-style:normal;font-weight:700;font-size:14px;color:var(--bc);opacity:0;animation:jkHaUp 1.9s calc(var(--p,1.4s) + var(--hd,0s)) ease-out infinite}
 /* knock: a dialogue */
-.aiJkK{display:flex;flex-direction:column;gap:7px}
+.aiJkK{position:relative;display:flex;flex-direction:column;gap:7px;margin-top:8px}
 .aiJkMsg{max-width:84%;padding:8px 12px;border-radius:16px;font-size:15px;line-height:1.4;background:var(--card);border:1px solid var(--line);opacity:0;animation:jkPop .45s var(--d,0s) cubic-bezier(.3,1.4,.5,1) both}
-.aiJkMsg b{display:block;font-size:11.5px;color:var(--muted);font-weight:750}
+.aiJkMsg b{display:block;font-size:11.5px;color:var(--muted);font-weight:700}
 .aiJkMsg.a{align-self:flex-start;border-end-start-radius:5px}.aiJkMsg.b{align-self:flex-end;background:color-mix(in srgb,var(--bc) 18%,var(--card));border-end-end-radius:5px}
-.aiJkMsg.last{font-weight:850;border-color:var(--bc)}
-.aiJk-knock .aiJkUri{position:absolute;inset-inline-end:10px;bottom:8px;width:52px;height:52px}
-.aiJk-knock .aiJkW{padding-bottom:62px}
+.aiJkMsg.last{font-weight:700;border-color:var(--bc)}
+.aiJk-knock .aiJkTell{margin-top:4px}.aiJk-knock .aiJkUri{width:66px;height:59px}
 /* rofl */
-.aiJkFl{position:relative;display:flex;align-items:center;gap:6px;margin-top:6px;min-height:92px}
-.aiJk-rofl .aiJkUri{width:76px;height:76px;animation:jkRoll 1.2s .3s cubic-bezier(.2,.7,.3,1) both}
-.aiJk-rofl .aiJkUri svg:last-child{animation:jkOn .01s var(--p,1.7s) both,jkRock .55s calc(var(--p,1.7s) + .1s) ease-in-out infinite}
-.aiJkP.sign{margin:0;flex:1;padding:8px 12px;border-radius:14px;background:color-mix(in srgb,var(--bc) 14%,var(--card));-webkit-text-fill-color:currentColor;color:var(--bc);transform-origin:20% 60%}
-.aiJkGnd{position:absolute;inset-inline:14px;bottom:10px;height:3px;border-radius:3px;background:color-mix(in srgb,var(--bc) 30%,transparent)}
+.aiJk-rofl .aiJkUri .jkMe{animation:jkRofl .7s calc(var(--p,1.7s) + .1s) ease-in-out infinite}
 /* the Easter egg: the card goes rainbow, Uri spins, and a secret joke appears */
 .aiJkEgg{animation:jkRainbow 2.4s linear infinite;border-color:#ff6fa5}
 .aiJkEgg .aiJkUri{animation:jkSpin 1s ease-in-out 2}
@@ -1081,8 +1077,13 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
 /* a joke seen before (or no motion): finished and still */
 .aiJkDone *,.aiJkDone *::before,.aiJkDone *::after{animation:none!important}
 .aiJkDone .aiJkP,.aiJkDone .aiJkMsg{opacity:1}
-.aiJkDone .aiJkUri svg:first-child{opacity:0}.aiJkDone .aiJkUri svg:last-child{opacity:1}
-.aiJkDone .aiJkDr,.aiJkDone .aiJkB,.aiJkDone .aiJkBu,.aiJkDone .aiJkTss,.aiJkDone .aiJkHa{display:none}
+.aiJkDone .aiJkUri .jkF1{opacity:0}.aiJkDone .aiJkUri .jkF2{opacity:1}
+.aiJkDone .aiJkDr,.aiJkDone .aiJkBu,.aiJkDone .aiJkTss,.aiJkDone .aiJkHa{display:none}
+.aiM.ai:has(.aiJk) .aiAv{display:none}
+@keyframes jkHaUp{0%{opacity:0;transform:translateY(4px) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translateY(-22px) scale(1.15)}}
+@keyframes jkLaugh{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-3px) rotate(-5deg)}70%{transform:translateY(-1px) rotate(5deg)}}
+@keyframes jkRofl{0%,100%{transform:rotate(-13deg)}50%{transform:translateY(-4px) rotate(13deg)}}
+@keyframes jkClap{from{transform:none}to{transform:translateY(-5px)}}
 @keyframes jkIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes jkPop{0%{opacity:0;transform:scale(.55) rotate(-4deg)}60%{opacity:1;transform:scale(1.1) rotate(2deg)}100%{opacity:1;transform:none}}
 @keyframes jkGone{to{opacity:0;visibility:hidden}}
@@ -1513,16 +1514,25 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
   const jkId = t => { let h = 5381; for (let i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
   const JK_STAR = '<svg viewBox="0 0 10 10"><path d="M5 0l1.2 3.8L10 5 6.2 6.2 5 10 3.8 6.2 0 5l3.8-1.2z"/></svg>';
   const jkBurst = () => { let h = ""; for (let i = 0; i < 10; i++) { const a = Math.PI * 2 * i / 10, d = 44 + (i % 3) * 14; h += '<i style="--bx:' + Math.round(Math.cos(a) * d) + "px;--by:" + Math.round(Math.sin(a) * d) + 'px">' + JK_STAR + "</i>"; } return '<span class="aiJkBu" aria-hidden="true">' + h + "</span>"; };
-  const jkFaces = () => '<span class="aiJkUri" role="img" aria-label="' + esc2(tx("jkUri")) + '">' + uriSVG(URI_CFG, { mood: "happy", kind: "joke" }) + uriSVG(URI_CFG, { mood: "lol", kind: "joke" }) + "</span>";
+  // the full Uri, the same little figure as in the waiting scenes: he stands, tells the joke and cracks up at the punchline
+  const jkFaces = () => {
+    const face = (mood, cls) => uriSVG(URI_CFG, { mood, kind: "joke" }).replace("<svg ", '<svg x="-14" y="-38" width="28" height="28" ').replace('class="aiFace', 'class="aiFace ' + cls);
+    const arm = (cls, x) => '<g class="' + cls + '"><path class="jkArm" d="M0-20Q' + x / 2 + " -11 " + x + ' -15"/><circle class="jkHand" cx="' + x + '" cy="-15" r="4.2"/></g>';
+    return '<span class="aiJkUri" role="img" aria-label="' + esc2(tx("jkUri")) + '"><svg viewBox="-28 -46 56 50" aria-hidden="true" focusable="false"><ellipse class="jkSh" cx="0" cy="1" rx="17" ry="3"/>' +
+      '<rect class="jkLeg" x="-10" y="-9" width="7" height="10" rx="3.2"/><rect class="jkLeg" x="3" y="-9" width="7" height="10" rx="3.2"/>' +
+      '<g class="jkMe">' + arm("jkArmL", -23) + arm("jkArmR", 23) + '<circle class="jkBody" cx="0" cy="-24" r="18"/>' + face("happy", "jkF1") + face("lol", "jkF2") + "</g></svg></span>";
+  };
   function jokeHTML(b) {
     const st = ["reveal", "stage", "laugh", "knock", "rofl"].includes(b.s) ? b.s : "reveal", lines = Array.isArray(b.it) ? b.it : [];
     const setup = esc2(b.ti || ""), punch = esc2(b.tx || ""), id = jkId((b.ti || "") + "|" + (b.tx || "") + "|" + lines.map(l => l.l).join("|"));
-    let p = { reveal: 2.1, stage: 2.4, laugh: 1.3, knock: 0.4 + lines.length * 1.15, rofl: 1.7 }[st], inner = "";
-    if (st === "reveal") inner = '<div class="aiJkS" dir="auto">' + setup + '</div><div class="aiJkRow">' + jkFaces() + '<span class="aiJkDr" aria-hidden="true"><i></i><i></i><i></i></span><button type="button" class="aiJkB">' + esc2(tx("jkReveal")) + '</button></div><div class="aiJkP" dir="auto">' + punch + "</div>" + jkBurst();
-    else if (st === "stage") inner = '<i class="aiJkCl"></i><i class="aiJkCr"></i><i class="aiJkSp"></i><div class="aiJkS" dir="auto">' + setup + '</div><div class="aiJkP" dir="auto">' + punch + '</div><div class="aiJkSt">' + jkFaces() + '<span class="aiJkTss" aria-hidden="true">' + esc2(tx("jkTss")) + "</span></div>" + jkBurst();
-    else if (st === "laugh") { const ha = tx("jkHa"); inner = jkFaces() + '<div class="aiJkTxt"><div class="aiJkS" dir="auto">' + setup + '</div><div class="aiJkP" dir="auto">' + punch + '</div></div><span class="aiJkHa" aria-hidden="true">' + ha.map((w, i) => '<i style="left:' + (4 + i * 14) + "%;--hd:" + (i * 0.37).toFixed(2) + 's">' + esc2(w) + "</i>").join("") + "</span>"; }
-    else if (st === "knock") inner = (setup ? '<div class="aiJkS" dir="auto">' + setup + "</div>" : "") + '<div class="aiJkK">' + lines.map((m, i) => '<div class="aiJkMsg ' + (i % 2 ? "b" : "a") + (i === lines.length - 1 ? " last" : "") + '" style="--d:' + (0.2 + i * 1.15).toFixed(2) + 's">' + (m.w ? "<b>" + esc2(m.w) + "</b>" : "") + "<span>" + esc2(m.l) + "</span></div>").join("") + "</div>" + jkFaces();
-    else inner = '<div class="aiJkS" dir="auto">' + setup + '</div><div class="aiJkFl">' + jkFaces() + '<div class="aiJkP sign" dir="auto">' + punch + "</div></div><i class=\"aiJkGnd\"></i>" + jkBurst();
+    let p = { reveal: 2.1, stage: 2.3, laugh: 1.4, knock: 0.4 + lines.length * 1.15, rofl: 1.7 }[st], inner = "";
+    const s0 = setup ? '<div class="aiJkS" dir="auto">' + setup + "</div>" : "";
+    // the punchline comes out of Uri's mouth: a speech bubble beside him, three dots in it until it lands
+    const tell = extra => '<div class="aiJkTell">' + jkFaces() + '<div class="aiJkBub"><span class="aiJkDr" aria-hidden="true"><i></i><i></i><i></i></span><div class="aiJkP" dir="auto">' + punch + "</div></div>" + (extra || "") + "</div>";
+    if (st === "stage") inner = s0 + tell('<span class="aiJkTss" aria-hidden="true">' + esc2(tx("jkTss")) + "</span>") + '<i class="aiJkSp" aria-hidden="true"></i>' + jkBurst();
+    else if (st === "laugh") inner = s0 + tell('<span class="aiJkHa" aria-hidden="true">' + tx("jkHa").slice(0, 4).map((w, i) => '<i style="left:' + (i * 24) + "%;--hd:" + (i * 0.42).toFixed(2) + 's">' + esc2(w) + "</i>").join("") + "</span>");
+    else if (st === "knock") inner = s0 + '<div class="aiJkK">' + lines.map((m, i) => '<div class="aiJkMsg ' + (i % 2 ? "b" : "a") + (i === lines.length - 1 ? " last" : "") + '" style="--d:' + (0.2 + i * 1.15).toFixed(2) + 's">' + (m.w ? "<b>" + esc2(m.w) + "</b>" : "") + "<span>" + esc2(m.l) + "</span></div>").join("") + '</div><div class="aiJkTell">' + jkFaces() + "</div>";
+    else inner = s0 + tell() + jkBurst();
     return uiBk(b, "aiJk aiJk-" + st, '<div class="aiJkW" data-jk="' + id + '" style="--p:' + p.toFixed(2) + 's">' + inner + "</div>", false);
   }
   const jkReduced = () => document.body.classList.contains("calm") || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -2080,6 +2090,7 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
   /* ------------------------------------------------------------ state */
   let fab = null, panel = null, splash = null, intro = null, ms = null, input = null, sendBtn = null, statusEl = null, titleEl = null, histBtn = null, memBtn = null, histMode = false, memMode = false;
   let animFrom = Infinity, loadAnimN = 0, closing = false, loadFail = null;
+  let follow = true, lastTop = 0, lastH = 0, settleTill = 0, watcher = null;      // follow: the student has not scrolled up
   let msgs = [], conv = null, busy = false, ctl = null, gen = 0, curBub = null, pushed = false, skipPop = 0, lastPending = "";
 
   const left = () => LS.set("aiLeft", Date.now());
@@ -2103,29 +2114,39 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
 
   const SC_CSS = `
 .aiM.ai:has(.aiSc) .aiAv{visibility:hidden}
-html .aiP .aiM.ai.aiPend:has(.aiSc){background:none;border-color:transparent;box-shadow:none}
-.aiM.ai .aiB:has(.aiSc){background:transparent;border-color:transparent;box-shadow:none;padding:0}
-.aiSc{display:flex;flex-direction:column;align-items:center;gap:2px;width:min(230px,70vw);animation:scIn .28s ease-out both}
-.aiSc.out{animation:scOut .16s ease-in forwards}
-.aiSc svg.aiScS{display:block;width:100%;height:auto;overflow:visible;direction:ltr}
-.aiScT{font-size:13px;line-height:1.35;color:var(--muted);text-align:center;max-width:100%;overflow-wrap:anywhere}
-.aiP.aiCompact .aiSc{width:176px}.aiP.aiTiny .aiSc{width:128px}.aiP.aiTiny .aiScT{display:none}
+.aiStage{position:relative;width:min(260px,72vw);height:134px;overflow:hidden;display:flex;flex-direction:column;align-items:center}
+.aiStage>.aiDots,.aiStage>.aiAct{align-self:flex-start;margin:10px 8px}
+.aiM.ai .aiB:has(.aiStage),.aiM.ai .aiB:has(>.aiSc){background:transparent;border-color:transparent;box-shadow:none;padding:0}
+.aiM.ai.aiStaged{align-items:flex-start;min-height:134px;flex-shrink:0}
+.aiP.aiCompact .aiStage{height:108px}.aiP.aiCompact .aiM.ai.aiStaged{min-height:108px}
+.aiP.aiTiny .aiStage{height:66px}.aiP.aiTiny .aiM.ai.aiStaged{min-height:66px}
+.aiSc{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;animation:scIn .24s ease-out both}
+.aiSc.ghost{position:absolute;top:0;left:0;right:0;animation:scOut .24s ease-in forwards;pointer-events:none}
+.aiSc.ghost .scU,.aiSc.ghost .aiScT{display:none}
+.aiSc svg.aiScS{display:block;width:230px;max-width:100%;height:auto;overflow:visible;direction:ltr}
+.aiScT{width:100%;height:18px;font-size:13px;line-height:18px;color:var(--muted);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aiP.aiCompact .aiSc svg.aiScS{width:176px}.aiP.aiTiny .aiSc svg.aiScS{width:128px}.aiP.aiTiny .aiScT{display:none}
+.aiB.aiRedraw{position:relative;min-height:134px}
+.aiB.aiRedraw>:not(.aiOver){opacity:.16;transition:opacity .25s}
+.aiOver{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center}
+.aiOver .aiSc{width:min(260px,100%)}
+.aiSc .arm{fill:none;stroke:var(--accent);stroke-width:4.6;stroke-linecap:round}
 .aiSc .f{fill:var(--card);stroke:var(--accent);stroke-width:1.6;stroke-linejoin:round}
 .aiSc .t{fill:color-mix(in srgb,var(--accent) 16%,var(--card));stroke:var(--accent);stroke-width:1.6;stroke-linejoin:round}
 .aiSc .a{fill:var(--accent)}
 .aiSc .l{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .aiSc .g{fill:none;stroke:color-mix(in srgb,var(--muted) 55%,transparent);stroke-width:1.6;stroke-linecap:round}
 .aiSc .y{fill:#ffd166}.aiSc .p{fill:#ff6fa5}.aiSc .o{fill:var(--ok,#22a55e)}.aiSc .w{fill:#fff}
-.aiSc .body{fill:var(--accent)}.aiSc .hand{fill:color-mix(in srgb,var(--accent) 62%,#fff);stroke:var(--card);stroke-width:1.2}
+.aiSc .body{fill:var(--accent)}.aiSc .hand{fill:color-mix(in srgb,var(--accent) 70%,#fff);stroke:var(--accent);stroke-width:1.4}
 .aiSc .leg{fill:color-mix(in srgb,var(--accent) 80%,#000)}.aiSc .shadow{fill:#000;opacity:.12}
 .aiSc .dim{fill:color-mix(in srgb,var(--muted) 45%,var(--card))}
 .aiSc g,.aiSc rect,.aiSc path,.aiSc circle,.aiSc text{transform-box:fill-box;transform-origin:center}
 .aiSc .walk{animation:scWalk .6s cubic-bezier(.3,.7,.3,1) both}
 .aiSc .walk .legL{animation:scStep .2s ease-in-out 3 alternate}.aiSc .walk .legR{animation:scStep .2s .1s ease-in-out 3 alternate}
 .aiSc .bob{animation:scBob 1.6s .6s ease-in-out infinite}
-@keyframes scIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@keyframes scOut{to{opacity:0;transform:translateY(-6px)}}
-@keyframes scWalk{from{transform:translateX(34px)}to{transform:none}}
+@keyframes scIn{from{opacity:0}to{opacity:1}}
+@keyframes scOut{to{opacity:0}}
+@keyframes scWalk{from{transform:translateX(var(--wx,34px))}to{transform:none}}
 @keyframes scStep{from{transform:none}to{transform:translateY(-3px)}}
 @keyframes scBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
 /* archive: the drawer slides out, a page rises from it into Uri's hand */
@@ -2219,12 +2240,18 @@ html .aiP .aiM.ai.aiPend:has(.aiSc){background:none;border-color:transparent;box
   const scStyle = () => { if (scStyled) return; scStyled = true; const s = document.createElement("style"); s.textContent = SC_CSS; document.head.appendChild(s); };
 
   // Uri on foot: the face from the avatar (with whatever the admin dressed him in) on a round body, two feet, a hand. (x = his middle; the ground is at y 82)
-  const scHand = (x, y, cls) => '<g class="' + (cls || "") + '"><circle class="hand" cx="' + x + '" cy="' + y + '" r="4.4"/></g>';
+  const scHand = (x, y, cls) => ({ x, y, c: cls || "" });
+  // an arm runs from inside the body to the palm and moves with it, so a hand is never a loose dot
+  const scArm = h => '<g class="' + h.c + '"><path class="arm" d="M0-20Q' + h.x / 2 + " " + ((h.y - 20) / 2 + 6) + " " + h.x + " " + h.y + '"/></g>';
+  const scPalm = h => '<g class="' + h.c + '"><circle class="hand" cx="' + h.x + '" cy="' + h.y + '" r="4.2"/></g>';
+  let scFrom = null, scAt = 0;             // where Uri stood in the previous scene, and where he stands in this one
   function scUri(x, o) {
     const p = o || {}, face = uriSVG(URI_CFG, { mood: p.mood || "happy", kind: "scene" }).replace("<svg ", '<svg x="-14" y="-38" width="28" height="28" ');
-    return '<g transform="translate(' + x + ',82)"><g class="' + (p.still ? "" : "walk") + '"><ellipse class="shadow" cx="0" cy="1" rx="17" ry="3"/>' +
+    const left = p.hands || scHand(-22, -14), right = scHand(22, -14), wx = scFrom === null ? 34 : scFrom - x;
+    scAt = x;
+    return '<g class="scU" transform="translate(' + x + ',82)"><g class="' + (p.still && scFrom === null ? "" : "walk") + '" style="--wx:' + wx + 'px"><ellipse class="shadow" cx="0" cy="1" rx="17" ry="3"/>' +
       '<g class="legL' + (p.tap ? " tap" : "") + '"><rect class="leg" x="-10" y="-9" width="7" height="10" rx="3.2"/></g><g class="legR"><rect class="leg" x="3" y="-9" width="7" height="10" rx="3.2"/></g>' +
-      '<g class="' + (p.cls || "bob") + '"><circle class="body" cx="0" cy="-24" r="18"/>' + face + (p.hands || scHand(-19, -19)) + "</g></g></g>";
+      '<g class="' + (p.cls || "bob") + '">' + scArm(left) + scArm(right) + '<circle class="body" cx="0" cy="-24" r="18"/>' + face + scPalm(left) + scPalm(right) + "</g></g></g>";
   }
   const scStar4 = (x, y, r, cls) => '<g class="' + (cls || "") + '"><path class="y" d="M' + x + " " + (y - r) + "l" + r * 0.3 + " " + r * 0.7 + "l" + r * 0.7 + " " + r * 0.3 + "l" + -r * 0.7 + " " + r * 0.3 + "l" + -r * 0.3 + " " + r * 0.7 + "l" + -r * 0.3 + " " + -r * 0.7 + "l" + -r * 0.7 + " " + -r * 0.3 + "l" + r * 0.7 + " " + -r * 0.3 + 'z"/></g>';
   const scLines = (x, y, w, n, gap) => { let h = ""; for (let i = 0; i < n; i++) h += '<path class="g" d="M' + x + " " + (y + i * gap) + "h" + (i === n - 1 ? w * 0.6 : w) + '"/>'; return h; };
@@ -2261,41 +2288,52 @@ html .aiP .aiM.ai.aiPend:has(.aiSc){background:none;border-color:transparent;box
       scUri(142, { hands: scHand(-51, -36, "dip") }),
     think: () => '<circle class="bulb l" cx="70" cy="34" r="13" style="stroke:var(--accent)"/><path class="l" d="M65 46h10M66 50h8M68 54h4"/><path class="l" d="M66 33l4 5 4-5"/>' +
       '<g class="rays"><path d="M70 12v5M48 34h5M87 34h5M54 18l4 4M86 18l-4 4" stroke="#ffd166" stroke-width="2.6" stroke-linecap="round" fill="none"/></g>' +
-      '<circle class="a dot" cx="96" cy="56" r="2.6"/><circle class="a dot dot2" cx="104" cy="49" r="3.2"/><circle class="a dot dot3" cx="113" cy="41" r="3.8"/>' + scUri(144, { mood: "think", hands: scHand(-8, -44, "scratch") }),
+      '<circle class="a dot" cx="96" cy="56" r="2.6"/><circle class="a dot dot2" cx="104" cy="49" r="3.2"/><circle class="a dot dot3" cx="113" cy="41" r="3.8"/>' + scUri(144, { mood: "think", hands: scHand(-19, -40, "scratch") }),
     queue: () => '<g class="glass"><path class="f" d="M40 40h20l-7 14 7 14H40l7-14z"/><path class="y" d="M45 45h10l-5 8zM43 66h14l-7-8z"/><path class="l" d="M37 38h26M37 70h26"/></g>' +
       [[88, "wait"], [116, "wait wait2"]].map(([x, c]) => '<g class="' + c + '"><circle class="dim" cx="' + x + '" cy="58" r="11"/><circle class="w" cx="' + (x - 4) + '" cy="56" r="1.6"/><circle class="w" cx="' + (x + 1) + '" cy="56" r="1.6"/><rect class="dim" x="' + (x - 6) + '" y="72" width="4" height="10" rx="2"/><rect class="dim" x="' + (x + 2) + '" y="72" width="4" height="10" rx="2"/></g>').join("") +
       scUri(150, { tap: true }),
     sleep: () => '<g class="alarm"><circle class="f" cx="72" cy="62" r="15"/><path class="l" d="M72 54v8l6 3M62 45l-7 6M82 45l7 6M62 74l-4 6M82 74l4 6"/></g>' +
       '<g class="zzz"><text x="146" y="34">z</text></g><g class="zzz zzz2"><text x="150" y="30">Z</text></g><g class="zzz zzz3"><text x="154" y="28">z</text></g>' + scUri(134, { mood: "sleepy", still: true, cls: "breathe", hands: scHand(-19, -12) }),
   };
-  function sceneHTML(id, status) {
+  function sceneHTML(id, status, from) {
     const draw = SC_DRAW[id]; if (!draw) return "";
     scStyle();
-    return '<div class="aiSc" role="status" data-sc="' + id + '" aria-label="' + esc2(status || "…") + '"><svg class="aiScS" viewBox="30 8 160 78" aria-hidden="true" focusable="false">' + draw() + "</svg>" +
-      (status ? '<div class="aiScT" dir="auto">' + esc2(status) + "…</div>" : "") + "</div>";
+    scFrom = typeof from === "number" && isFinite(from) ? from : null;
+    const art = draw();
+    scFrom = null;
+    return '<div class="aiSc" role="status" data-sc="' + id + '" data-x="' + scAt + '" aria-label="' + esc2(status || "…") + '"><svg class="aiScS" viewBox="30 8 160 78" aria-hidden="true" focusable="false">' + art + "</svg>" +
+      '<div class="aiScT" dir="auto">' + (status ? esc2(status) + "…" : "") + "</div></div>";
   }
 
   /* ------------------------------------------------------------ rendering */
   // what the bot is doing: only the real actions (Moodle, memory), as one line that spins; when it is done the line goes and the next one comes
   const DOTS = '<span class="aiDots" aria-label="…"><i></i><i></i><i></i></span>';
-  const activityHTML = (status, sc, calm) => sc && !calm && scOn(sc) ? sceneHTML(sc, status) : status ? '<div class="aiAct" role="status">' +
+  const actBody = (status, sc, calm) => sc && !calm && scOn(sc) ? sceneHTML(sc, status) : status ? '<div class="aiAct" role="status">' +
     '<div class="aiStp now"><i class="aiSi"></i><span>' + esc2(status) + "…</span></div></div>" : DOTS;
+  // with scenes on, the whole wait happens on a stage of one size: dots, scenes and lines change inside it and the chat does not move
+  const scAny = () => ((URI_CFG && URI_CFG.scenes) || {}).on !== false && !jkReduced();
+  const activityHTML = (status, sc, calm, stage) => { if (!stage) return actBody(status, sc, calm); scStyle(); return '<div class="aiStage">' + actBody(status, sc, calm) + "</div>"; };
   // what the bot remembered or forgot in this answer
   const chipsHTML = mem => (mem || []).map((e, i) => '<div class="aiMemChip' + (e.op === "del" ? " del" : "") + (e.undone ? " undone" : "") + '"><span class="aiMemI">' + I_BRAIN + '</span><span class="aiMemT">' +
     esc2((e.op === "del" ? tx("memGone") : tx("memSaved")) + ": " + (e.text || "")) + "</span>" + (e.op === "add" && !e.undone ? '<button type="button" data-undo="' + esc2(e.id || "") + '">' + esc2(tx("memUndo")) + "</button>" : e.undone ? "<span>" + esc2(tx("memUndone")) + "</span>" : "") + "</div>").join("");
   const toolLabel = e => { const k = "tl_" + e.name; return (TX[lang()][k] || TX.he[k]) ? tx(k, e.arg) : tx("tlGeneric"); };
   // the steps queue up and each one stays at least 0.7s, so the student can read what Uri is doing; the answer's first words cut it short
   function paintAct(ai) {
-    if (!curBub || ai.content) return;
-    const old = curBub.querySelector(".aiAct, .aiSc"), sc = ai.sc && !ai.calm && scOn(ai.sc) ? ai.sc : "";
-    const draw = () => { if (curBub && !ai.content) { curBub.innerHTML = activityHTML(ai.status, ai.sc, ai.calm); scrollEnd(false); } };
-    if (sc && old && old.dataset.sc === sc && !old.classList.contains("out")) {          // the same scene goes on playing, only its line changes
-      let t = old.querySelector(".aiScT");
-      if (!ai.status) { if (t) t.remove(); return; }
-      if (!t) { t = document.createElement("div"); t.className = "aiScT"; t.dir = "auto"; old.appendChild(t); }
-      t.textContent = ai.status + "…"; old.setAttribute("aria-label", ai.status); return;
+    if (!curBub || ai.content || ai.redraw) return;
+    const box = curBub.querySelector(".aiStage") || curBub;
+    const old = box.querySelector(".aiAct, .aiSc:not(.ghost)"), sc = ai.sc && !ai.calm && scOn(ai.sc) ? ai.sc : "";
+    const draw = () => { if (curBub && !ai.content && !ai.redraw && box.isConnected) { box.innerHTML = actBody(ai.status, ai.sc, ai.calm); scrollEnd(false); } };
+    if (sc && old && old.dataset.sc) {
+      if (old.dataset.sc === sc) {                                     // the same scene goes on playing, only its line changes
+        const t = old.querySelector(".aiScT"); if (t) t.textContent = ai.status ? ai.status + "…" : "";
+        if (ai.status) old.setAttribute("aria-label", ai.status);
+        return;
+      }
+      old.classList.add("ghost"); old.removeAttribute("role"); setTimeout(() => old.remove(), 260);   // the old props fade while Uri walks to the next ones
+      box.insertAdjacentHTML("beforeend", sceneHTML(sc, ai.status, +old.dataset.x));
+      return;
     }
-    if (old && (ai.status || sc)) { old.classList.add("out"); clearTimeout(ai.swapT); ai.swapT = setTimeout(draw, 170); }       // the finished step fades away completely, then the next one comes
+    if (old && old.classList.contains("aiAct") && (ai.status || sc)) { old.classList.add("out"); clearTimeout(ai.swapT); ai.swapT = setTimeout(draw, 170); }
     else draw();
   }
   function pumpAct(ai) {
@@ -2323,8 +2361,14 @@ html .aiP .aiM.ai.aiPend:has(.aiSc){background:none;border-color:transparent;box
     if (e.s === "tool") { setActivity(ai, toolLabel(e), SC_TOOLS[e.name] || "door"); return; }       // every real action, in order
     if (e.s === "write" && ai.status) { setActivity(ai, ""); return; }                           // done: the dots come back
     if (e.s === "visual") {                                                                     // the iron rule: the text so far is being redrawn as cards
-      ai.content = ""; ai.lastHtml = ""; ai.pending = true; ai.status = ""; ai.steps = []; ai.stepQ = [];
-      if (curBub) { curBub.classList.remove("aiStream"); const r = curBub.closest(".aiM"); if (r) r.classList.add("aiPend"); }
+      const drawn = curBub && curBub.classList.contains("aiStream");
+      ai.content = ""; ai.lastHtml = ""; ai.pending = true; ai.status = ""; ai.steps = []; ai.stepQ = []; clearTimeout(ai.stepTm); ai.stepTm = 0;
+      if (drawn) {                                  // text is on screen: it stays, dimmed, with Uri sorting on top of it, until the cards are ready (nothing collapses)
+        ai.redraw = true; curBub.classList.remove("aiStream"); curBub.classList.add("aiRedraw");
+        if (!ai.calm && scOn("cards")) curBub.insertAdjacentHTML("beforeend", '<div class="aiOver">' + sceneHTML("cards", tx("tlVisual")) + "</div>");
+        return;
+      }
+      if (curBub) { const r = curBub.closest(".aiM"); if (r) r.classList.add("aiPend"); }
       setActivity(ai, tx("tlVisual"), "cards");
     }
   }
@@ -2336,7 +2380,7 @@ html .aiP .aiM.ai.aiPend:has(.aiSc){background:none;border-color:transparent;box
     if (role !== "user") { const av = document.createElement("div"); av.className = "aiAv"; av.innerHTML = opts && opts.bad ? FACE_DEAD : FACE; row.appendChild(av); }
     const b = document.createElement("div"); b.className = "aiB"; b.dir = "auto";
     if (role === "user") b.textContent = content;
-    else if (opts && opts.pending && !content) b.innerHTML = activityHTML(opts.status, opts.sc, opts.calm);
+    else if (opts && opts.pending && !content) b.innerHTML = activityHTML(opts.status, opts.sc, opts.calm, opts.stage);
     else { b.innerHTML = md(content) + chipsHTML(opts && opts.mem); tidyQuick(b); }
     if (!(opts && opts.pending && !content)) { b.tabIndex = 0; b.setAttribute("aria-haspopup", "menu"); }   // reachable from the keyboard (the Menu key opens the same menu)
     row.appendChild(b);
@@ -2366,7 +2410,9 @@ html .aiP .aiM.ai.aiPend:has(.aiSc){background:none;border-color:transparent;box
     ms.querySelectorAll(".aiPoll,.aiQuick").forEach(c => { if (c.closest(".aiM") !== last) { c.classList.add("aiLocked"); c.querySelectorAll("button,input").forEach(b => { b.disabled = true; }); } });
   }
 
-  function renderMsgs() {
+  // "stay": an answer just ended, the list keeps its place instead of being scrolled again
+  function renderMsgs(stay) {
+    const was = ms.scrollTop;
     const fromHist = histMode || memMode;
     histMode = false; memMode = false; setMode();
     ms.innerHTML = ""; curBub = null;
@@ -2374,8 +2420,12 @@ html .aiP .aiM.ai.aiPend:has(.aiSc){background:none;border-color:transparent;box
     const sent = animFrom !== Infinity;                                   // just sent: the new messages rise in
     const from = sent ? animFrom : (loadAnimN ? Math.max(0, msgs.length - loadAnimN) : Infinity);   // just opened: the last few come in one by one
     msgs.forEach((m, i) => {
-      const { row, b } = bubble(m.role, m.content, { pending: m.pending, bad: !!m.err, status: m.status, mem: m.mem, sc: m.sc, calm: m.calm });
+      const { row, b } = bubble(m.role, m.content, { pending: m.pending, bad: !!m.err, status: m.status, mem: m.mem, sc: m.sc, calm: m.calm, stage: m.stage });
       row.dataset.i = i;
+      if (m.stage && m.role !== "user" && i === msgs.length - 1) {          // the room kept for the scene; after the answer it closes up softly
+        row.classList.add("aiStaged");
+        if (!m.pending) { m.stage = false; release(row); }
+      }
       if (i >= from && !(sent && m.role === "user")) {                    // (the sent message is started by send(), from the input bar)
         row.classList.add("aiIn"); row.style.setProperty("--ad", ((i - from) * (sent ? 170 : 45)) + "ms"); if (!sent) row.style.setProperty("--fy", "12px");
       }
@@ -2389,7 +2439,9 @@ html .aiP .aiM.ai.aiPend:has(.aiSc){background:none;border-color:transparent;box
     });
     animFrom = Infinity; loadAnimN = 0;
     if (fromHist) swapAnim();
-    lockOldPolls(); scrollEnd(true);
+    lockOldPolls();
+    if (stay === true) { ms.scrollTop = was; if (follow) toEnd(); } else scrollEnd(true);
+    watch();
   }
 
   function addErr(b, m, isLast) {
@@ -2403,9 +2455,23 @@ html .aiP .aiM.ai.aiPend:has(.aiSc){background:none;border-color:transparent;box
   const atEnd = () => ms.scrollHeight - ms.scrollTop - ms.clientHeight < 90;
   // a new message glides into view; while an answer streams the list just stays glued to the end (no competing animations = no shaking)
   function scrollEnd(force) {
-    if (!(force || atEnd())) return;
+    if (force) follow = true; else if (!follow) return;
     if (force && !busy && !matchMedia("(prefers-reduced-motion: reduce)").matches) { try { ms.scrollTo({ top: ms.scrollHeight, behavior: "smooth" }); return; } catch (e) {} }
-    ms.scrollTop = ms.scrollHeight;
+    if (force) ms.scrollTop = ms.scrollHeight; else toEnd();
+  }
+  // the end by layout: a row that is still sliding in (transform) does not count, so the list never overshoots and springs back
+  // (a little growth, a line of text, is followed at once; a whole card that lands glides into view)
+  function toEnd() {
+    const l = ms.lastElementChild; if (!l) return;
+    const top = l.offsetTop - (l.offsetParent === ms ? 0 : ms.offsetTop);
+    const to = Math.max(0, top + l.offsetHeight + (parseFloat(getComputedStyle(ms).paddingBottom) || 0) - ms.clientHeight);
+    if (to - ms.scrollTop > 40 && !jkReduced()) { try { ms.scrollTo({ top: to, behavior: "smooth" }); return; } catch (e) {} }
+    ms.scrollTop = to;
+  }
+  // whatever changes the height (a scene, the text, cards, the status line under the list), an answer on its way keeps the list on its end
+  function watch() { if (!watcher) return; watcher.disconnect(); watcher.observe(ms); if (ms.lastElementChild) watcher.observe(ms.lastElementChild); }
+  function release(row) {
+    requestAnimationFrame(() => { void row.offsetHeight; settleTill = performance.now() + 700; row.style.transition = "min-height .35s ease"; row.style.minHeight = "0px"; setTimeout(() => { row.classList.remove("aiStaged"); row.style.transition = row.style.minHeight = ""; }, 450); });
   }
 
   function setMode() {
@@ -3097,13 +3163,13 @@ html .aiP .aiM.ai.aiPend:has(.aiSc){background:none;border-color:transparent;box
     animFrom = msgs.length;
     msgs.push({ role: "user", content: text });
     const ai = { role: "assistant", content: "", pending: true }; msgs.push(ai);
+    ai.calm = SC_CALM_Q.test(text); ai.stage = !ai.calm && scAny(); follow = true;
     setBusy(true); renderMsgs(); busy = true; curBub = ms.lastElementChild.querySelector(".aiB");
     const ur = ms.children[msgs.length - 2];
     // the rise starts at the input bar, but never more than 280px below the message (a short chat must not make it fly across the screen)
     if (ur) { ur.style.setProperty("--fy", Math.min(280, Math.max(0, Math.round(from.top - ur.getBoundingClientRect().top))) + "px"); void ur.offsetWidth; ur.classList.add("aiIn"); }
-    ai.calm = SC_CALM_Q.test(text);
     const isJoke = SC_JOKE_Q.test(text);
-    ai.scT = setTimeout(() => { ai.scT = 0; if (ai.pending && !ai.content && !ai.sc && !ai.calm && scOn(isJoke ? "joke" : "think")) { ai.sc = isJoke ? "joke" : "think"; paintAct(ai); } }, isJoke ? 120 : 550);
+    ai.scT = setTimeout(() => { ai.scT = 0; if (ai.pending && !ai.content && !ai.sc && !ai.calm && scOn(isJoke ? "joke" : "think")) { ai.sc = isJoke ? "joke" : "think"; paintAct(ai); } }, isJoke ? 120 : 300);
     const wake = setTimeout(() => { setStatus(tx("wake")); if (!ai.content && !ai.status) { ai.sc = "sleep"; paintAct(ai); } }, 6000);
     ctl = new AbortController(); const myCtl = ctl;
     try {
@@ -3157,9 +3223,11 @@ html .aiP .aiM.ai.aiPend:has(.aiSc){background:none;border-color:transparent;box
       };
       const upd = () => {
         if (!ai.content) return;                   // only events so far: the steps stay
+        const body = md(ai.content), h = (body ? withCaret(body) : "") + chipsHTML(ai.mem);
+        if (!h) return;                            // a card still on its way: the scene goes on
         const first = ai.pending; ai.pending = false; ai.status = ""; ai.stepQ = []; clearTimeout(ai.stepTm); ai.stepTm = 0; clearTimeout(ai.swapT); ai.swapT = 0;
         if (curBub) {
-          const h = (withCaret(md(ai.content)) + chipsHTML(ai.mem)) || curBub.innerHTML;
+          if (ai.redraw) { ai.redraw = false; curBub.classList.remove("aiRedraw"); }
           curBub.classList.add("aiStream");
           if (h !== ai.lastHtml) { ai.lastHtml = h; curBub.innerHTML = h; tidyQuick(curBub); }                // not re-drawn when nothing changed
           if (first) { const r = curBub.closest(".aiM"); if (r) r.classList.remove("aiPend"); curBub.classList.remove("aiFill"); void curBub.offsetWidth; curBub.classList.add("aiFill"); }   // the dots turn into the answer
@@ -3176,12 +3244,13 @@ html .aiP .aiM.ai.aiPend:has(.aiSc){background:none;border-color:transparent;box
         }
         feed(dec.decode()); if (raf) cancelAnimationFrame(raf); upd();
       }
+      ai.pending = false; ai.redraw = false;
       if (!ai.content.trim()) throw new AiErr("gen");
       if (curBub) curBub.classList.remove("aiStream");
     } catch (e) {
       clearTimeout(wake); setStatus("");
       ai.pending = false;
-      if (e && e.name === "AbortError") { const ix = msgs.indexOf(ai); if (!ai.content.trim() && ix >= 0) msgs.splice(ix, 1); }   // stopped by the student: keep what arrived
+      if (e && e.name === "AbortError") { const ix = msgs.indexOf(ai); if (!ai.content.trim() && ix >= 0) { msgs.splice(ix, 1); ai.dropped = true; } }   // stopped by the student: keep what arrived
       else {
         const partial = ai.content.trim();
         ai.err = partial ? tx("cut") : errText(e); ai.retry = !partial && !(e && e.kind === "moodle");
@@ -3192,7 +3261,8 @@ html .aiP .aiM.ai.aiPend:has(.aiSc){background:none;border-color:transparent;box
       setBusy(false); left();
       if (!ai.err && ai.content && ai.content.trim()) ai.justDone = true;
       refreshRail();
-      if (panel && !panel.hidden && !histMode && !memMode && msgs.includes(ai)) renderMsgs();
+      ai.redraw = false; settleTill = performance.now() + 700;
+      if (panel && !panel.hidden && !histMode && !memMode && (msgs.includes(ai) || ai.dropped)) renderMsgs(true);      // stopped before a word: its row (and scene) goes too
     }
   }
 
@@ -3434,6 +3504,12 @@ html .aiP .aiM.ai.aiPend:has(.aiSc){background:none;border-color:transparent;box
     // Uri himself: the settings come from the server (no movements: he only blinks)
     { uriApplyLook(URI_CFG); uriFetch(true); uriLive(); }
     ms = panel.querySelector(".aiMs"); input = panel.querySelector("textarea"); sendBtn = panel.querySelector(".aiSd");
+    ms.addEventListener("scroll", () => {
+      const t = ms.scrollTop, h = ms.scrollHeight;
+      if (t < lastTop - 4 && h >= lastH) follow = false; else if (h - t - ms.clientHeight < 40) follow = true;      // up by hand, not because the list got shorter
+      lastTop = t; lastH = h;
+    }, { passive: true });
+    if (typeof ResizeObserver === "function") watcher = new ResizeObserver(() => { if (follow && (busy || performance.now() < settleTill) && !histMode && !memMode) toEnd(); });
     splash = panel.querySelector(".aiSplash"); statusEl = panel.querySelector(".aiSt"); titleEl = panel.querySelector(".aiTt .aiTl"); histBtn = panel.querySelector('[data-a="hist"]'); memBtn = panel.querySelector('[data-a="mem"]');
 
     panel.querySelector('[data-a="close"]').onclick = () => close();
