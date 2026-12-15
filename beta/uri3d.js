@@ -1,0 +1,212 @@
+/* Uri in 3D. Loaded by chat.js ON DEMAND (only when the admin's look is "3d", and only the first time a waiting scene or a joke needs him), never with the page.
+   One shared WebGL renderer draws every Uri on the screen, one after another, into small 2D canvases, so the chat never holds more than one GL context.
+   The little canvases are made by chat.js (class "u3" + data-* with the pose); this file only animates them. If anything fails here chat.js draws the classic flat Uri.
+   The poses are the ones of the flat scenes (the hand targets are in the same svg units), so the props the scenes draw stay in his hands. */
+import * as THREE from "./three.module.min.js";
+import { RoundedBoxGeometry } from "./three-rbox.js";
+
+const S = 11;                                                   // svg units per 3d unit
+let R = null, scene = null, cam = null, lost = false, raf = 0, last = 0;
+const insts = new Set(), faceCache = new Map();
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+
+export function init() {
+  if (R) return !lost;
+  try {
+    const c = document.createElement("canvas");
+    R = new THREE.WebGLRenderer({ canvas: c, alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: "low-power" });
+    if (!R.getContext()) throw new Error("no gl");
+    R.outputColorSpace = THREE.SRGBColorSpace; R.toneMapping = THREE.NoToneMapping; R.setClearColor(0x000000, 0); R.setPixelRatio(1);
+    c.addEventListener("webglcontextlost", e => { e.preventDefault(); lost = true; });
+    scene = new THREE.Scene();
+    scene.add(new THREE.HemisphereLight(0xeaf0ff, 0x4a5388, 1.5));
+    const key = new THREE.DirectionalLight(0xffffff, 1.9); key.position.set(-4, 9, 8); scene.add(key);
+    const rim = new THREE.DirectionalLight(0x8fa6ff, 1.4); rim.position.set(6, 4, -6); scene.add(rim);
+    cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 1, 60); cam.position.set(0, 0, 30);
+    return true;
+  } catch (e) { R = null; return false; }
+}
+export const alive = () => !!R && !lost;
+
+/* ---- the face: a white screen with eyes and a mouth, drawn once per mood on a canvas */
+function faceTex(mood, blink) {
+  const key = mood + (blink ? "b" : ""); if (faceCache.has(key)) return faceCache.get(key);
+  const c = document.createElement("canvas"); c.width = 640; c.height = 520; const g = c.getContext("2d");
+  g.fillStyle = "#fff"; g.beginPath(); if (g.roundRect) g.roundRect(8, 8, 624, 504, 150); else g.rect(8, 8, 624, 504); g.fill();
+  const ink = "#26304f"; g.fillStyle = ink; g.strokeStyle = ink; g.lineCap = "round"; g.lineWidth = 26;
+  const eye = (x, y, w, h) => { g.beginPath(); g.ellipse(x, y, w, h, 0, 0, 7); g.fill(); };
+  const gleam = (x, y) => { g.fillStyle = "#fff"; eye(x, y, 11, 14); g.fillStyle = ink; };
+  const lids = (y) => { g.lineWidth = 22; g.beginPath(); g.moveTo(170, y); g.quadraticCurveTo(215, y + 30, 260, y); g.stroke(); g.beginPath(); g.moveTo(380, y); g.quadraticCurveTo(425, y + 30, 470, y); g.stroke(); };
+  const cheeks = (a) => { g.fillStyle = "rgba(255,179,193," + a + ")"; g.beginPath(); g.ellipse(120, 340, 40, 24, 0, 0, 7); g.ellipse(520, 340, 40, 24, 0, 0, 7); g.fill(); g.fillStyle = ink; };
+  if (mood === "happy" || mood === "smile") {
+    if (blink) lids(240); else { eye(215, 235, 38, 52); eye(425, 235, 38, 52); gleam(228, 215); gleam(438, 215); }
+    g.lineWidth = 26; g.beginPath(); g.arc(320, 305, mood === "smile" ? 62 : 78, .18 * Math.PI, .82 * Math.PI); g.stroke(); cheeks(.7);
+  } else if (mood === "think") {
+    eye(215, 215, 36, 48); eye(425, 215, 36, 48); gleam(232, 190); gleam(442, 190);
+    g.lineWidth = 24; g.beginPath(); g.moveTo(270, 345); g.quadraticCurveTo(330, 325, 385, 350); g.stroke();
+    g.lineWidth = 16; g.beginPath(); g.moveTo(170, 150); g.quadraticCurveTo(215, 118, 262, 140); g.stroke(); cheeks(.6);
+  } else if (mood === "wow") {
+    eye(215, 220, 44, 58); eye(425, 220, 44, 58); gleam(230, 198); gleam(440, 198);
+    g.beginPath(); g.ellipse(320, 348, 34, 44, 0, 0, 7); g.fill(); cheeks(.7);
+  } else if (mood === "sleepy") {
+    g.lineWidth = 22; g.beginPath(); g.moveTo(170, 235); g.quadraticCurveTo(215, 262, 260, 235); g.stroke(); g.beginPath(); g.moveTo(380, 235); g.quadraticCurveTo(425, 262, 470, 235); g.stroke();
+    g.beginPath(); g.ellipse(320, 345, 22, 16, 0, 0, 7); g.fill(); cheeks(.5);
+  } else {                                                                            // laugh, lol: eyes squeezed shut, a wide open mouth
+    g.lineWidth = 24; g.beginPath(); g.arc(210, 255, 52, 1.15 * Math.PI, 1.85 * Math.PI); g.stroke(); g.beginPath(); g.arc(430, 255, 52, 1.15 * Math.PI, 1.85 * Math.PI); g.stroke();
+    g.beginPath(); g.moveTo(205, 320); g.quadraticCurveTo(320, 330, 435, 320); g.quadraticCurveTo(425, 450, 320, 455); g.quadraticCurveTo(215, 450, 205, 320); g.fill();
+    g.fillStyle = "#ff7a8a"; g.beginPath(); g.ellipse(320, 425, 62, 30, 0, 0, 7); g.fill(); g.fillStyle = "#fff"; g.fillRect(228, 322, 184, 22);
+    if (mood === "lol") { g.fillStyle = "#7cc4ff"; g.beginPath(); g.ellipse(118, 330, 15, 28, 0, 0, 7); g.fill(); g.beginPath(); g.ellipse(522, 330, 15, 28, 0, 0, 7); g.fill(); }
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; faceCache.set(key, t); return t;
+}
+
+/* ---- the hand motions of the flat scenes (their CSS keyframes, in svg units): [phase 0..1, dx, dy] */
+const KF = {
+  reach: { T: 2.4, d: .55, k: [[0, 0, 0], [.2, 0, 0], [.38, -13, -9], [.68, 2, -10], [.85, 0, 0], [1, 0, 0]] },
+  knock: { T: 3, d: .55, k: [[0, 0, 0], [.06, -7, -3], [.12, 1, -3], [.18, -7, -3], [.24, 1, -3], [.3, -7, -3], [.36, 1, -3], [.4, 0, 0], [.7, -6, 4], [.86, -6, 4], [1, 0, 0]] },
+  hold: { T: 2.6, d: .5, k: [[0, 0, 0], [.22, -7, -2], [.45, -1, 2], [.68, -8, 6], [.86, -2, 7], [1, 0, 0]] },
+  point: { T: 1.5, d: .6, k: [[0, 0, 0], [.5, -8, -4], [1, 0, 0]] },
+  scratch: { T: .84, d: 0, k: [[0, -4, 0], [.5, 4, 1], [1, -4, 0]] },
+  dip: { T: 1, d: 0, k: [[0, 0, -6], [.5, -3, 5], [1, 0, -6]] },
+  toss: { T: .6, d: 0, k: [[0, 0, 0], [.5, -8, -8], [1, 0, 0]] },
+};
+function handOff(cls, t) {
+  const f = KF[cls]; if (!f || t < f.d) return [0, 0];
+  const ph = ((t - f.d) / f.T) % 1, k = f.k;
+  for (let i = 1; i < k.length; i++) if (ph <= k[i][0]) {
+    const a = k[i - 1], b = k[i], u = (ph - a[0]) / Math.max(1e-6, b[0] - a[0]), e = u * u * (3 - 2 * u);
+    return [a[1] + (b[1] - a[1]) * e, a[2] + (b[2] - a[2]) * e];
+  }
+  return [0, 0];
+}
+
+/* ---- the model */
+function color(css, fallback) { try { const c = new THREE.Color(); c.set(css || fallback); return c; } catch (e) { return new THREE.Color(fallback); } }
+function build(accent, spark) {
+  const A = color(accent, "#7c93ff"), W = new THREE.Color(0xffffff), K = new THREE.Color(0x000000);
+  const cHead = A.clone().lerp(W, .22), cBody = A.clone().lerp(W, .08), cHand = A.clone().lerp(W, .72), cLeg = A.clone().lerp(K, .12);
+  const mHead = new THREE.MeshPhysicalMaterial({ color: cHead, roughness: .32, clearcoat: 1, clearcoatRoughness: .18 });
+  const mBody = new THREE.MeshPhysicalMaterial({ color: cBody, roughness: .4, clearcoat: .7, clearcoatRoughness: .3 });
+  const mHand = new THREE.MeshPhysicalMaterial({ color: cHand, roughness: .35, clearcoat: .8 });
+  const mLeg = new THREE.MeshPhysicalMaterial({ color: cLeg, roughness: .4, clearcoat: .5 });
+  const mFace = new THREE.MeshBasicMaterial({ map: faceTex("happy"), transparent: true });
+  const root = new THREE.Group(), upper = new THREE.Group(); upper.position.set(0, .9, 0); root.add(upper);
+  const sph = (r, m) => new THREE.Mesh(new THREE.SphereGeometry(r, 28, 20), m);
+  const cyl = (r, m) => new THREE.Mesh(new THREE.CylinderGeometry(r, r, 1, 18, 1, true), m);
+  // legs (in the root: the feet stay on the ground when he leans)
+  const legs = [-1, 1].map(s => { const g = new THREE.Group(); g.position.set(s * .42, 0, 0); const l = cyl(.24, mLeg); l.scale.y = .5; l.position.set(0, .4, 0); const f = sph(.3, mLeg); f.scale.set(1, .6, 1.35); f.position.set(.04 * s, .17, .18); g.add(l, f); root.add(g); return g; });
+  // body and head are in "upper" (positions are relative to the hips at y .9)
+  const body = sph(.78, mBody); body.scale.set(1, 1.02, .88); body.position.set(0, .55, 0); upper.add(body);
+  const head = new THREE.Group(); head.position.set(0, 2.1, .02);
+  head.add(new THREE.Mesh(new RoundedBoxGeometry(2.45, 1.95, 1.7, 8, .62), mHead));
+  const tail = new THREE.Mesh(new THREE.ConeGeometry(.28, .5, 24), mHead); tail.position.set(-.8, -1.1, .15); tail.rotation.z = .75; tail.scale.set(.8, .8, .6); head.add(tail);
+  const scr = new THREE.Mesh(new THREE.PlaneGeometry(2.05, 1.66), mFace); scr.position.z = .86; head.add(scr);
+  for (const s of [-1, 1]) { const ear = new THREE.Mesh(new THREE.CylinderGeometry(.22, .22, .3, 24), mBody); ear.rotation.z = Math.PI / 2; ear.position.set(s * 1.28, 0, 0); head.add(ear); }
+  if (spark) { const st = new THREE.Mesh(new THREE.OctahedronGeometry(.2), new THREE.MeshPhysicalMaterial({ color: 0xffd966, roughness: .2, emissive: 0xffc933, emissiveIntensity: .5 })); st.position.set(.95, 1.0, .5); st.scale.set(.7, 1.2, .5); head.add(st); }
+  upper.add(head);
+  // arms: upper arm, forearm, joints, hand (moved every frame by the pose)
+  const arms = [-1, 1].map(s => ({ s, up: cyl(.235, mBody), fo: cyl(.225, mBody), sh: sph(.235, mBody), el: sph(.235, mBody), hd: sph(.31, mHand) }));
+  arms.forEach(a => upper.add(a.up, a.fo, a.sh, a.el, a.hd));
+  root.userData = { upper, head, scr, mFace, legs, arms, body, mats: [mHead, mBody, mHand, mLeg, mFace] };
+  return root;
+}
+const SH = [V(-.74, 1.72 - .9, 0), V(.74, 1.72 - .9, 0)];         // shoulders in "upper" space (hips at 0)
+function setTube(m, a, b) { const d = b.clone().sub(a), len = d.length(); m.position.copy(a).add(b).multiplyScalar(.5); m.scale.set(1, Math.max(.001, len), 1); m.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); }
+const LEN = 1.2;                                                  // upper arm and forearm
+function arm(a, side, target, upper, lean) {
+  const s = SH[side], Tg = target.clone();
+  upper.updateMatrixWorld(true); const loc = upper.worldToLocal(Tg.clone());
+  let d = loc.clone().sub(s), dist = d.length();
+  if (dist > LEN * 2 - .05) { d.setLength(LEN * 2 - .05); dist = d.length(); }
+  const h = loc.copy(s).add(d), u = d.clone().normalize();
+  const pole = V(side ? .6 : -.6, -1, .7), pr = pole.sub(u.clone().multiplyScalar(pole.dot(u))).normalize();
+  const hgt = Math.sqrt(Math.max(0, LEN * LEN - (dist / 2) ** 2)), mid = s.clone().add(h).multiplyScalar(.5), e = mid.add(pr.multiplyScalar(hgt));
+  a.sh.position.copy(s); a.el.position.copy(e); a.hd.position.copy(h); setTube(a.up, s, e); setTube(a.fo, e, h);
+}
+
+/* ---- an instance = one little canvas */
+const smooth = (v, a, b) => { const x = Math.min(1, Math.max(0, (v - a) / (b - a))); return x * x * (3 - 2 * x); };
+export function attach(cv) {
+  if (!init() || cv._u3) return false;
+  const d = cv.dataset, o = {
+    cv, ctx: cv.getContext("2d"), t0: performance.now(), kind: d.kind || "scene", mood: d.mood || "happy", hx: +d.hx || -22, hy: isNaN(+d.hy) ? -14 : +d.hy, hc: d.hc || "",
+    tap: d.tap === "1", still: d.still === "1", cls: d.cls || "bob", wx: +d.wx || 0, w: +d.w || 80, h: +d.h || 80, g: +d.g || 4, vis: true, card: null, lolAt: 0, endEl: null, nextCheck: 0,
+  };
+  const st = getComputedStyle(document.querySelector(".aiP") || document.documentElement);
+  o.m = build(st.getPropertyValue("--accent").trim(), d.spark !== "0"); o.m.visible = false; scene.add(o.m);
+  if (o.kind === "joke") { o.card = cv.closest(".aiJk"); o.endEl = o.card && o.card.querySelector(".aiJkP, .aiJkMsg.last"); o.mood = "happy"; }
+  cv._u3 = o; insts.add(o);
+  if (typeof IntersectionObserver === "function") { o.io = new IntersectionObserver(es => { o.vis = es[es.length - 1].isIntersecting; }, { threshold: 0 }); o.io.observe(cv); }
+  size(o); if (typeof ResizeObserver === "function") { o.ro = new ResizeObserver(() => size(o)); o.ro.observe(cv); }
+  if (!raf) raf = requestAnimationFrame(tick);
+  return true;
+}
+function size(o) {
+  const dpr = Math.min(2, window.devicePixelRatio || 1), w = Math.max(8, Math.round(o.cv.clientWidth * dpr)), h = Math.max(8, Math.round(o.cv.clientHeight * dpr));
+  if (o.cv.width !== w || o.cv.height !== h) { o.cv.width = w; o.cv.height = h; o.dirty = true; }
+}
+function dispose(o) {
+  insts.delete(o); if (o.io) o.io.disconnect(); if (o.ro) o.ro.disconnect(); if (o.m) { scene.remove(o.m); o.m.userData.mats.forEach(m => { if (m !== o.m.userData.mFace) m.dispose(); else m.dispose(); }); }
+}
+function pose(o, t, now) {
+  const m = o.m, u = m.userData, upper = u.upper, joke = o.kind === "joke";
+  let mood = o.mood, lol = false;
+  if (joke) {
+    if (now >= o.nextCheck) { o.nextCheck = now + 120; if (!o.lolAt) { const done = !o.card || o.card.classList.contains("aiJkDone"); if (done) o.lolAt = now - (o.card ? 5000 : 0); else if (o.endEl && o.endEl.isConnected && o.card.classList.contains("on") && +getComputedStyle(o.endEl).opacity >= .95) o.lolAt = now; } }
+    lol = !!o.lolAt; mood = lol ? "lol" : "happy";
+  }
+  const blink = !lol && mood !== "sleepy" && (t % 4.4) > 4.28;
+  const want = faceTex(mood === "lol" && ((now - o.lolAt) / 1000) > 3.2 ? "laugh" : mood, blink);
+  if (u.mFace.map !== want) { u.mFace.map = want; u.mFace.needsUpdate = true; }
+  // body: bobs, or breathes when asleep; shakes when laughing
+  const bobT = Math.max(0, t - .6), bob = o.cls === "breathe" ? 0 : (.5 - .5 * Math.cos(bobT * 2 * Math.PI / 1.6)) * (2 / S);
+  m.position.y = bob + (lol ? Math.abs(Math.sin(t * 9)) * .12 : 0);
+  const br = o.cls === "breathe" ? 1 + .025 * Math.sin(t * 2.6) : 1; upper.scale.set(br, br, br);
+  m.rotation.y = joke ? (lol ? Math.sin(t * 7) * .1 : -.12) : .18 * Math.sin(t * .7) + .1;
+  // legs: a few steps when he arrives, a tap when he waits
+  const walking = o.wx && t < .62 && !o.still;
+  u.legs.forEach((g, i) => { let y = 0; if (walking) y = Math.abs(Math.sin((t * 2 * Math.PI / .4) + (i ? Math.PI : 0))) * (3 / S); if (o.tap && i === 0) y = Math.abs(Math.sin(t * 2 * Math.PI / .7)) * (3 / S); g.position.y = y; });
+  // head
+  const hd = u.head; hd.rotation.set(0, 0, 0);
+  if (lol) { hd.rotation.x = -.2 + Math.sin(t * 9) * .04; hd.rotation.z = Math.sin(t * 7) * .05; }
+  else if (mood === "think") { hd.rotation.z = .1 + Math.sin(t * 1.2) * .03; hd.rotation.y = .12; }
+  else if (mood === "sleepy") { hd.rotation.x = .12 + Math.sin(t * 2.6) * .03; }
+  else if (joke) { hd.rotation.y = .1; hd.rotation.z = Math.sin(t * 1.4) * .04; }
+  else { hd.rotation.y = Math.sin(t * 1.1) * .07; }
+  // hands
+  let L, Rt;
+  if (joke) {
+    if (lol) { L = V(-.8, 1.4 + Math.sin(t * 9) * .05, 1.0); Rt = V(.8, 1.4 + Math.sin(t * 9 + 1) * .05, 1.0); }          // holding his belly
+    else { L = V(-1.9, 1.5 + Math.sin(t * 2.2) * .15, .4); Rt = V(1.7 + Math.sin(t * 2.6) * .2, 2.1 + Math.sin(t * 2.6) * .25, .5); }        // telling it with his hands
+  } else {
+    const [dx, dy] = handOff(o.hc, t);
+    L = V((o.hx + dx) / S, -(o.hy + dy) / S, .55); Rt = V(22 / S, 14 / S + Math.sin(t * 2.4) * .05, .45);
+  }
+  // when the hand is further than an arm can go, the upper body leans toward it
+  const sx = L.x - (-.74), sy = L.y - 1.72, reach = Math.hypot(sx, sy), ex = Math.max(0, reach - LEN * 2 + .1);
+  const lean = Math.min(.42, ex * .22) * (L.x < 0 ? 1 : -1);
+  upper.rotation.z = lean; upper.rotation.x = joke && lol ? .06 : 0;
+  m.updateMatrixWorld(true);
+  arm(u.arms[0], 0, L, upper, lean); arm(u.arms[1], 1, Rt, upper, lean);
+}
+function render(o) {
+  const w = o.cv.width, h = o.cv.height; R.setSize(w, h, false);
+  cam.left = -o.w / 2 / S; cam.right = o.w / 2 / S; cam.bottom = -o.g / S; cam.top = (o.h - o.g) / S; cam.updateProjectionMatrix();
+  scene.children.forEach(c => { if (c.userData && c.userData.upper) c.visible = false; });
+  o.m.visible = true; R.render(scene, cam); o.m.visible = false;
+  o.ctx.clearRect(0, 0, w, h); o.ctx.drawImage(R.domElement, 0, 0, w, h);
+}
+function tick(ts) {
+  raf = 0; if (!insts.size || lost) return;
+  raf = requestAnimationFrame(tick);
+  if (document.hidden || ts - last < 24) return;           // about 40 frames a second at most, nothing while the tab is hidden
+  last = ts; const now = performance.now();
+  for (const o of [...insts]) {
+    if (!o.cv.isConnected) { dispose(o); continue; }
+    if (!o.vis) continue;
+    if (o.kind === "joke" && o.settled && !o.dirty) continue;
+    const t = (now - o.t0) / 1000; pose(o, t, now); render(o); o.dirty = false;
+    // a joke that finished laughing stays as a still picture (nothing keeps running)
+    if (o.kind === "joke" && o.lolAt && now - o.lolAt > 4200) { o.settled = true; }
+  }
+}

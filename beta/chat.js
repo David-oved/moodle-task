@@ -1039,6 +1039,15 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
 .aiJkUri .jkMe{transform-box:view-box;transform-origin:0 0;animation:jkLaugh .6s calc(var(--p,2s) + .1s) ease-in-out infinite}
 .aiJkUri .jkArmL,.aiJkUri .jkArmR{animation:jkClap .3s var(--p,2s) ease-in-out infinite alternate}
 .aiJkUri.aiJkBounce{animation:jkBounce .5s ease-out}
+.u3{display:block;pointer-events:none}
+.aiJkUri>canvas.u3{width:100%;height:100%}
+.aiScW{position:relative;width:230px;max-width:100%}
+.aiScW>canvas.u3{position:absolute;top:-2.564%;width:50%;height:102.564%;animation:u3Walk .6s cubic-bezier(.3,.7,.3,1) both}
+.aiScW>canvas.u3[data-wx="0"]{animation:none}
+.aiSc.ghost canvas.u3{display:none}
+.aiP.aiCompact .aiScW{width:176px}.aiP.aiTiny .aiScW{width:128px}
+.aiScW>svg.aiScS{width:100%!important}
+@keyframes u3Walk{from{transform:translateX(var(--wx,0%))}to{transform:none}}
 .aiJkBub{--bbg:var(--card);--bbr:color-mix(in srgb,var(--bc) 48%,var(--line));position:relative;flex:1;min-width:0;min-height:48px;margin-bottom:16px;padding:11px 14px;display:flex;align-items:center;border-radius:18px;background:var(--bbg);border:1.5px solid var(--bbr)}
 .aiJkBub::before{content:"";position:absolute;left:-6.5px;bottom:13px;width:11px;height:11px;background:var(--bbg);border:solid var(--bbr);border-width:0 0 1.5px 1.5px;transform:rotate(45deg)}
 html[dir=rtl] .aiJkBub::before{left:auto;right:-6.5px;border-width:1.5px 1.5px 0 0}
@@ -1397,7 +1406,7 @@ html[dir=rtl] .aiJkBub::before{left:auto;right:-6.5px;border-width:1.5px 1.5px 0
     try {
       const r = await fetch(api() + "/api/mascot", { cache: "no-store" }); if (!r.ok) return;
       const c = uriMerge(await r.json()); uls.set("uriCfg", c);
-      if (JSON.stringify(c) !== JSON.stringify(URI_CFG)) { URI_CFG = c; uriRefresh(); }
+      if (JSON.stringify(c) !== JSON.stringify(URI_CFG)) { URI_CFG = c; uriRefresh(); u3Load(); }
     } catch (e) {} finally { uriFetching = false; }
   }
   function uriLive() {
@@ -1532,8 +1541,28 @@ html[dir=rtl] .aiJkBub::before{left:auto;right:-6.5px;border-width:1.5px 1.5px 0
   const jkId = t => { let h = 5381; for (let i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
   const JK_STAR = '<svg viewBox="0 0 10 10"><path d="M5 0l1.2 3.8L10 5 6.2 6.2 5 10 3.8 6.2 0 5l3.8-1.2z"/></svg>';
   const jkBurst = () => { let h = ""; for (let i = 0; i < 10; i++) { const a = Math.PI * 2 * i / 10, d = 44 + (i % 3) * 14; h += '<i style="--bx:' + Math.round(Math.cos(a) * d) + "px;--by:" + Math.round(Math.sin(a) * d) + 'px">' + JK_STAR + "</i>"; } return '<span class="aiJkBu" aria-hidden="true">' + h + "</span>"; };
+  /* ------------------------------------------------------------ Uri in 3D (uri3d.js): loaded on demand, only when the admin's look is "3d" (settings "scenes": {look}) and the device can do WebGL.
+     The admin can return to the flat Uri with one switch (the app follows within a minute). If anything fails here the flat one is drawn, as before. */
+  let U3 = null, U3p = null, U3fail = false;
+  const u3Want = () => ((URI_CFG && URI_CFG.scenes) || {}).look !== "classic" && !U3fail && !jkReduced();
+  function u3Load() {
+    if (U3p || U3fail || !u3Want()) return U3p;
+    U3p = import("./uri3d.js").then(m => { if (m.init()) { U3 = m; u3Watch(); } else U3fail = true; }).catch(() => { U3fail = true; });
+    return U3p;
+  }
+  const u3On = () => !!U3 && U3.alive() && u3Want();
+  function u3Scan(n) {
+    if (!U3 || !n || n.nodeType !== 1) return;
+    const list = n.matches && n.matches("canvas.u3") ? [n] : n.querySelectorAll ? [...n.querySelectorAll("canvas.u3")] : [];
+    list.forEach(c => { if (!c._u3 && !U3.attach(c)) c.remove(); });
+  }
+  function u3Watch() {
+    u3Scan(document.body);
+    new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(u3Scan))).observe(document.body, { childList: true, subtree: true });
+  }
   // the full Uri, the same little figure as in the waiting scenes: he stands, tells the joke and cracks up at the punchline
   const jkFaces = () => {
+    if (u3On()) return '<span class="aiJkUri" role="img" aria-label="' + esc2(tx("jkUri")) + '"><canvas class="u3" data-kind="joke" data-w="56" data-h="50" data-g="4"></canvas></span>';
     const face = (mood, cls) => uriSVG(URI_CFG, { mood, kind: "joke" }).replace("<svg ", '<svg x="-14" y="-38" width="28" height="28" ').replace('class="aiFace', 'class="aiFace ' + cls);
     const arm = (cls, x) => '<g class="' + cls + '"><path class="jkArm" d="M0-20Q' + x / 2 + " -11 " + x + ' -15"/><circle class="jkHand" cx="' + x + '" cy="-15" r="4.2"/></g>';
     return '<span class="aiJkUri" role="img" aria-label="' + esc2(tx("jkUri")) + '"><svg viewBox="-28 -46 56 50" aria-hidden="true" focusable="false"><ellipse class="jkSh" cx="0" cy="1" rx="17" ry="3"/>' +
@@ -2263,7 +2292,15 @@ html[dir=rtl] .aiJkBub::before{left:auto;right:-6.5px;border-width:1.5px 1.5px 0
   const scArm = h => '<g class="' + h.c + '"><path class="arm" d="M0-20Q' + h.x / 2 + " " + ((h.y - 20) / 2 + 6) + " " + h.x + " " + h.y + '"/></g>';
   const scPalm = h => '<g class="' + h.c + '"><circle class="hand" cx="' + h.x + '" cy="' + h.y + '" r="4.2"/></g>';
   let scFrom = null, scAt = 0;             // where Uri stood in the previous scene, and where he stands in this one
+  let scCv = "";                           // the 3D canvas of the scene being drawn (placed over the svg by sceneHTML)
   function scUri(x, o) {
+    if (u3On()) {
+      const q = o || {}, h = q.hands || scHand(-22, -14), wx = scFrom === null ? 34 : scFrom - x, walk = !(q.still && scFrom === null);
+      scAt = x;
+      scCv = '<canvas class="u3" data-kind="scene" data-mood="' + (q.mood || "happy") + '" data-hx="' + h.x + '" data-hy="' + h.y + '" data-hc="' + h.c + '" data-tap="' + (q.tap ? 1 : 0) + '" data-still="' + (walk ? 0 : 1) + '" data-cls="' + (q.cls || "bob") +
+        '" data-wx="' + (walk ? Math.round(wx) : 0) + '" data-w="80" data-h="80" data-g="4" style="left:' + ((x - 70) / 160 * 100).toFixed(3) + "%;--wx:" + (wx / 80 * 100).toFixed(2) + '%"></canvas>';
+      return '<g class="scU" transform="translate(' + x + ',82)"><g class="' + (walk ? "walk" : "") + '" style="--wx:' + wx + 'px"><ellipse class="shadow" cx="0" cy="1" rx="17" ry="3"/></g></g>';
+    }
     const p = o || {}, face = uriSVG(URI_CFG, { mood: p.mood || "happy", kind: "scene" }).replace("<svg ", '<svg x="-14" y="-38" width="28" height="28" ');
     const left = p.hands || scHand(-22, -14), right = scHand(22, -14), wx = scFrom === null ? 34 : scFrom - x;
     scAt = x;
@@ -2317,9 +2354,9 @@ html[dir=rtl] .aiJkBub::before{left:auto;right:-6.5px;border-width:1.5px 1.5px 0
     const draw = SC_DRAW[id]; if (!draw) return "";
     scStyle();
     scFrom = typeof from === "number" && isFinite(from) ? from : null;
-    const art = draw();
+    scCv = ""; const art = draw(), cv = scCv; scCv = "";
     scFrom = null;
-    return '<div class="aiSc" role="status" data-sc="' + id + '" data-x="' + scAt + '" aria-label="' + esc2(status || "…") + '"><svg class="aiScS" viewBox="30 8 160 78" aria-hidden="true" focusable="false">' + art + "</svg>" +
+    return '<div class="aiSc" role="status" data-sc="' + id + '" data-x="' + scAt + '" aria-label="' + esc2(status || "…") + '"><div class="aiScW"><svg class="aiScS" viewBox="30 8 160 78" aria-hidden="true" focusable="false">' + art + "</svg>" + cv + "</div>" +
       '<div class="aiScT" dir="auto">' + (status ? esc2(status) + "…" : "") + "</div></div>";
   }
 
@@ -3529,7 +3566,7 @@ html[dir=rtl] .aiJkBub::before{left:auto;right:-6.5px;border-width:1.5px 1.5px 0
     document.body.appendChild(panel);
     buildRail();
     // Uri himself: the settings come from the server (no movements: he only blinks)
-    { uriApplyLook(URI_CFG); uriFetch(true); uriLive(); }
+    { uriApplyLook(URI_CFG); uriFetch(true); uriLive(); u3Load(); }
     ms = panel.querySelector(".aiMs"); input = panel.querySelector("textarea"); sendBtn = panel.querySelector(".aiSd");
     ms.addEventListener("scroll", () => {
       const t = ms.scrollTop, h = ms.scrollHeight;
@@ -4282,7 +4319,7 @@ html[dir=rtl] .aiJkBub::before{left:auto;right:-6.5px;border-width:1.5px 1.5px 0
     _fit() { fit(true); },
     _md(src) { return md(src); },
     _uri(cfg, o) { return uriSVG(cfg, o); }, _uriLook(cfg) { uriApplyLook(cfg); }, _introPlan(cfg) { return uriIntroPlan(cfg); }, _introPreview(host, cfg, id) { return introPreview(host, cfg, id); },                    // for the admin app's preview: draw Uri from the given settings
-    _uriCfg(cfg) { if (cfg) URI_CFG = uriMerge(cfg); return URI_CFG; },
+    _uriCfg(cfg) { if (cfg) { URI_CFG = uriMerge(cfg); u3Load(); } return URI_CFG; },
     _show(list) { build(); panel.hidden = false; panel.classList.add("on"); document.documentElement.classList.add("aiOn"); msgs = list || []; applyTexts(); renderMsgs(); fit(true); },     // for tests only: the real chat window with these messages
     _rail(list) { railList = list || []; drawRail(); },
     _scene(id, status) { build(); return sceneHTML(id, status); }, _sceneIds() { return Object.keys(SC_DRAW); },
