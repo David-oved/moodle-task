@@ -1547,7 +1547,7 @@ html[dir=rtl] .aiJkBub::before{left:auto;right:-6.5px;border-width:1.5px 1.5px 0
   const u3Want = () => ((URI_CFG && URI_CFG.scenes) || {}).look !== "classic" && !U3fail && !jkReduced();
   function u3Load() {
     if (U3p || U3fail || !u3Want()) return U3p;
-    U3p = import("./uri3d.js").then(m => { if (m.init()) { U3 = m; u3Watch(); } else U3fail = true; }).catch(() => { U3fail = true; });
+    U3p = import("./uri3d.js").then(async m => { if (m.init()) { if (m.ready) await m.ready(); U3 = m; u3Watch(); } else U3fail = true; }).catch(() => { U3fail = true; });
     return U3p;
   }
   const u3On = () => !!U3 && U3.alive() && u3Want();

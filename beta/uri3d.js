@@ -4,6 +4,8 @@
    The poses are the ones of the flat scenes (the hand targets are in the same svg units), so the props the scenes draw stay in his hands. */
 import * as THREE from "./three.module.min.js";
 import { RoundedBoxGeometry } from "./three-rbox.js";
+import { GLTFLoader } from "./GLTFLoader.js";
+import { clone as skClone } from "./SkeletonUtils.js";
 
 const S = 11;                                                   // svg units per 3d unit
 let R = null, scene = null, cam = null, lost = false, raf = 0, last = 0;
@@ -27,6 +29,127 @@ export function init() {
   } catch (e) { R = null; return false; }
 }
 export const alive = () => !!R && !lost;
+
+/* ---- the new Uri: a real 3D character (uri.glb: a soft body with his speech-bubble head, a face made of separate parts, and a few animations).
+   It is loaded once; every little canvas gets its own clone. If the file cannot be loaded, the procedural Uri below is drawn instead. */
+let G = null, gP = null;
+export function ready() {
+  if (!gP) gP = new Promise(res => {
+    try { new GLTFLoader().load(new URL("./uri.glb", import.meta.url).href, g => { try { G = gSetup(g); } catch (e) { G = null; } res(); }, undefined, () => res()); } catch (e) { res(); }
+  });
+  return gP;
+}
+const GK = 1.16;                                                  // the model is 3.1 tall, the flat scenes' Uri about 3.8: scale him so his shoulders are where the old ones were
+function gSetup(g) {
+  const idle = g.animations.find(a => /Idle$/.test(a.name)), walk = g.animations.find(a => /Walk$/.test(a.name));
+  if (!idle) throw new Error("no idle");
+  return { scene: g.scene, idle, walk };
+}
+const FACES = {
+  happy: ["EyeL", "EyeR", "EyeShineL", "EyeShineR", "MouthSmile", "CheekL", "CheekR"],
+  smile: ["EyeL", "EyeR", "EyeShineL", "EyeShineR", "MouthSmall", "CheekL", "CheekR"],
+  think: ["EyeL", "EyeR", "EyeShineL", "EyeShineR", "MouthSmall"],
+  wow: ["EyeL", "EyeR", "EyeShineL", "EyeShineR", "MouthO"],
+  sleepy: ["EyeBlinkL", "EyeBlinkR", "MouthSmall", "CheekL", "CheekR"],
+  blink: ["EyeBlinkL", "EyeBlinkR", "MouthSmile", "CheekL", "CheekR"],
+  laugh: ["EyeHappyL", "EyeHappyR", "MouthLaugh", "MouthTongue", "CheekL", "CheekR"],
+};
+const FACE_ALL = ["EyeL", "EyeR", "EyeShineL", "EyeShineR", "EyeHappyL", "EyeHappyR", "EyeBlinkL", "EyeBlinkR", "CheekL", "CheekR", "MouthSmile", "MouthSmall", "MouthFlat", "MouthO", "MouthLaugh", "MouthTongue"];
+const EYES = ["EyeL", "EyeR", "EyeShineL", "EyeShineR"];
+function buildG(accent, spark) {
+  const A = color(accent, "#7c93ff"), W = new THREE.Color(0xffffff), K = new THREE.Color(0x000000);
+  const model = skClone(G.scene), holder = new THREE.Group(), root = new THREE.Group();
+  const mats = [];
+  model.traverse(n => {
+    if (!n.isMesh) return;
+    n.frustumCulled = false;
+    n.material = n.material.clone(); mats.push(n.material);
+    const m = n.material, nm = m.name;                            // the suit follows the app's colour; the face ink too
+    if (nm === "Main") m.color.copy(A).lerp(W, .08);
+    else if (nm === "Main2") m.color.copy(A).lerp(W, .55);
+    else if (nm === "UriInk") m.color.copy(A).multiplyScalar(.78).lerp(K, .06);
+  });
+  holder.scale.setScalar(GK); holder.add(model); root.add(holder);
+  const part = {}; FACE_ALL.forEach(n => { part[n] = model.getObjectByName(n); });
+  const sp = model.getObjectByName("UriSpark"); if (sp) sp.visible = !!spark;
+  const mixer = new THREE.AnimationMixer(model), idle = mixer.clipAction(G.idle).play(); idle.setEffectiveWeight(1);
+  let walk = null; if (G.walk) { walk = mixer.clipAction(G.walk).play(); walk.setEffectiveWeight(0); }
+  mixer.update(.4); root.updateMatrixWorld(true);
+  // how a step to the right/up on the screen moves a part inside the head bone
+  const head = part.EyeL && part.EyeL.parent, base = {}, rmap = new THREE.Matrix3();
+  if (head) rmap.setFromMatrix4(new THREE.Matrix4().copy(head.matrixWorld).invert());
+  EYES.forEach(n => { if (part[n]) base[n] = part[n].position.clone(); });
+  const bone = n => model.getObjectByName(n);
+  const arms = ["R", "L"].map((sd, i) => {                       // [0] is the arm on the viewer's left (the character's right)
+    const up = bone("UpperArm" + sd), lo = bone("LowerArm" + sd), fi = bone("Fist" + sd), pw = new THREE.Vector3(), lw = new THREE.Vector3(), fw = new THREE.Vector3();
+    up.getWorldPosition(pw); lo.getWorldPosition(lw); fi.getWorldPosition(fw);
+    return { up, lo, fi, L1: pw.distanceTo(lw), L2: lw.distanceTo(fw), restLo: lo.position.clone(), restFi: fi.position.clone(), s: i ? 1 : -1 };
+  });
+  root.userData = { g: true, upper: root, holder, mixer, idle, walk, part, base, rmap, arms, mats, spark: sp };
+  return root;
+}
+const _P = new THREE.Vector3(), _A = new THREE.Vector3(), _B = new THREE.Vector3(), _Q = new THREE.Quaternion(), _WQ = new THREE.Quaternion(), _PQ = new THREE.Quaternion();
+function aim(bone, child, target) {                               // turn a bone so that its child lies on the line to the target
+  bone.updateWorldMatrix(true, false); child.updateWorldMatrix(true, false);
+  bone.getWorldPosition(_A); child.getWorldPosition(_B);
+  const cur = _B.sub(_A).normalize(), want = target.clone().sub(_A).normalize();
+  if (!isFinite(cur.x + want.x)) return;
+  _Q.setFromUnitVectors(cur, want);
+  bone.getWorldQuaternion(_WQ); _WQ.premultiply(_Q);
+  bone.parent.getWorldQuaternion(_PQ); bone.quaternion.copy(_PQ.invert().multiply(_WQ));
+  bone.updateMatrixWorld(true);
+}
+function ikArm(a, target) {                                       // two bones that reach for the target; the arm stretches a little when it has to (he is a cartoon)
+  a.up.updateWorldMatrix(true, false); a.up.getWorldPosition(_P);
+  const d = target.clone().sub(_P), dist = Math.max(1e-3, d.length()), reach = (a.L1 + a.L2) * GK, st = Math.min(1.55, Math.max(1, dist / (reach * .97)));
+  a.lo.position.copy(a.restLo).multiplyScalar(st); a.fi.position.copy(a.restFi).multiplyScalar(st);
+  const l1 = a.L1 * GK * st, l2 = a.L2 * GK * st, dd = Math.min(dist, l1 + l2 - 1e-3), dir = d.clone().divideScalar(dist);
+  const x = (l1 * l1 - l2 * l2 + dd * dd) / (2 * dd), h = Math.sqrt(Math.max(0, l1 * l1 - x * x));
+  const pole = V(a.s * .5, -1, -.35), pr = pole.sub(dir.clone().multiplyScalar(pole.dot(dir))).normalize();
+  const E = _P.clone().add(dir.clone().multiplyScalar(x)).add(pr.multiplyScalar(h)), T = _P.clone().add(dir.clone().multiplyScalar(dd));
+  aim(a.up, a.lo, E); aim(a.lo, a.fi, T);
+}
+function poseG(o, t, now) {
+  const m = o.m, u = m.userData, joke = o.kind === "joke", part = u.part;
+  let mood = o.mood, lol = false;
+  if (joke) {
+    if (now >= o.nextCheck) { o.nextCheck = now + 120; if (!o.lolAt) { const done = !o.card || o.card.classList.contains("aiJkDone"); if (done) o.lolAt = now - (o.card ? 5000 : 0); else if (o.endEl && o.endEl.isConnected && o.card.classList.contains("on") && +getComputedStyle(o.endEl).opacity >= .95) o.lolAt = now; } }
+    lol = !!o.lolAt; mood = lol ? "lol" : "happy";
+  }
+  // the animation: he breathes; he takes a few steps when he arrives
+  const dt = Math.min(.06, Math.max(0, (now - (o.gNow || now)) / 1000)); o.gNow = now;
+  const walking = !!u.walk && o.wx && t < .62 && !o.still;
+  if (u.walk) { const w = walking ? 1 : 0; o.gW = (o.gW || 0) + (w - (o.gW || 0)) * Math.min(1, dt * 12); u.walk.setEffectiveWeight(o.gW); u.idle.setEffectiveWeight(1 - o.gW); }
+  u.mixer.update(o.gFirst ? dt : .0001); o.gFirst = true;
+  m.position.y = lol ? Math.abs(Math.sin(t * 9)) * .12 : 0;
+  m.rotation.y = joke ? (lol ? Math.sin(t * 7) * .1 : -.12) : .18 * Math.sin(t * .7) + .1;
+  m.rotation.z = mood === "think" ? .06 : 0;
+  const br = o.cls === "breathe" ? 1 + .025 * Math.sin(t * 2.6) : 1; u.holder.scale.set(GK * br, GK * br, GK * br);
+  // the face
+  const blink = !lol && mood !== "sleepy" && (t % 4.4) > 4.28;
+  let face = mood === "lol" ? (((now - o.lolAt) / 1000) > 3.2 ? "laugh" : "laugh") : mood === "happy" ? "happy" : (FACES[mood] ? mood : "happy");
+  if (blink) face = "blink";
+  if (o.gFace !== face) { o.gFace = face; const on = FACES[face]; FACE_ALL.forEach(n => { if (part[n]) part[n].visible = on.includes(n); }); }
+  // the eyes drift around (towards the screen when he is telling a joke)
+  let lx = joke ? 0 : Math.sin(t * .8) * .55 + Math.sin(t * 2.1) * .12, ly = joke ? 0 : Math.sin(t * .53) * .22;
+  if (mood === "think") { lx = .7; ly = .75; }
+  if (o.gLook === undefined) o.gLook = [0, 0];
+  o.gLook[0] += (lx - o.gLook[0]) * Math.min(1, dt * 6); o.gLook[1] += (ly - o.gLook[1]) * Math.min(1, dt * 6);
+  const wv = V(o.gLook[0] * .15 * GK, o.gLook[1] * .15 * GK, 0).applyMatrix3(u.rmap);
+  EYES.forEach(n => { if (part[n] && u.base[n]) part[n].position.copy(u.base[n]).add(wv); });
+  // the hands
+  let L, Rt;
+  if (joke) {
+    if (lol) { L = V(-.8, 1.4 + Math.sin(t * 9) * .05, 1.0); Rt = V(.8, 1.4 + Math.sin(t * 9 + 1) * .05, 1.0); }
+    else { L = V(-1.9, 1.5 + Math.sin(t * 2.2) * .15, .4); Rt = V(1.7 + Math.sin(t * 2.6) * .2, 2.1 + Math.sin(t * 2.6) * .25, .5); }
+  } else {
+    const [dx, dy] = handOff(o.hc, t);
+    L = V((o.hx + dx) / S, -(o.hy + dy) / S, .55); Rt = V(22 / S, 14 / S + Math.sin(t * 2.4) * .05, .45);
+  }
+  m.updateMatrixWorld(true);
+  ikArm(u.arms[0], L); ikArm(u.arms[1], Rt);
+}
+
 
 /* ---- the face: a white screen with eyes and a mouth, drawn once per mood on a canvas */
 function faceTex(mood, blink) {
@@ -133,7 +256,7 @@ export function attach(cv) {
     tap: d.tap === "1", still: d.still === "1", cls: d.cls || "bob", wx: +d.wx || 0, w: +d.w || 80, h: +d.h || 80, g: +d.g || 4, vis: true, card: null, lolAt: 0, endEl: null, nextCheck: 0,
   };
   const st = getComputedStyle(document.querySelector(".aiP") || document.documentElement);
-  o.m = build(st.getPropertyValue("--accent").trim(), d.spark !== "0"); o.m.visible = false; scene.add(o.m);
+  o.m = (G ? buildG : build)(st.getPropertyValue("--accent").trim(), d.spark !== "0"); o.m.visible = false; scene.add(o.m);
   if (o.kind === "joke") { o.card = cv.closest(".aiJk"); o.endEl = o.card && o.card.querySelector(".aiJkP, .aiJkMsg.last"); o.mood = "happy"; }
   cv._u3 = o; insts.add(o);
   if (typeof IntersectionObserver === "function") { o.io = new IntersectionObserver(es => { o.vis = es[es.length - 1].isIntersecting; }, { threshold: 0 }); o.io.observe(cv); }
@@ -146,9 +269,10 @@ function size(o) {
   if (o.cv.width !== w || o.cv.height !== h) { o.cv.width = w; o.cv.height = h; o.dirty = true; }
 }
 function dispose(o) {
-  insts.delete(o); if (o.io) o.io.disconnect(); if (o.ro) o.ro.disconnect(); if (o.m) { scene.remove(o.m); o.m.userData.mats.forEach(m => { if (m !== o.m.userData.mFace) m.dispose(); else m.dispose(); }); }
+  insts.delete(o); if (o.io) o.io.disconnect(); if (o.ro) o.ro.disconnect(); if (o.m && o.m.userData.mixer) o.m.userData.mixer.stopAllAction(); if (o.m) { scene.remove(o.m); o.m.userData.mats.forEach(m => { if (m !== o.m.userData.mFace) m.dispose(); else m.dispose(); }); }
 }
 function pose(o, t, now) {
+  if (o.m.userData.g) return poseG(o, t, now);
   const m = o.m, u = m.userData, upper = u.upper, joke = o.kind === "joke";
   let mood = o.mood, lol = false;
   if (joke) {
