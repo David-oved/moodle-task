@@ -60,7 +60,7 @@ function gSetup(g, m) {
 }
 const GEST = {                                                    // [left hand, right hand] in the scene's units (x to the right, y up from the feet)
   none: [[-1.25, 1.05, .5], [1.25, 1.05, .5]], wave: [[-1.25, 1.05, .5], [1.5, 2.9, .4]], cheer: [[-1.2, 3.3, .4], [1.2, 3.3, .4]],
-  present: [[-1.8, 1.7, .8], [1.8, 1.7, .8]], think: [[-1.25, 1.05, .5], [.5, 2.1, .95]], point: [[-1.25, 1.05, .5], [2.0, 2.05, .8]], hold: [[-.8, 1.4, 1.0], [.8, 1.4, 1.0]],
+  present: [[-1.8, 1.7, .8], [1.8, 1.7, .8]], think: [[-1.25, 1.05, .5], [.5, 2.1, .95]], point: [[-1.25, 1.05, .5], [2.0, 2.05, .8]], up: [[-1.25, 1.05, .5], [1.15, 3.0, .7]], hold: [[-.8, 1.4, 1.0], [.8, 1.4, 1.0]],
 };
 const FACES = {
   happy: ["EyeL", "EyeR", "EyeShineL", "EyeShineR", "MouthSmile", "CheekL", "CheekR"],
