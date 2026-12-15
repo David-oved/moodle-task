@@ -726,7 +726,7 @@ html[dir=rtl] .aiM.ai{align-self:flex-end;flex-direction:row-reverse}
 .aiP.aiDesk .aiHb[data-a="hist"],.aiP.aiDesk .aiHb[data-a="new"],.aiP.aiDesk .aiHb[data-a="mem"],.aiP.aiDesk .aiHb[data-a="demo"]{display:none}
 .aiP.aiDesk .aiHd .aiTt .aiAv{display:none}
 .aiP.aiDesk>.aiRail{display:flex;flex-direction:column;grid-column:1;grid-row:1/-1;min-height:0;background:color-mix(in srgb,var(--bg) 62%,var(--card));border-inline-end:1px solid var(--line)}
-.aiRB{display:flex;align-items:center;gap:11px;padding:18px 16px 12px}
+.aiRB{display:flex;align-items:center;gap:11px;padding:18px 12px 12px 16px}
 .aiRB .aiAv{flex:none;width:42px;height:42px;border-radius:50%;background:linear-gradient(145deg,var(--accent),color-mix(in srgb,var(--accent) 45%,#7b5cff));box-shadow:0 4px 12px -3px color-mix(in srgb,var(--accent) 55%,transparent);display:grid;place-items:center;position:relative}
 .aiRB .aiAv svg{width:30px;height:30px;overflow:visible}
 .aiRB b{display:block;font-size:17px;line-height:1.2}.aiRB small{display:block;font-size:12px;color:var(--muted);line-height:1.3}
@@ -1188,6 +1188,24 @@ html[dir=rtl] .aiJkBub::before{left:auto;right:-6.5px;border-width:1.5px 1.5px 0
 .aiP.aiVwOn .aiVh{padding:5px 8px}.aiP.aiVwOn .aiVh .aiHb{width:36px;height:36px}
 .aiP.aiVwOn .aiVt{flex-direction:row;align-items:baseline;gap:10px}.aiP.aiVwOn .aiVt b{flex:0 1 auto;font-size:14.5px}.aiP.aiVwOn .aiVt small{flex:none}.aiP.aiDesk .aiVb{padding:18px}.aiP.aiDesk .aiVp{max-width:1000px;cursor:zoom-in}
 .aiP.aiDesk .aiVx{font-size:calc(15.5px*var(--vz,1));max-width:820px}
+/* a computer: no bar across the top. The close and window buttons float over the corner of the chat, the name lives in the rail (closed: a small chip) */
+.aiP.aiDesk{transition:grid-template-columns .26s ease}
+.aiP.aiDesk>.aiHd{background:none!important;border:0!important;padding:0!important;height:0;min-height:0;overflow:visible;z-index:6;pointer-events:none}
+.aiP.aiDesk .aiHd .aiTt{display:none}
+.aiP.aiDesk .aiHd>.aiHb[data-a="close"],.aiP.aiDesk .aiHd>.aiHb[data-a="win"],.aiP.aiDesk .aiHd>.aiHb[data-a="use"],.aiHchip{position:absolute;top:14px;pointer-events:auto;background:color-mix(in srgb,var(--card) 86%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:12px;width:38px;height:38px;box-shadow:0 4px 14px -8px #0004}
+.aiP.aiDesk .aiHd>.aiHb[data-a="close"]{left:18px}.aiP.aiDesk .aiHd>.aiHb[data-a="win"]{left:64px}.aiP.aiDesk .aiHd>.aiHb[data-a="use"]{left:110px}
+.aiP.aiDesk>.aiMs{padding-top:68px;-webkit-mask-image:linear-gradient(#0000,#000 56px);mask-image:linear-gradient(#0000,#000 56px)}
+.aiHchip{display:none;right:18px;width:auto;align-items:center;gap:9px;padding:0 11px 0 10px;color:var(--muted);font:inherit;cursor:pointer}
+.aiHchip .ic svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.aiHchip .cav{width:26px;height:26px;border-radius:50%;background:linear-gradient(145deg,var(--accent),color-mix(in srgb,var(--accent) 45%,#7b5cff));display:grid;place-items:center}.aiHchip .cav svg{width:20px;height:20px;overflow:visible}
+.aiHchip b{color:var(--text);font-size:15px;font-weight:700}
+.aiHchip:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}.aiHchip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.aiP.aiDesk.aiRailOff .aiHchip,.aiP.aiDesk.aiVwOn .aiHchip{display:flex}
+.aiP.aiVwOn .aiHchip{cursor:default}.aiP.aiVwOn .aiHchip .ic{display:none}
+.aiP.aiDesk.aiRailOff{--aiRail:0px}
+.aiP.aiDesk.aiRailOff>.aiRail{visibility:hidden;overflow:hidden;border:0}
+.aiRC{flex:none;margin-inline-start:auto;width:34px;height:34px;border:0;border-radius:9px;background:none;color:var(--muted);display:grid;place-items:center;cursor:pointer}
+.aiRC:hover{background:color-mix(in srgb,var(--text) 8%,transparent);color:var(--text)}.aiRC svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 /* menu, dialog */
 .aiMnBg,.aiDlg{animation:aiFadeIn .17s ease-out}
 .aiMn{animation:aiPop2 .2s cubic-bezier(.34,1.3,.64,1);transform-origin:var(--mo,50% 0)}
@@ -3292,9 +3310,9 @@ html[dir=rtl] .aiJkBub::before{left:auto;right:-6.5px;border-width:1.5px 1.5px 0
   }
 
   const DK = {
-    he: { keys: "Enter לשליחה · Shift+Enter לשורה חדשה · Ctrl+K שיחה חדשה", today: "היום", yest: "אתמול", week: "השבוע", older: "קודם", win: "חלון צף", winHint: "אפשר להקטין אותי לחלון צף, להזיז אותו על המסך ולהמשיך לעבוד באפליקציה" },
-    en: { keys: "Enter to send · Shift+Enter for a new line · Ctrl+K new chat", today: "Today", yest: "Yesterday", week: "This week", older: "Earlier", win: "Floating window", winHint: "You can shrink me into a floating window, move it around the screen and keep using the app" },
-    fr: { keys: "Entrée pour envoyer · Maj+Entrée nouvelle ligne · Ctrl+K nouvelle conversation", today: "Aujourd’hui", yest: "Hier", week: "Cette semaine", older: "Avant", win: "Fenêtre flottante", winHint: "Vous pouvez me réduire en fenêtre flottante et continuer à utiliser l’appli" },
+    he: { keys: "Enter לשליחה · Shift+Enter לשורה חדשה · Ctrl+K שיחה חדשה", today: "היום", yest: "אתמול", week: "השבוע", older: "קודם", rail: "הסתר את רשימת השיחות", railShow: "הצג את רשימת השיחות", win: "חלון צף", winHint: "אפשר להקטין אותי לחלון צף, להזיז אותו על המסך ולהמשיך לעבוד באפליקציה" },
+    en: { keys: "Enter to send · Shift+Enter for a new line · Ctrl+K new chat", today: "Today", yest: "Yesterday", week: "This week", older: "Earlier", rail: "Hide the conversation list", railShow: "Show the conversation list", win: "Floating window", winHint: "You can shrink me into a floating window, move it around the screen and keep using the app" },
+    fr: { keys: "Entrée pour envoyer · Maj+Entrée nouvelle ligne · Ctrl+K nouvelle conversation", today: "Aujourd’hui", yest: "Hier", week: "Cette semaine", older: "Avant", rail: "Masquer la liste des conversations", railShow: "Afficher la liste des conversations", win: "Fenêtre flottante", winHint: "Vous pouvez me réduire en fenêtre flottante et continuer à utiliser l’appli" },
   };
   // a computer or an iPad: the wide shell (700px and up) and, from 1000px, the conversation rail. The small floating window keeps the phone design.
   function applyLayout() {
@@ -3302,7 +3320,10 @@ html[dir=rtl] .aiJkBub::before{left:auto;right:-6.5px;border-width:1.5px 1.5px 0
     const w = innerWidth, wide = !winMode && w >= 700, desk = !winMode && w >= 1000;
     panel.classList.toggle("aiWide", wide);
     if (desk !== panel.classList.contains("aiDesk")) { panel.classList.toggle("aiDesk", desk); if (desk) refreshRail(); }
+    panel.classList.toggle("aiRailOff", desk && railOff);
   }
+  let railOff = false; try { railOff = LS.get("aiRailOff", "") === "1"; } catch (e) {}
+  function setRail(show) { railOff = !show; try { LS.set("aiRailOff", railOff ? "1" : ""); } catch (e) {} if (panel) { panel.classList.toggle("aiRailOff", railOff); railTexts(); } }
   let railList = [], railT = 0;
   async function refreshRail() {
     if (!panel || !panel.classList.contains("aiDesk")) return;
@@ -3333,15 +3354,17 @@ html[dir=rtl] .aiJkBub::before{left:auto;right:-6.5px;border-width:1.5px 1.5px 0
   }
   function buildRail() {
     const rail = document.createElement("aside"); rail.className = "aiRail";
-    rail.innerHTML = '<div class="aiRB"><div class="aiAv">' + FACE + '</div><div><b></b><small></small></div></div><button type="button" class="aiRNew"></button><div class="aiRL" role="list"></div>' +
+    rail.innerHTML = '<div class="aiRB"><div class="aiAv">' + FACE + '</div><div><b></b><small></small></div><button type="button" class="aiRC" data-r="hide">' + I_SIDE + '</button></div><button type="button" class="aiRNew"></button><div class="aiRL" role="list"></div>' +
       '<div class="aiRF"><button type="button" data-r="mem"></button><button type="button" data-r="demo"></button><button type="button" data-r="win"></button></div>';
     panel.insertBefore(rail, panel.firstChild);
+    panel.querySelector('[data-a="rail"]').onclick = () => { if (!panel.classList.contains("aiVwOn")) { setRail(true); input.focus(); } };
     rail.addEventListener("click", e => {
       const nb = e.target.closest(".aiRNew"); if (nb) { startNew(); markRail(); input.focus(); return; }
       const rb = e.target.closest(".aiRIb"), rd = e.target.closest(".aiRId"), row = e.target.closest(".aiRI");
       if (rd && row) { deleteOne(row.dataset.id).then(refreshRail); return; }
       if (rb && row) { if (row.dataset.id === conv && msgs.length) renderMsgs(); else loadConv(row.dataset.id); markRail(); return; }
       const fb = e.target.closest("[data-r]"); if (!fb) return;
+      if (fb.dataset.r === "hide") { setRail(false); input.focus(); return; }
       if (fb.dataset.r === "mem") openMemory(); else if (fb.dataset.r === "demo") demoReplay(); else if (fb.dataset.r === "win") setWin(true);
     });
   }
@@ -3351,6 +3374,8 @@ html[dir=rtl] .aiJkBub::before{left:auto;right:-6.5px;border-width:1.5px 1.5px 0
     rail.querySelector(".aiRB b").textContent = tx("title"); rail.querySelector(".aiRB small").textContent = tx("sub");
     rail.querySelector(".aiRNew").innerHTML = I_NEW + "<span></span>"; rail.querySelector(".aiRNew span").textContent = tx("newc");
     const set = (k, ic, t) => { const b = rail.querySelector('[data-r="' + k + '"]'); b.innerHTML = ic + "<span></span>"; b.lastChild.textContent = t; };
+    const hide = rail.querySelector('[data-r="hide"]'); hide.setAttribute("aria-label", D.rail); hide.title = D.rail;
+    const chip = panel.querySelector('[data-a="rail"]'); if (chip) { chip.querySelector("b").textContent = tx("title"); chip.setAttribute("aria-label", D.railShow); chip.title = D.railShow; }
     set("mem", I_BRAIN, tx("memTitle")); set("demo", I_PLAY, demoData().replay); set("win", I_WIN, D.win);
     rail.querySelector('[data-r="win"]').hidden = !winOK();
   }
@@ -3400,6 +3425,7 @@ html[dir=rtl] .aiJkBub::before{left:auto;right:-6.5px;border-width:1.5px 1.5px 0
   }
 
   /* ------------------------------------------------------------ the floating window (computer only) */
+  const I_SIDE = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M15 4.5v15"/></svg>';
   const I_WIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><rect x="12" y="12" width="7" height="5.5" rx="1.2"/></svg>';
   const I_MAX = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>';
   let winMode = false, winGeo = null, fabRect = null;
@@ -3493,7 +3519,8 @@ html[dir=rtl] .aiJkBub::before{left:auto;right:-6.5px;border-width:1.5px 1.5px 0
     panel.innerHTML =
       '<div class="aiHd"><button type="button" class="aiHb" data-a="close"></button>' +
       '<div class="aiTt"><div class="aiAv">' + FACE + '<span class="aiTag">AI</span></div><div class="aiTl"><b></b><small></small></div></div>' +
-      '<button type="button" class="aiHb" data-a="hist"></button><button type="button" class="aiHb" data-a="mem"></button><button type="button" class="aiHb" data-a="new"></button><button type="button" class="aiHb" data-a="demo"></button><button type="button" class="aiHb" data-a="win" hidden></button><button type="button" class="aiHb" data-a="use" hidden></button><button type="button" class="aiHb aiHmore" data-a="more" aria-haspopup="true" aria-expanded="false"></button><div class="aiHm" hidden role="menu"></div></div>' +
+      '<button type="button" class="aiHb" data-a="hist"></button><button type="button" class="aiHb" data-a="mem"></button><button type="button" class="aiHb" data-a="new"></button><button type="button" class="aiHb" data-a="demo"></button><button type="button" class="aiHb" data-a="win" hidden></button><button type="button" class="aiHb" data-a="use" hidden></button><button type="button" class="aiHb aiHmore" data-a="more" aria-haspopup="true" aria-expanded="false"></button><div class="aiHm" hidden role="menu"></div>' +
+      '<button type="button" class="aiHchip" data-a="rail"><span class="ic">' + I_SIDE + '</span><span class="cav">' + FACE + '</span><b></b></button></div>' +
       '<div class="aiMs" role="log" aria-live="polite"></div>' +
       '<div class="aiFt"><div class="aiSt" hidden></div><div class="aiDc" hidden></div><div class="aiIn"><textarea rows="1" maxlength="2000" enterkeyhint="send"></textarea>' +
       '<button type="button" class="aiSd"></button></div><div class="aiNt"></div></div>' +
