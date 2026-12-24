@@ -109,8 +109,12 @@
 #aiFab:hover{box-shadow:0 10px 26px color-mix(in srgb,var(--accent) 55%,transparent),0 0 0 3px color-mix(in srgb,var(--card) 85%,transparent)}
 #aiFab:active{transform:scale(.92)}
 #aiFab:focus-visible{outline:3px solid var(--accent-t,var(--accent));outline-offset:3px}
-#aiFab{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+#aiFab{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:none;cursor:grab}
 #aiFab svg{width:38px;height:38px;display:block;overflow:visible}
+#aiFab.aiDrag{animation:none!important;transition:none;cursor:grabbing;scale:1.06}
+#aiFab.aiSnap{transition:left .28s cubic-bezier(.34,1.4,.64,1),top .28s cubic-bezier(.34,1.4,.64,1),transform .18s ease,box-shadow .18s ease,opacity .2s ease}
+#aiFab.aiTucked{opacity:.88}
+#aiFab.aiTucked .aiTag{display:none}
 .aiFace .aiBub{fill:#fff;fill-opacity:.97}
 .aiFace .aiEye{fill:color-mix(in srgb,var(--accent) 78%,#000)}
 .aiFace .aiSmile{fill:none;stroke:color-mix(in srgb,var(--accent) 78%,#000);stroke-width:2.1;stroke-linecap:round}
@@ -2215,17 +2219,108 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
 
     fab = document.createElement("button"); fab.id = "aiFab"; fab.type = "button"; fab.hidden = true;
     fab.innerHTML = FACE + '<span class="aiTag">AI</span>';
-    // a short press opens the chat, a long press plays the intro again
-    let fabHold = 0, fabLong = false;
+    /* The floating button is draggable anywhere on screen (touch + mouse). Dragging it past a side edge tucks it
+       half-hidden at that edge; a tap or an inward swipe on the tucked button brings it fully back. A plain tap
+       (no drag) opens the chat, a long press plays the intro again. Position + tucked side persist in localStorage.
+       Rollback: this whole block + the aiDrag/aiSnap/aiTucked CSS is one commit; reverting it restores the fixed button. */
+    const FAB_KEY = "aiFabPos";
+    let fabHold = 0, fabLong = false, fabTucked = null, fabSuppressClick = 0;
     const fabCancel = () => { clearTimeout(fabHold); fabHold = 0; };
-    fab.addEventListener("pointerdown", () => {
+    const fabW = () => (innerWidth >= 1000 ? 62 : 58);
+    const fabPlace = (left, top, snap) => {
+      const w = fabW(), vw = innerWidth, vh = innerHeight;
+      top = Math.max(8, Math.min(top, vh - w - 8));
+      if (fabTucked === "left") left = -Math.round(w * 0.55);
+      else if (fabTucked === "right") left = vw - Math.round(w * 0.45);
+      else left = Math.max(4, Math.min(left, vw - w - 4));
+      if (snap) { fab.classList.add("aiSnap"); setTimeout(() => fab.classList.remove("aiSnap"), 320); }
+      fab.classList.toggle("aiTucked", !!fabTucked);
+      fab.style.left = Math.round(left) + "px"; fab.style.top = Math.round(top) + "px";
+      fab.style.right = "auto"; fab.style.bottom = "auto"; fab.style.insetInlineEnd = "auto";
+      return { left, top };
+    };
+    const fabSave = () => {
+      try {
+        const w = fabW(), r = fab.getBoundingClientRect();
+        const left = parseFloat(fab.style.left) || 0, top = parseFloat(fab.style.top) || 0;
+        localStorage.setItem(FAB_KEY, JSON.stringify({
+          x: Math.max(0, Math.min(1, left / Math.max(1, innerWidth - w))),
+          y: Math.max(0, Math.min(1, top / Math.max(1, innerHeight - w))),
+          tucked: fabTucked
+        }));
+      } catch (e) {}
+    };
+    const fabRestore = () => {
+      let saved = null;
+      try { saved = JSON.parse(localStorage.getItem(FAB_KEY) || "null"); } catch (e) {}
+      if (!saved || typeof saved.x !== "number" || typeof saved.y !== "number") return;   // default CSS spot
+      fabTucked = saved.tucked === "left" || saved.tucked === "right" ? saved.tucked : null;
+      const w = fabW();
+      fabPlace(saved.x * Math.max(1, innerWidth - w), saved.y * Math.max(1, innerHeight - w), false);
+    };
+    const fabUntuck = () => {
+      if (!fabTucked) return;
+      const side = fabTucked; fabTucked = null;
+      const top = parseFloat(fab.style.top) || 0;
+      fabPlace(side === "left" ? 12 : innerWidth - fabW() - 12, top, true);
+      fabSave();
+    };
+    let fabDrag = null;
+    fab.addEventListener("pointerdown", e => {
+      if (e.button !== undefined && e.button !== 0) return;
       fabLong = false; fabCancel();
-      fabHold = setTimeout(() => { fabHold = 0; fabLong = true; try { navigator.vibrate && navigator.vibrate(15); } catch (e) {} try { runTour(true); } catch (e) {} }, 650);
+      const r = fab.getBoundingClientRect();
+      fabDrag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, left: r.left, top: r.top, moved: false };
+      try { fab.setPointerCapture(e.pointerId); } catch (err) {}
+      if (!fabTucked) fabHold = setTimeout(() => {
+        fabHold = 0;
+        if (fabDrag && !fabDrag.moved) { fabLong = true; try { navigator.vibrate && navigator.vibrate(15); } catch (err) {} try { runTour(true); } catch (err) {} }
+      }, 650);
     });
-    ["pointerup", "pointercancel", "pointerleave"].forEach(t => fab.addEventListener(t, fabCancel));
+    fab.addEventListener("pointermove", e => {
+      if (!fabDrag || e.pointerId !== fabDrag.id) return;
+      const dx = e.clientX - fabDrag.sx, dy = e.clientY - fabDrag.sy;
+      if (!fabDrag.moved && Math.hypot(dx, dy) < 9) return;          // still a tap, not a drag
+      if (!fabDrag.moved) { fabDrag.moved = true; fabCancel(); fab.classList.add("aiDrag"); fab.classList.remove("aiSnap"); }
+      const w = fabW();
+      const left = Math.max(-w * 0.72, Math.min(fabDrag.left + dx, innerWidth - w * 0.28));
+      const top = Math.max(8, Math.min(fabDrag.top + dy, innerHeight - w - 8));
+      fab.style.left = Math.round(left) + "px"; fab.style.top = Math.round(top) + "px";
+      fab.style.right = "auto"; fab.style.bottom = "auto"; fab.style.insetInlineEnd = "auto";
+    });
+    const fabEnd = e => {
+      fabCancel();
+      if (!fabDrag || (e.pointerId !== undefined && e.pointerId !== fabDrag.id)) return;
+      const d = fabDrag; fabDrag = null;
+      fab.classList.remove("aiDrag");
+      if (!d.moved) {
+        if (fabTucked) { fabSuppressClick = Date.now(); fabUntuck(); }   // tap the tucked button: slide it back in
+        return;
+      }
+      fabSuppressClick = Date.now();
+      const w = fabW(), left = parseFloat(fab.style.left) || 0, top = parseFloat(fab.style.top) || 0;
+      if (left < -10) fabTucked = "left";                                 // dragged off the left edge: tuck half-hidden
+      else if (left > innerWidth - w + 10) fabTucked = "right";          // dragged off the right edge: tuck half-hidden
+      else fabTucked = null;
+      fabPlace(left, top, true);
+      fabSave();
+      try { navigator.vibrate && navigator.vibrate(10); } catch (err) {}
+    };
+    fab.addEventListener("pointerup", fabEnd);
+    fab.addEventListener("pointercancel", fabEnd);
     fab.addEventListener("contextmenu", e => e.preventDefault());
-    fab.onclick = () => { if (fabLong) { fabLong = false; return; } open(); };
+    fab.onclick = () => {
+      if (Date.now() - fabSuppressClick < 400) return;                   // the drag / untuck already handled this tap
+      if (fabLong) { fabLong = false; return; }
+      if (fabTucked) { fabUntuck(); return; }                            // keyboard / plain click while tucked: bring it back
+      open();
+    };
     document.body.appendChild(fab);
+    fabRestore();
+    addEventListener("resize", () => {
+      if (!fab.style.left) return;
+      fabPlace(parseFloat(fab.style.left) || 0, parseFloat(fab.style.top) || 0, false);
+    });
 
     panel = document.createElement("div"); panel.className = "aiP"; panel.hidden = true; panel.setAttribute("role", "dialog"); panel.setAttribute("aria-modal", "true");
     panel.innerHTML =
