@@ -2,7 +2,7 @@
 // הבקשות ל-Moodle לא עוברות כאן ולא נשמרות במטמון.
 // the beta (…/beta/) and the regular app share one site: each keeps and cleans only its own cache
 const CH = /\/beta\/$/.test(self.registration.scope) ? "beta-" : "";
-const CACHE = "moodle-tasks-" + CH + "v147";
+const CACHE = "moodle-tasks-" + CH + "v166";
 const SHELL = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "icon-any-192.png", "icon-any-512.png", "apple-touch-icon.png", "favicon-64.png", "badge-96.png", "logo.svg", "chat.js"];
 self.addEventListener("install", e => {
   // "reload": straight from the site, not from the browser's own 10-minute cache (else a new version could install an old page)
@@ -32,8 +32,6 @@ self.addEventListener("fetch", e => {
       return r;
     }).catch(() => hit);
     if (fresh) return net.then(r => r || hit);
-    // the app's own script (Uri and the chat) comes from the network first, so a new version arrives on the next open, not the one after (the saved copy answers if the network takes over 2.5s)
-    if (/\/chat\.js$/.test(u.pathname) && hit) return Promise.race([net.then(r => r || hit), new Promise(res => setTimeout(() => res(hit), 2500))]);
     return hit || net;
   }));
 });
@@ -179,6 +177,8 @@ self.addEventListener("push", e => {
     if (!quiet) await self.registration.showNotification(d.title || "MoodlePro", {
       body: d.body || "", tag: d.tag || undefined, renotify: !!d.tag, icon: "icon-any-192.png", badge: "badge-96.png", dir: "auto",
       timestamp: d.at || Date.now(), data: { tag: d.tag || "" } });
+    // a reply to the user's feedback while the app is open: it asks the server again now, so the number on "More" shows at once and not up to 5 minutes later
+    if (/^fbt:/.test(d.tag || "")) { const cs = await self.clients.matchAll({ type: "window" }); cs.forEach(w => w.postMessage({ type: "fbtPush" })); }
     await bgCheck("push");                    // the reminder is already on screen; now see whether anything changed on Moodle
   })());
 });
@@ -188,7 +188,9 @@ self.addEventListener("notificationclick", e => {
   const tg = (e.notification.data && e.notification.data.tag) || "", m = /^t:(.+):[^:]+$/.exec(tg) || /^(?:new|mv):((?:assign|quiz|event):\d+)$/.exec(tg), key = m ? m[1] : "";
   e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(cs => {
     const c = cs.find(w => w.url.startsWith(self.registration.scope));
-    if (c) { if (key) c.postMessage({ type: "openTask", key }); return c.focus(); }
-    return self.clients.openWindow(self.registration.scope + (key ? "#tk=" + encodeURIComponent(key) : ""));
+    // a reply to the user's feedback opens that conversation; a new message for the admin opens it in the admin screen
+    const fb = /^(fbt|fba):([a-f0-9]{24})$/.exec(tg);
+    if (c) { if (key) c.postMessage({ type: "openTask", key }); if (fb) c.postMessage({ type: fb[1] === "fbt" ? "openFbt" : "openFba", id: fb[2] }); return c.focus(); }
+    return self.clients.openWindow(self.registration.scope + (key ? "#tk=" + encodeURIComponent(key) : fb ? "#" + fb[1] + "=" + fb[2] : ""));
   }));
 });
