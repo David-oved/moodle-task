@@ -2223,10 +2223,18 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
        half-hidden at that edge; a tap or an inward swipe on the tucked button brings it fully back. A plain tap
        (no drag) opens the chat, a long press plays the intro again. Position + tucked side persist in localStorage.
        Rollback: this whole block + the aiDrag/aiSnap/aiTucked CSS is one commit; reverting it restores the fixed button. */
-    const FAB_KEY = "aiFabPos";
+    const FAB_KEY = "aiFabPos2";   // v2: positions saved by the first draggable build were corrupted (see fabSetPos)
     let fabHold = 0, fabLong = false, fabTucked = null, fabSuppressClick = 0;
     const fabCancel = () => { clearTimeout(fabHold); fabHold = 0; };
     const fabW = () => (innerWidth >= 1000 ? 62 : 58);
+    /* Physical left/top must be set LAST: in RTL, inset-inline-end is an alias of left (and inset-inline-start
+       of right), so clearing the logical insets after setting style.left erases the left and the fixed button
+       falls back to its static spot at the right edge, un-draggable horizontally. Clear first, then set. */
+    const fabSetPos = (left, top) => {
+      fab.style.insetInlineStart = "auto"; fab.style.insetInlineEnd = "auto";
+      fab.style.right = "auto"; fab.style.bottom = "auto";
+      fab.style.left = Math.round(left) + "px"; fab.style.top = Math.round(top) + "px";
+    };
     const fabPlace = (left, top, snap) => {
       const w = fabW(), vw = innerWidth, vh = innerHeight;
       top = Math.max(8, Math.min(top, vh - w - 8));
@@ -2235,8 +2243,7 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
       else left = Math.max(4, Math.min(left, vw - w - 4));
       if (snap) { fab.classList.add("aiSnap"); setTimeout(() => fab.classList.remove("aiSnap"), 320); }
       fab.classList.toggle("aiTucked", !!fabTucked);
-      fab.style.left = Math.round(left) + "px"; fab.style.top = Math.round(top) + "px";
-      fab.style.right = "auto"; fab.style.bottom = "auto"; fab.style.insetInlineEnd = "auto";
+      fabSetPos(left, top);
       return { left, top };
     };
     const fabSave = () => {
@@ -2285,8 +2292,7 @@ body:not(.calm) #aiFab.aiPop{animation:aiFabPop .55s cubic-bezier(.34,1.56,.64,1
       const w = fabW();
       const left = Math.max(-w * 0.72, Math.min(fabDrag.left + dx, innerWidth - w * 0.28));
       const top = Math.max(8, Math.min(fabDrag.top + dy, innerHeight - w - 8));
-      fab.style.left = Math.round(left) + "px"; fab.style.top = Math.round(top) + "px";
-      fab.style.right = "auto"; fab.style.bottom = "auto"; fab.style.insetInlineEnd = "auto";
+      fabSetPos(left, top);
     });
     const fabEnd = e => {
       fabCancel();
